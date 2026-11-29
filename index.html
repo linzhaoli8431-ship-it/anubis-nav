@@ -49,7 +49,8 @@
       padding: 16px 16px 14px;
     }
     .card.wide { grid-column: 1 / -1; }
-    .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
     .value { font-size: 26px; font-weight: 700; }
     .value.small { font-size: 20px; }
     .row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
@@ -108,8 +109,8 @@
       return obj;
     };
 
-    function card(label, valueHtml, extra = "") {
-      return `<section class="card"><div class="label">${label}</div><div class="value">${valueHtml}</div>${extra}</section>`;
+    function card(label, hint, valueHtml, extra = "") {
+      return `<section class="card"><div class="label">${label}</div><div class="hint">${hint}</div><div class="value">${valueHtml}</div>${extra}</section>`;
     }
 
     function drawCandles(canvas, candles) {
@@ -199,35 +200,37 @@
       const liveTier = pick(tax.current_tier);
 
       $("#app").innerHTML = `
-        ${card("RM 价格", rm.price_usd != null ? "$" + fmtNum(rm.price_usd, 3) : "未获取到",
+        ${card("RM 价格", "一个 RM 值多少钱", rm.price_usd != null ? "$" + fmtNum(rm.price_usd, 3) : "未获取到",
           `<div class="row">
             <span class="chip ${clsPct(rm.change_24h_pct)}">24小时 ${fmtPct(rm.change_24h_pct)}</span>
             <span class="chip ${clsPct(rm.change_7d_pct_derived)}">7日（推算） ${fmtPct(rm.change_7d_pct_derived)}</span>
             <span class="chip ${clsPct(rm.change_30d_pct_derived)}">30日（推算） ${fmtPct(rm.change_30d_pct_derived)}</span>
           </div>
           <div class="note">市值 ${rm.mcap_usd_display || "—"} ｜ 流动性 ${rm.liquidity_usd_display || "—"} ｜ 快照 ${rm.main_snapshot || "—"}</div>`)}
-        ${card("链上 TVL", fmtMoney(tvlUsd),
+        ${card("链上 TVL", "全网锁了多少钱", fmtMoney(tvlUsd),
           `<div class="row"><span class="chip ${clsPct(tvlChg)}">较前日 ${fmtPct(tvlChg)}</span></div>
            <div class="note">来源 DefiLlama 日切快照 ${ (tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.as_of) || "—" }。浏览器 TVL 未获取到。</div>`)}
-        ${card("桥流量（24小时）", fmtMoney(bridge.total24h_usd),
+        ${card("桥流量（24小时）", "跨链转出转进的金额", fmtMoney(bridge.total24h_usd),
           `<div class="note">7日 ${fmtMoney(bridge.total7d_usd)} ｜ 30日 ${fmtMoney(bridge.total30d_usd)} ｜ 1日变化 ${fmtPct(bridge.change_1d_pct_aggregate)}</div>`)}
-        ${card("Gas", gas.average_gwei != null ? fmtNum(gas.average_gwei, 2) + " gwei" : "未获取到",
+        ${card("Gas", "转账要花多少手续费", gas.average_gwei != null ? fmtNum(gas.average_gwei, 2) + " gwei" : "未获取到",
           `<div class="note">慢 ${fmtNum(gas.slow_gwei, 2)} ／ 快 ${fmtNum(gas.fast_gwei, 2)} ｜ 利用率 ${fmtNum(gas.utilization_pct, 2)}%</div>`)}
-        ${card("TPS", `<span class="value small">${tpsText}</span>`,
+        ${card("TPS", "每秒处理多少笔交易", `<span class="value small">${tpsText}</span>`,
           `<div class="note">官方字段未获取到。A 为由当日交易数推算，B 为由连续 50 个区块推算。</div>`)}
-        ${card("区块高度", net.height && net.height.rpc != null ? fmtNum(net.height.rpc, 0) : "未获取到",
+        ${card("区块高度", "链已经走到第几块了", net.height && net.height.rpc != null ? fmtNum(net.height.rpc, 0) : "未获取到",
           `<div class="note">平均出块 ${net.average_block_time_ms ? (net.average_block_time_ms/1000).toFixed(2) + " 秒" : "未获取到"} ｜ Chain ID ${(net.height && net.height.chain_id) || "—"}</div>`)}
-        ${card("O2 税档", liveTier,
+        ${card("O2 税档", "买卖时要额外抽多少税", liveTier,
           `<div class="note">Ave 页眉税：买入 ${headerTax.buy_pct ?? "—"}% ／ 卖出 ${headerTax.sell_pct ?? "—"}%。当前档位实时标签未获取到。</div>`)}
 
         <section class="card wide">
           <div class="label">RM 日线 K 线（UTC+8）</div>
+          <div class="hint">最近每天的价格走势</div>
           <canvas id="kline" width="1100" height="320"></canvas>
           <div class="note">共 ${daily.length} 根日线，数据来自 Ave.ai 图表读数，原样展示，未校正。</div>
         </section>
 
         <section class="card wide">
           <div class="label">最近日线</div>
+          <div class="hint">最近几天每天的开盘、最高、最低和收盘价</div>
           <table>
             <thead><tr><th>日期</th><th>开</th><th>高</th><th>低</th><th>收</th><th>涨跌</th><th>成交量</th></tr></thead>
             <tbody>
