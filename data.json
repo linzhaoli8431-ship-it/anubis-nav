@@ -1,0 +1,1432 @@
+{
+  "meta": {
+    "grab_round": 2,
+    "timezone": "Asia/Shanghai",
+    "api_window": {
+      "from": "2026-11-29T13:08:12+08:00",
+      "to": "2026-11-29T13:18:27+08:00"
+    },
+    "ave_window": {
+      "from": "2026-11-29T13:22:00+08:00",
+      "to": "2026-11-29T13:33:00+08:00",
+      "main_snapshot": "2026-11-29T13:32:00+08:00"
+    },
+    "disclaimer": "页面/API 原样，未校正。推算项另附公式。抓不到的字段 status 为未获取到。"
+  },
+  "anubis_tvl": {
+    "explorer": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "/api/v2/stats 字段 tvl 为 null",
+      "source": "https://browser.anubispace.org/api/v2/stats",
+      "observed_at": "2026-11-29T13:08:18+08:00",
+      "note": "浏览器 stats.market_cap 4333355816.44 不是 Anubis TVL"
+    },
+    "defillama_chain_anubis": {
+      "value_usd": 406562374,
+      "kind": "日切快照",
+      "as_of": "2026-11-29T08:00:00+08:00",
+      "prior_day_usd": 408735202,
+      "prior_day_as_of": "2026-11-28T08:00:00+08:00",
+      "source": "https://api.llama.fi/v2/chains"
+    },
+    "rocketswap_v2": {
+      "value_usd": 405468705,
+      "kind": "实时快照",
+      "as_of": "2026-11-29T11:39:23+08:00",
+      "source": "https://api.llama.fi/protocol/rocketswap-anubis-v2",
+      "tokens_usd": {
+        "DAI": 237879460.12,
+        "USDT": 166918896.13,
+        "WBTC": 670348.97
+      },
+      "change_24h_pct_derived": -0.5712,
+      "change_7d_pct_derived": 3.197,
+      "change_30d_pct_derived": 33.4163,
+      "note": "涨跌由该接口日线点推算"
+    },
+    "rocketswap_v3": {
+      "value_usd": 1053598,
+      "as_of": "2026-11-29T12:32:23+08:00",
+      "source": "https://api.llama.fi/protocol/rocketswap-anubis-v3"
+    },
+    "other_protocols_usd": {
+      "quickswap_v4": 47589.18,
+      "thumb": 6880.77
+    },
+    "phalanx_printed_tvl_usd": {
+      "value": 319001132,
+      "as_of": "2026-11-09",
+      "note": "不要当成 11-29 实时"
+    }
+  },
+  "bridge": {
+    "explorer_and_official_page": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "浏览器无该字段；https://app.anubisbridge.com/ 仅 JS 壳；bridges.llama.fi/bridgevolume/Anubis 返回 HTTP 402"
+    },
+    "defillama_overview": {
+      "source": "https://api.llama.fi/overview/bridges/Anubis",
+      "observed_at": "2026-11-29T13:10:00+08:00",
+      "kind": "区间变化",
+      "total24h_usd": 5032334,
+      "totalLastFullDay_usd": 5032334,
+      "note_24h": "与 11-28 08:00 日线点一致",
+      "protocol_anubis_bridge_total24h_usd": 4925129,
+      "protocol_note": "与 11-29 08:00 日线点一致。两口径冲突，未调和。",
+      "total30d_usd": 158592645,
+      "total7d_usd": 33936539,
+      "change_1d_pct_aggregate": -0.87,
+      "change_1d_pct_protocol": -2.98
+    }
+  },
+  "tokens": {
+    "explorer_source": "https://browser.anubispace.org/api/v2/tokens/{contract}",
+    "explorer_observed_at": "2026-11-29T13:08:00+08:00",
+    "note": "浏览器接口无 24h 涨跌字段。CoinGecko last_updated 2026-11-29T13:13:58+08:00。冲突原样保留。",
+    "items": [
+      {
+        "symbol": "LGNS",
+        "contract": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8",
+        "explorer": {
+          "price_usd": 0.137089,
+          "mcap_usd": 763077245.06,
+          "volume_24h_usd": 952955.26,
+          "change_24h_pct": null,
+          "change_24h_status": "未获取到",
+          "total_supply": 5597583315.389679,
+          "holders": 2693132
+        },
+        "coingecko": {
+          "id": "anubis-bridged-lgns-anubis",
+          "price_usd": 0.12539552258526468,
+          "mcap_usd": 701894592,
+          "volume_24h_usd": 874455,
+          "change_24h_pct": 0.741,
+          "change_7d_pct": 10.8567,
+          "change_30d_pct": 148.1654
+        }
+      },
+      {
+        "symbol": "DAI",
+        "contract": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
+        "explorer": {
+          "price_usd": 1.0,
+          "mcap_usd": 314770831.57,
+          "volume_24h_usd": 805814.56,
+          "change_24h_pct": null,
+          "change_24h_status": "未获取到",
+          "total_supply": 315020472.8156024,
+          "holders": 2353158
+        },
+        "coingecko": {
+          "price_usd": 1.00023289,
+          "mcap_usd": 315000643,
+          "volume_24h_usd": 873303,
+          "change_24h_pct": 0.00211,
+          "change_7d_pct": -0.0117,
+          "change_30d_pct": 0.0295
+        }
+      },
+      {
+        "symbol": "USDT",
+        "contract": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
+        "explorer": {
+          "price_usd": 2.26,
+          "price_note": "原样未校正；11-27 曾显示 1.390",
+          "mcap_usd": 411936164.61,
+          "volume_24h_usd": 235448.39,
+          "change_24h_pct": null,
+          "change_24h_status": "未获取到",
+          "total_supply": 189554721.83844,
+          "holders": 2723481
+        },
+        "coingecko": {
+          "price_usd": 1.4493314376813633,
+          "mcap_usd": 274750417,
+          "volume_24h_usd": 188992,
+          "change_24h_pct": 0.37843,
+          "change_7d_pct": 77.8744,
+          "change_30d_pct": 122.9844
+        }
+      },
+      {
+        "symbol": "USDC",
+        "contract": "0x7DD9c7cBC32dF500Fa3C06fD60Cd62C4E97B2eEF",
+        "explorer": {
+          "price_usd": 0.999777,
+          "mcap_usd": 1947495.36,
+          "volume_24h_usd": 342.42,
+          "change_24h_pct": null,
+          "change_24h_status": "未获取到",
+          "total_supply": 1947936.774468,
+          "holders": 2666323
+        },
+        "coingecko": {
+          "price_usd": 0.999768,
+          "mcap_usd": 1947483,
+          "volume_24h_usd": 342.44,
+          "change_24h_pct": -0.00562,
+          "change_7d_pct": 0.0478,
+          "change_30d_pct": 0.0553
+        }
+      },
+      {
+        "symbol": "ETH",
+        "contract": "0xCA326ae4fE47d07e7D20421170DADAcD92eD694C",
+        "explorer": {
+          "price_usd": 1642.84,
+          "mcap_usd": 465902.15,
+          "volume_24h_usd": 2596.41,
+          "change_24h_pct": null,
+          "change_24h_status": "未获取到",
+          "total_supply": 283.8453449768151,
+          "holders": 1322935
+        },
+        "coingecko": {
+          "price_usd": 1644.715,
+          "mcap_usd": 466828,
+          "volume_24h_usd": 2612.12,
+          "change_24h_pct": -0.73592,
+          "change_7d_pct": -0.9659,
+          "change_30d_pct": -26.4275
+        }
+      },
+      {
+        "symbol": "ANB",
+        "contract": "0x42Fb53153493AF70206d308dB3d171421c5d7359",
+        "explorer": {
+          "price_usd": null,
+          "mcap_usd": null,
+          "volume_24h_usd": null,
+          "status": "未获取到",
+          "reason": "exchange_rate=null",
+          "total_supply": 42000000,
+          "holders": 789564
+        }
+      },
+      {
+        "symbol": "ANB",
+        "contract": "0x228BA3A852442193B19598A3e3Ae56c567cA6547",
+        "explorer": {
+          "price_usd": null,
+          "mcap_usd": null,
+          "volume_24h_usd": null,
+          "status": "未获取到",
+          "total_supply": 1021000000,
+          "holders": 691464
+        }
+      },
+      {
+        "symbol": "RM",
+        "contract": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
+        "explorer": {
+          "price_usd": null,
+          "mcap_usd": null,
+          "volume_24h_usd": null,
+          "status": "未获取到",
+          "reason": "浏览器无牌价",
+          "total_supply": 17216061.00239546,
+          "total_supply_later_pages": 17216180.511534046,
+          "holders": 688570
+        },
+        "ave_see": "ave_rm"
+      },
+      {
+        "symbol": "GD",
+        "contract": "0x21b6B0b3FaB224921d3054d187E324a673411B4c",
+        "explorer": {
+          "price_usd": null,
+          "mcap_usd": null,
+          "volume_24h_usd": null,
+          "status": "未获取到",
+          "total_supply": 390000,
+          "holders": 217122
+        }
+      }
+    ]
+  },
+  "top10_pools": {
+    "kind": "实时快照",
+    "observed_from": "2026-11-29T13:14:00+08:00",
+    "observed_to": "2026-11-29T13:16:00+08:00",
+    "factory": "0xaf6F4e641C86A25518509BC840051A8652Af598A",
+    "allPairsLength": 982,
+    "reserve_source": "https://browser.anubispace.org/api/v2/addresses/{pair}/token-balances",
+    "usd_note": "DAI 按 $1；USDT 按数量、不乘浏览器 $2.26（视为 $1 锚定价时再标注）。单池 24h 量/费率/APR 除 Ave 上 RM 相关池外未获取到。",
+    "items": [
+      {
+        "rank": 1,
+        "pair": "RM/USDT",
+        "address": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+        "lp_holders": 2,
+        "reserves": {
+          "RM": 1346869.796295634,
+          "USDT": 37377892.833501
+        },
+        "implied_tvl_usd_usdt_peg1": 74755785.67,
+        "ave_at_1332": {
+          "reserves_display": "1.35M RM / 37.4M USDT",
+          "tvl_usd_display": "$74.8M",
+          "volume_24h_usd": 3410000,
+          "fee_pct": 0.3,
+          "apr_pct_range": [
+            4.99,
+            5
+          ]
+        }
+      },
+      {
+        "rank": 2,
+        "pair": "LGNS/DAI",
+        "address": "0x32A4586797E3f561F41C0F47CA57eD08D64f3dC0",
+        "lp_holders": 18,
+        "reserves": {
+          "LGNS": 192095682.58827034,
+          "DAI": 24155512.8254652
+        },
+        "implied_tvl_usd": 50489717.86,
+        "note": "同地址另有未报价 AiLGNS 各 21,000,000，未计入"
+      },
+      {
+        "rank": 3,
+        "pair": "AiLGNS/DAI",
+        "address": "0x0a1Cce65d995C6C5100e6F5bA3c388Ef34CEcaf0",
+        "lp_holders": 249,
+        "reserves": {
+          "DAI": 33913509.10649116,
+          "AiLGNS": 38271.582158
+        },
+        "dai_side_usd": 33913509.11,
+        "full_usd": {
+          "value": null,
+          "status": "未获取到"
+        }
+      },
+      {
+        "rank": 4,
+        "pair": "ADAO2/USDT",
+        "address": "0xb49E0c3685D9c0a4E4FdF1f56CF567de77b73a0f",
+        "lp_holders": 2,
+        "reserves": {
+          "USDT": 29509002.494742,
+          "ADAO2": 1024633.05970642
+        },
+        "usdt_side_if_peg1": 29509002.49,
+        "full_usd": {
+          "value": null,
+          "status": "未获取到"
+        }
+      },
+      {
+        "rank": 5,
+        "pair": "gLGNS/DAI",
+        "address": "0x8c4Ea5dAC01E2E8Fb67F50201Aa2e10A6949C58D",
+        "lp_holders": 5,
+        "reserves": {
+          "DAI": 16796567.55049372,
+          "gLGNS": 201.14852267
+        },
+        "dai_side_usd": 16796567.55
+      },
+      {
+        "rank": 6,
+        "pair": "GOT/USDT",
+        "address": "0x813A08E26c33e72268968e4550c28990FAA2d823",
+        "lp_holders": 1,
+        "reserves": {
+          "USDT": 6356234.116423,
+          "GOT": 7424550.29499569
+        },
+        "full_usd": {
+          "value": null,
+          "status": "未获取到"
+        }
+      },
+      {
+        "rank": 7,
+        "pair": "DAI/USDT",
+        "address": "0xF14C0e3Da42Fc36A416E6036dC4c7cA0375B734f",
+        "lp_holders": 14,
+        "reserves": {
+          "DAI": 3283507.53664137,
+          "USDT": 3297834.998645
+        },
+        "implied_tvl_usd_usdt_peg1": 6581342.54
+      },
+      {
+        "rank": 8,
+        "pair": "A/DAI",
+        "address": "0xDA24D74aa53C68911648B90A23517f8a92D3e730",
+        "lp_holders": 8,
+        "reserves": {
+          "DAI": 4483530.17839543,
+          "A": 8207741.23201606
+        },
+        "full_usd": {
+          "value": null,
+          "status": "未获取到"
+        }
+      },
+      {
+        "rank": 9,
+        "pair": "GD/USDT",
+        "address": "0x5C4e917A8877a752bDf54b81a6CbD2C6E61da2aA",
+        "lp_holders": 2,
+        "reserves": {
+          "USDT": 3288518.136165,
+          "GD": 37.19053589933672
+        },
+        "full_usd": {
+          "value": null,
+          "status": "未获取到",
+          "reason": "GD 无报价"
+        }
+      },
+      {
+        "rank": 10,
+        "pair": "DAI/USDC",
+        "address": "0x02FEce8875B5f00561d883289794b46DC94dfE92",
+        "lp_holders": 4,
+        "reserves": {
+          "DAI": 1127371.17613622,
+          "USDC": 1126851.367776
+        },
+        "implied_tvl_usd": 2254222.54
+      }
+    ],
+    "excluded": [
+      {
+        "address": "0x27Cb55eE75E777fF972B74B6E68782D12Bd4ec46",
+        "reason": "持有 DAI 110826189.03 + AiLGNS 9276.80，浏览器未标为 RocketSwap LP"
+      }
+    ],
+    "dex_volume_defillama": {
+      "source": "https://api.llama.fi/overview/dexs/Anubis",
+      "chain_24h_usd": 14251868,
+      "change_1d_pct": -1.35,
+      "rocketswap_v2_24h_usd": 14136462,
+      "rocketswap_v3_24h_usd": 19080,
+      "chain_7d_usd": 103507697.57,
+      "chain_30d_usd": 538022081.33
+    }
+  },
+  "whales": {
+    "ave_tape": {
+      "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+      "window": "2026-11-29T13:22:00+08:00 至 13:33",
+      "historical_large_book": {
+        "value": null,
+        "status": "未获取到",
+        "reason": "公开磁带只刷最近约 1–2 分钟，地址为截断标签，不可翻历史大单簿"
+      },
+      "visible_recent_trades": [
+        {
+          "side": "buy",
+          "rm": 27.2,
+          "usd": 755,
+          "label": "*2e15bb"
+        },
+        {
+          "side": "sell",
+          "rm": 13,
+          "usd": 361,
+          "label": "*aa429c"
+        },
+        {
+          "side": "buy",
+          "rm": 8.98,
+          "usd": 249
+        },
+        {
+          "side": "sell",
+          "rm": 8.26,
+          "usd": 229
+        }
+      ],
+      "lp_adds_about_15h_ago": [
+        {
+          "label": "*7c7558",
+          "rm": 36.5,
+          "usdt": 1010,
+          "usd_approx": 2030
+        },
+        {
+          "label": "*3237c7",
+          "rm": 25.3,
+          "usdt": 702,
+          "usd_approx": 1400
+        }
+      ]
+    },
+    "explorer_rm_transfers": {
+      "source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D/transfers",
+      "window": "2026-11-29T13:09:04+08:00 至 13:09:30",
+      "page_size": 50,
+      "max_amount_rm": 26.294835506,
+      "max_amount_usd_at_27_75": 730,
+      "note": "无鲸鱼级打印、无地址标签"
+    },
+    "largest_unlabeled_eoa_holding": {
+      "address": "0x0c52A0ac4c59b5144DB1E92755137138995d53Fd",
+      "rm": 166792.501457,
+      "holders_rank": 8,
+      "observed_at": "2026-11-29T13:14:00+08:00",
+      "note": "这是持仓不是当笔买卖；前 7 名为协议合约"
+    }
+  },
+  "network": {
+    "gas": {
+      "kind": "实时快照",
+      "observed_at": "2026-11-29T13:07:53+08:00",
+      "slow_gwei": 12.56,
+      "average_gwei": 13.32,
+      "fast_gwei": 15.7,
+      "utilization_pct": 5.2652171,
+      "gas_used_today": 448203590125,
+      "source": "https://browser.anubispace.org/api/v2/stats",
+      "usd_fee_label": {
+        "value": null,
+        "status": "未获取到"
+      }
+    },
+    "height": {
+      "rpc": 20359977,
+      "observed_at": "2026-11-29T13:16:00+08:00",
+      "rpc_url": "https://rpc.anubispace.org",
+      "chain_id": 6714,
+      "api_height_earlier": 20359534,
+      "api_height_at": "2026-11-29T13:08:25+08:00"
+    },
+    "average_block_time_ms": 1040,
+    "official_tps": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "站点无该字段"
+    },
+    "tps_derived": [
+      {
+        "label": "A",
+        "tps": 16.33097,
+        "formula": "transactions_today 1410996 / 86400",
+        "note": "transactions_today 与 11-28 日线点相同，更像上一完整 UTC 日"
+      },
+      {
+        "label": "B",
+        "tps": 13.46,
+        "formula": "50 个连续块 20359485–20359534 共 673 笔 / 50 秒",
+        "window": "13:07:35–13:08:25"
+      }
+    ],
+    "total_addresses": 30989882,
+    "total_transactions": 244821623,
+    "net_peer_count": 50,
+    "peer_count_note": "只是该 RPC 对等连接数，不是验证者数"
+  },
+  "ave_rm": {
+    "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+    "kind": "实时快照",
+    "main_snapshot": "2026-11-29T13:32:00+08:00",
+    "price_usd": 27.749,
+    "change_24h_pct": 0.03,
+    "change_24h_note": "13:22 时曾显示 +0.02%",
+    "change_7d_pct_page": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "页面头部只有 24h 字段"
+    },
+    "change_7d_pct_derived": 1.28,
+    "change_7d_basis": "1D 收盘 11-22 C 27.399 → 11-29 C 27.749，公式 (C今-C对照)/C对照。部分日期按已确认轴标签连续填写。",
+    "change_30d_pct_page": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "页面头部只有 24h 字段"
+    },
+    "change_30d_pct_derived": -11.05,
+    "change_30d_basis": "1D 收盘 10-30 C 31.197 → 11-29 C 27.749",
+    "pool_implied_price_usdt_per_rm": 27.75167498,
+    "pool_implied_at": "2026-11-29T13:16:11+08:00",
+    "pool_implied_note": "公式=USDT储备/RM储备；若 USDT=$1 则约 $27.75",
+    "mcap_usd_display": "$221M",
+    "fdv_usd_display": "$221M",
+    "holders_display": "688K",
+    "audit_holders_display": "688.5K",
+    "liquidity_usd_display": "$74.8M",
+    "volume_24h_usd": 3410000,
+    "buy_24h": {
+      "count_display": "10.7K",
+      "usd_display": "$1.71M"
+    },
+    "sell_24h": {
+      "count_display": "24.4K",
+      "usd_display": "$1.7M"
+    },
+    "net_vol_usd_end": 5930,
+    "net_vol_note": "过程中见过 +3110、-6930，该值在跳动",
+    "ath_usd_1d_chart": 32.835,
+    "token_info_total_supply_display": "7.97M",
+    "audit_total_supply_display": "17.21M",
+    "explorer_total_supply": 17216061.00239546,
+    "supply_note": "三处不一致，原样保留",
+    "created_at": "2026-06-16 01:45:12",
+    "turnover_pct": 1.53,
+    "pairs": [
+      {
+        "name": "RM/USDT",
+        "address_short": "0x8c…b9c5",
+        "reserves_display": "1.35M RM / 37.4M USDT",
+        "tvl_usd_display": "$74.8M",
+        "volume_24h_usd": 3410000,
+        "fee_pct": 0.3,
+        "apr_pct_range": [
+          4.99,
+          5
+        ]
+      },
+      {
+        "name": "RM/DAI",
+        "address_short": "0xfd…8878",
+        "created_at": "2026-10-06 02:10:03",
+        "reserves": {
+          "RM": 2.57,
+          "DAI": 52.1
+        },
+        "tvl_usd": 104,
+        "volume_24h_usd": 178,
+        "change_24h_pct": -8.54
+      }
+    ]
+  },
+  "klines": {
+    "source": "Ave TradingView 图例抄录（无法官方导出）",
+    "timezone": "UTC+8",
+    "daily": {
+      "interval": "1D",
+      "timezone": "UTC+8",
+      "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+      "note": "OHLC/Volume read from TradingView legend. Dates Tue 10 Nov 26, Fri 27 Nov 26, Wed 28 Oct 26 were read from the chart axis tooltip; other dates filled by consecutive daily candles (one per calendar day).",
+      "candles": [
+        {
+          "date": "2026-10-28",
+          "date_source": "axis_tooltip Wed 28 Oct 26",
+          "o": 31.166,
+          "h": 31.25,
+          "l": 31.136,
+          "c": 31.176,
+          "chg": "+0.04%",
+          "vol": "9.57M"
+        },
+        {
+          "date": "2026-10-29",
+          "date_source": "consecutive",
+          "o": 31.176,
+          "h": 31.232,
+          "l": 31.153,
+          "c": 31.187,
+          "chg": "+0.03%",
+          "vol": "10.46M"
+        },
+        {
+          "date": "2026-10-30",
+          "date_source": "consecutive",
+          "o": 31.187,
+          "h": 31.282,
+          "l": 31.173,
+          "c": 31.197,
+          "chg": "+0.03%",
+          "vol": "9.96M"
+        },
+        {
+          "date": "2026-10-31",
+          "date_source": "consecutive",
+          "o": 31.197,
+          "h": 31.258,
+          "l": 31.181,
+          "c": 31.203,
+          "chg": "+0.02%",
+          "vol": "10.47M"
+        },
+        {
+          "date": "2026-11-01",
+          "date_source": "consecutive",
+          "o": 31.203,
+          "h": 31.28,
+          "l": 31.187,
+          "c": 31.218,
+          "chg": "+0.05%",
+          "vol": "9.76M"
+        },
+        {
+          "date": "2026-11-02",
+          "date_source": "consecutive",
+          "o": 31.218,
+          "h": 31.283,
+          "l": 31.198,
+          "c": 31.225,
+          "chg": "+0.02%",
+          "vol": "10.34M"
+        },
+        {
+          "date": "2026-11-03",
+          "date_source": "consecutive",
+          "o": 31.225,
+          "h": 31.307,
+          "l": 31.203,
+          "c": 31.232,
+          "chg": "+0.02%",
+          "vol": "11.27M"
+        },
+        {
+          "date": "2026-11-04",
+          "date_source": "consecutive",
+          "o": 31.232,
+          "h": 31.298,
+          "l": 31.222,
+          "c": 31.247,
+          "chg": "+0.05%",
+          "vol": "10.23M"
+        },
+        {
+          "date": "2026-11-05",
+          "date_source": "consecutive",
+          "o": 31.247,
+          "h": 31.33,
+          "l": 31.23,
+          "c": 31.253,
+          "chg": "+0.02%",
+          "vol": "10.89M"
+        },
+        {
+          "date": "2026-11-06",
+          "date_source": "consecutive",
+          "o": 31.253,
+          "h": 31.322,
+          "l": 31.232,
+          "c": 31.264,
+          "chg": "+0.03%",
+          "vol": "11.28M"
+        },
+        {
+          "date": "2026-11-07",
+          "date_source": "consecutive",
+          "o": 31.264,
+          "h": 31.328,
+          "l": 31.252,
+          "c": 31.274,
+          "chg": "+0.03%",
+          "vol": "10.76M"
+        },
+        {
+          "date": "2026-11-08",
+          "date_source": "consecutive",
+          "o": 31.274,
+          "h": 31.351,
+          "l": 31.263,
+          "c": 31.284,
+          "chg": "+0.03%",
+          "vol": "10.8M"
+        },
+        {
+          "date": "2026-11-09",
+          "date_source": "consecutive",
+          "o": 31.284,
+          "h": 31.348,
+          "l": 28.216,
+          "c": 28.694,
+          "chg": "-8.28%",
+          "vol": "13.16M"
+        },
+        {
+          "date": "2026-11-10",
+          "date_source": "axis_tooltip Tue 10 Nov 26",
+          "o": 28.694,
+          "h": 28.696,
+          "l": 23.613,
+          "c": 26.124,
+          "chg": "-8.96%",
+          "vol": "6.55M"
+        },
+        {
+          "date": "2026-11-11",
+          "date_source": "consecutive",
+          "o": 26.124,
+          "h": 26.435,
+          "l": 26.118,
+          "c": 26.408,
+          "chg": "+1.09%",
+          "vol": "2.82M"
+        },
+        {
+          "date": "2026-11-12",
+          "date_source": "consecutive",
+          "o": 26.408,
+          "h": 26.604,
+          "l": 26.408,
+          "c": 26.587,
+          "chg": "+0.68%",
+          "vol": "2.22M"
+        },
+        {
+          "date": "2026-11-13",
+          "date_source": "consecutive",
+          "o": 26.587,
+          "h": 26.825,
+          "l": 26.587,
+          "c": 26.807,
+          "chg": "+0.83%",
+          "vol": "2.42M"
+        },
+        {
+          "date": "2026-11-14",
+          "date_source": "consecutive",
+          "o": 26.807,
+          "h": 26.901,
+          "l": 26.804,
+          "c": 26.867,
+          "chg": "+0.22%",
+          "vol": "1.98M"
+        },
+        {
+          "date": "2026-11-15",
+          "date_source": "consecutive",
+          "o": 26.867,
+          "h": 26.953,
+          "l": 26.867,
+          "c": 26.895,
+          "chg": "+0.10%",
+          "vol": "1.88M"
+        },
+        {
+          "date": "2026-11-16",
+          "date_source": "consecutive",
+          "o": 26.895,
+          "h": 26.975,
+          "l": 26.895,
+          "c": 26.927,
+          "chg": "+0.12%",
+          "vol": "2.21M"
+        },
+        {
+          "date": "2026-11-17",
+          "date_source": "consecutive",
+          "o": 26.927,
+          "h": 27.039,
+          "l": 26.927,
+          "c": 26.987,
+          "chg": "+0.22%",
+          "vol": "1.96M"
+        },
+        {
+          "date": "2026-11-18",
+          "date_source": "consecutive",
+          "o": 26.987,
+          "h": 27.182,
+          "l": 26.986,
+          "c": 27.107,
+          "chg": "+0.45%",
+          "vol": "2.38M"
+        },
+        {
+          "date": "2026-11-19",
+          "date_source": "consecutive",
+          "o": 27.107,
+          "h": 27.254,
+          "l": 27.107,
+          "c": 27.22,
+          "chg": "+0.42%",
+          "vol": "2.63M"
+        },
+        {
+          "date": "2026-11-20",
+          "date_source": "consecutive",
+          "o": 27.22,
+          "h": 27.371,
+          "l": 27.218,
+          "c": 27.347,
+          "chg": "+0.46%",
+          "vol": "3.01M"
+        },
+        {
+          "date": "2026-11-21",
+          "date_source": "consecutive",
+          "o": 27.347,
+          "h": 27.407,
+          "l": 27.338,
+          "c": 27.366,
+          "chg": "+0.07%",
+          "vol": "3.43M"
+        },
+        {
+          "date": "2026-11-22",
+          "date_source": "consecutive",
+          "o": 27.366,
+          "h": 27.477,
+          "l": 27.363,
+          "c": 27.399,
+          "chg": "+0.12%",
+          "vol": "3.86M"
+        },
+        {
+          "date": "2026-11-23",
+          "date_source": "consecutive",
+          "o": 27.399,
+          "h": 27.504,
+          "l": 27.161,
+          "c": 27.437,
+          "chg": "+0.14%",
+          "vol": "4.14M"
+        },
+        {
+          "date": "2026-11-24",
+          "date_source": "consecutive",
+          "o": 27.437,
+          "h": 27.606,
+          "l": 27.437,
+          "c": 27.566,
+          "chg": "+0.47%",
+          "vol": "1.56M"
+        },
+        {
+          "date": "2026-11-25",
+          "date_source": "consecutive",
+          "o": 27.566,
+          "h": 27.669,
+          "l": 27.566,
+          "c": 27.627,
+          "chg": "+0.22%",
+          "vol": "1.42M"
+        },
+        {
+          "date": "2026-11-26",
+          "date_source": "consecutive",
+          "o": 27.627,
+          "h": 27.735,
+          "l": 27.627,
+          "c": 27.706,
+          "chg": "+0.29%",
+          "vol": "1.96M"
+        },
+        {
+          "date": "2026-11-27",
+          "date_source": "axis_tooltip Fri 27 Nov 26",
+          "o": 27.706,
+          "h": 27.782,
+          "l": 27.706,
+          "c": 27.735,
+          "chg": "+0.10%",
+          "vol": "2.93M"
+        },
+        {
+          "date": "2026-11-28",
+          "date_source": "consecutive",
+          "o": 27.735,
+          "h": 27.782,
+          "l": 27.717,
+          "c": 27.744,
+          "chg": "+0.03%",
+          "vol": "3.94M"
+        },
+        {
+          "date": "2026-11-29",
+          "date_source": "today_partial_matches_header",
+          "o": 27.744,
+          "h": 27.763,
+          "l": 27.736,
+          "c": 27.749,
+          "chg": "+0.02%",
+          "vol": "445.99K"
+        }
+      ],
+      "extra_confirmed": [
+        {
+          "date": "2026-10-20",
+          "date_source": "axis_tooltip Tue 20 Oct 26",
+          "o": 31.085,
+          "h": 31.16,
+          "l": 31.079,
+          "c": 31.094,
+          "chg": "+0.03%",
+          "vol": "9.18M"
+        }
+      ]
+    },
+    "h4": {
+      "interval": "4h",
+      "timezone": "UTC+8",
+      "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+      "visible_window_approx": "about 2026-11-19 to 2026-11-29 from chart axis",
+      "latest_bars_newest_first": [
+        {
+          "o": "27.751",
+          "h": "27.758",
+          "l": "27.742",
+          "c": "27.751",
+          "chg": "+0.00%",
+          "vol": "133.54K",
+          "note": "current partial 4h, newest"
+        },
+        {
+          "o": "27.744",
+          "h": "27.763",
+          "l": "27.736",
+          "c": "27.751",
+          "chg": "+0.02%",
+          "vol": "326.19K"
+        },
+        {
+          "o": "27.741",
+          "h": "27.745",
+          "l": "27.718",
+          "c": "27.744",
+          "chg": "+0.01%",
+          "vol": "145.14K"
+        },
+        {
+          "o": "27.741",
+          "h": "27.753",
+          "l": "27.736",
+          "c": "27.741",
+          "chg": "-0.00%",
+          "vol": "233.06K"
+        },
+        {
+          "o": "27.742",
+          "h": "27.753",
+          "l": "27.717",
+          "c": "27.741",
+          "chg": "-0.00%",
+          "vol": "868.19K"
+        },
+        {
+          "o": "27.747",
+          "h": "27.759",
+          "l": "27.722",
+          "c": "27.742",
+          "chg": "-0.02%",
+          "vol": "1.01M"
+        },
+        {
+          "o": "27.741",
+          "h": "27.76",
+          "l": "27.729",
+          "c": "27.747",
+          "chg": "+0.02%",
+          "vol": "963.56K"
+        },
+        {
+          "o": "27.735",
+          "h": "27.782",
+          "l": "27.734",
+          "c": "27.741",
+          "chg": "+0.02%",
+          "vol": "719.18K"
+        },
+        {
+          "o": "27.753",
+          "h": "27.757",
+          "l": "27.732",
+          "c": "27.735",
+          "chg": "-0.07%",
+          "vol": "228.99K"
+        },
+        {
+          "o": "27.759",
+          "h": "27.766",
+          "l": "27.747",
+          "c": "27.753",
+          "chg": "-0.02%",
+          "vol": "222.32K"
+        },
+        {
+          "o": "27.746",
+          "h": "27.762",
+          "l": "27.736",
+          "c": "27.759",
+          "chg": "+0.05%",
+          "vol": "646.14K"
+        },
+        {
+          "o": "27.745",
+          "h": "27.761",
+          "l": "27.735",
+          "c": "27.746",
+          "chg": "+0.01%",
+          "vol": "757.39K"
+        },
+        {
+          "o": "27.736",
+          "h": "27.782",
+          "l": "27.726",
+          "c": "27.745",
+          "chg": "+0.03%",
+          "vol": "659.41K"
+        },
+        {
+          "o": "27.706",
+          "h": "27.749",
+          "l": "27.706",
+          "c": "27.736",
+          "chg": "+0.11%",
+          "vol": "414.13K"
+        },
+        {
+          "o": "27.73",
+          "h": "27.735",
+          "l": "27.704",
+          "c": "27.706",
+          "chg": "-0.09%",
+          "vol": "134.26K"
+        }
+      ],
+      "confirmed_bar": {
+        "time": "2026-11-26 20:00 UTC+8",
+        "date_source": "axis_tooltip Thu 26 Nov 26 20:00",
+        "o": "27.706",
+        "h": "27.732",
+        "l": "27.701",
+        "c": "27.721",
+        "chg": "+0.06%",
+        "vol": "388.53K"
+      }
+    },
+    "h1": {
+      "interval": "1h",
+      "timezone": "UTC+8",
+      "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+      "visible_window_approx": "chart axis about 2026-11-28 00:00 to 2026-11-29 15:00 UTC+8",
+      "note": "OHLC/Volume from TradingView legend while clicking across the visible 1h window. Bars are a visible-window sample, not a guaranteed complete sequential series with timestamps on every bar. Latest bar time inferred from clock 13:31 UTC+8 on 2026-11-29.",
+      "bars": [
+        {
+          "o": "27.746",
+          "h": "27.752",
+          "l": "27.743",
+          "c": "27.748",
+          "chg": "+0.01%",
+          "vol": "200.46K"
+        },
+        {
+          "o": "27.759",
+          "h": "27.766",
+          "l": "27.747",
+          "c": "27.754",
+          "chg": "-0.02%",
+          "vol": "70.77K"
+        },
+        {
+          "o": "27.758",
+          "h": "27.76",
+          "l": "27.752",
+          "c": "27.753",
+          "chg": "-0.02%",
+          "vol": "30.23K"
+        },
+        {
+          "o": "27.753",
+          "h": "27.759",
+          "l": "27.748",
+          "c": "27.753",
+          "chg": "+0.00%",
+          "vol": "60.66K"
+        },
+        {
+          "o": "27.754",
+          "h": "27.757",
+          "l": "27.752",
+          "c": "27.754",
+          "chg": "+0.00%",
+          "vol": "33.84K"
+        },
+        {
+          "o": "27.754",
+          "h": "27.756",
+          "l": "27.752",
+          "c": "27.752",
+          "chg": "-0.01%",
+          "vol": "64.61K"
+        },
+        {
+          "o": "27.735",
+          "h": "27.751",
+          "l": "27.734",
+          "c": "27.741",
+          "chg": "+0.02%",
+          "vol": "152.47K"
+        },
+        {
+          "o": "27.76",
+          "h": "27.762",
+          "l": "27.739",
+          "c": "27.75",
+          "chg": "-0.04%",
+          "vol": "184.64K"
+        },
+        {
+          "o": "27.75",
+          "h": "27.751",
+          "l": "27.737",
+          "c": "27.741",
+          "chg": "-0.03%",
+          "vol": "188.45K"
+        },
+        {
+          "o": "27.739",
+          "h": "27.746",
+          "l": "27.739",
+          "c": "27.742",
+          "chg": "+0.01%",
+          "vol": "189.02K"
+        },
+        {
+          "o": "27.756",
+          "h": "27.76",
+          "l": "27.729",
+          "c": "27.747",
+          "chg": "-0.03%",
+          "vol": "328.83K"
+        },
+        {
+          "o": "27.747",
+          "h": "27.757",
+          "l": "27.722",
+          "c": "27.745",
+          "chg": "-0.01%",
+          "vol": "299.38K"
+        },
+        {
+          "o": "27.739",
+          "h": "27.752",
+          "l": "27.723",
+          "c": "27.746",
+          "chg": "+0.03%",
+          "vol": "231.43K"
+        },
+        {
+          "o": "27.746",
+          "h": "27.759",
+          "l": "27.723",
+          "c": "27.742",
+          "chg": "-0.02%",
+          "vol": "215.27K"
+        },
+        {
+          "o": "27.741",
+          "h": "27.753",
+          "l": "27.738",
+          "c": "27.746",
+          "chg": "+0.02%",
+          "vol": "214.67K"
+        },
+        {
+          "o": "27.74",
+          "h": "27.745",
+          "l": "27.735",
+          "c": "27.741",
+          "chg": "+0.00%",
+          "vol": "103.57K"
+        },
+        {
+          "o": "27.741",
+          "h": "27.744",
+          "l": "27.739",
+          "c": "27.74",
+          "chg": "-0.00%",
+          "vol": "94.84K"
+        },
+        {
+          "o": "27.744",
+          "h": "27.746",
+          "l": "27.736",
+          "c": "27.741",
+          "chg": "-0.01%",
+          "vol": "60K"
+        },
+        {
+          "o": "27.741",
+          "h": "27.745",
+          "l": "27.738",
+          "c": "27.744",
+          "chg": "+0.01%",
+          "vol": "53.57K"
+        },
+        {
+          "o": "27.75",
+          "h": "27.756",
+          "l": "27.738",
+          "c": "27.751",
+          "chg": "+0.00%",
+          "vol": "80.31K"
+        },
+        {
+          "o": "27.744",
+          "h": "27.753",
+          "l": "27.743",
+          "c": "27.751",
+          "chg": "+0.03%",
+          "vol": "39.07K"
+        },
+        {
+          "o": "27.751",
+          "h": "27.763",
+          "l": "27.748",
+          "c": "27.757",
+          "chg": "+0.02%",
+          "vol": "96.84K"
+        },
+        {
+          "o": "27.757",
+          "h": "27.761",
+          "l": "27.736",
+          "c": "27.75",
+          "chg": "-0.02%",
+          "vol": "109.98K"
+        },
+        {
+          "o": "27.751",
+          "h": "27.758",
+          "l": "27.742",
+          "c": "27.752",
+          "chg": "+0.01%",
+          "vol": "84.97K"
+        },
+        {
+          "o": "27.752",
+          "h": "27.755",
+          "l": "27.747",
+          "c": "27.75",
+          "chg": "-0.01%",
+          "vol": "49.49K",
+          "note": "latest/partial 1h bar at about 13:31 UTC+8"
+        }
+      ]
+    }
+  },
+  "consensus": {
+    "validator_or_node_count": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "验证者 API 与共识 RPC 不可用；文档只写初始上限 100，非今日人数；net_peerCount=50 不是验证者数"
+    },
+    "consensus_stake_and_reward_rate": {
+      "value": null,
+      "status": "未获取到"
+    },
+    "app_layer_staking_not_consensus": {
+      "sRM": {
+        "contract": "0xbb72F6b6426E63cdd997D38107a1FE87d8808784",
+        "total_supply": 13679874.946451617,
+        "holders": 9,
+        "observed_at": "2026-11-29T13:14:00+08:00",
+        "note": "sRM 可能 rebase，不可直接当 1:1 质押 RM"
+      },
+      "labeled_staking_contracts_rm_sum": 11487980.400758,
+      "supply_at_time": 17216061.00239546,
+      "staked_pct_derived": 66.73,
+      "staked_pct_note": "仅五个标注质押合约合计 / 当时供应",
+      "phalanx_printed_staked_pct": {
+        "value": 69.65,
+        "as_of": "2026-11-09"
+      }
+    },
+    "live_reward_rate": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "spartanar.org 为 JS 壳"
+    }
+  },
+  "phalanx": {
+    "source": "https://spartanphalanx.app/#terms",
+    "observed_from": "2026-11-29T13:08:00+08:00",
+    "observed_to": "2026-11-29T13:11:00+08:00",
+    "library_version": "v22.8",
+    "library_updated": "2026-11-27",
+    "dashboard_as_of": "2026-11-09",
+    "note": "仪表盘仍写 As shown on spartanar.org on 9 November 2026，不是 11-29 实时数。",
+    "rm_supply": 14684764,
+    "rm_supply_note": 14684777.24,
+    "tvl_usd": 319001132,
+    "treasury_mv_usd": 76221784,
+    "treasury_rfv_usd": 13549842,
+    "treasury_contract": "0x4A9f64917Bd06ffcB03b2910445b451C04e3f2A1",
+    "staked_pct": 69.65,
+    "mcap_usd": 456610641,
+    "protocol_owned_liquidity_usd": 76221784,
+    "flexible_pool_usd": 93113016,
+    "lp_bond_balance_usd": 170935113,
+    "buyback_fund_usdt_printed": 4710668.03,
+    "dip_buy_rm": 49423.94,
+    "burned_rm": 97719.33,
+    "rm_price_usd": 31.16,
+    "bond_prices": [
+      {
+        "term_days": 180,
+        "price_usd": 30.3089,
+        "discount_pct": 2.79
+      },
+      {
+        "term_days": 360,
+        "price_usd": 26.0668,
+        "discount_pct": 19.52
+      },
+      {
+        "term_days": 540,
+        "price_usd": 24.7272,
+        "discount_pct": 26.0
+      }
+    ],
+    "onchain_contrast_2026_11_29": {
+      "treasury_almost_no_bridged_dai_usdt": true,
+      "buyback_address": "0xe5991e066dEfeBbE3b5cd076274792fD8C182059",
+      "buyback_address_usdt_today": 5169239.2691,
+      "note": "今日链上对照，不要覆盖印刷数"
+    }
+  },
+  "o2_tax": {
+    "current_tier": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "Ave、浏览器、Phalanx 均无当前档位实时标签"
+    },
+    "ave_header_tax": {
+      "buy_pct": 0.3,
+      "sell_pct": 5.3,
+      "kind": "实时快照",
+      "at": "2026-11-29T13:32:00+08:00"
+    },
+    "ave_audit_tax": {
+      "buy_pct": 0,
+      "sell_pct": 5,
+      "risk_assessment_pct": 20,
+      "note": "与页眉不一致，原样列出"
+    },
+    "mechanism_from_phalanx_not_live_tier": {
+      "source": "https://spartanphalanx.app/#o2",
+      "buy_tax_pct": 0,
+      "sell_tax_start_pct": 5,
+      "bands": [
+        {
+          "price_drop_pct": "5-8",
+          "tax_pct": "8-13"
+        },
+        {
+          "price_drop_pct": "8-15",
+          "tax_pct": "13-20"
+        },
+        {
+          "price_drop_pct": ">=15",
+          "tax_pct": "20-30"
+        }
+      ],
+      "trigger": "相对 3 小时均价跌超 5% 则分档上调",
+      "reassess_hours": 3
+    }
+  },
+  "unreconciled_conflicts": [
+    "USDT 价：浏览器 $2.26 vs CoinGecko $1.45 vs 池/DefiLlama 常用 $1",
+    "LGNS 价/市值/量：浏览器与 CoinGecko 不一致",
+    "桥 24h：$5,032,334 vs 协议 $4,925,129",
+    "RM 供应：Ave Token Info 7.97M vs AUDIT/浏览器约 17.21M vs Phalanx 11-09 的 14.685M",
+    "链 TVL：DefiLlama 今日约 $4.066 亿 vs Phalanx 11-09 $3.190 亿 vs 浏览器 null",
+    "国库与回购基金：11-09 印刷数 vs 今日链上余额不一致"
+  ]
+}

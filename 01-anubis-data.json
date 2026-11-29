@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "grab_round": 1,
+    "observed_from": "2026-11-27T09:38:00+08:00",
+    "observed_to": "2026-11-27T09:51:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "disclaimer": "所有数字均为页面原样，未推算、未校正。抓不到的字段 status 为未获取，value 为 null。"
+  },
+  "anubis_explorer": {
+    "source": "https://browser.anubispace.org",
+    "observed_at": "2026-11-27T09:38:00+08:00",
+    "tvl": {
+      "value": null,
+      "status": "未获取",
+      "note": "首页、/stats、/tokens 均无 TVL 字段；官方站指向 DefiLlama 与 Anubis Bridge，桥页面打开后为空白"
+    },
+    "bridge_volume_24h": {
+      "value": null,
+      "status": "未获取"
+    },
+    "bridge_volume_30d": {
+      "value": null,
+      "status": "未获取"
+    },
+    "gas": {
+      "gas_fee_usd": {
+        "display": "< $0.01",
+        "status": "ok",
+        "source": "https://browser.anubispace.org/gas-tracker",
+        "page_updated_at": "2026-11-27T09:39:50+08:00"
+      },
+      "network_utilization_pct": 10.89,
+      "network_load": "low load",
+      "fast": {
+        "display_usd": "< $0.01",
+        "gwei_per_tx": 12.7,
+        "time_s": 1,
+        "base": 0,
+        "priority": 13
+      },
+      "normal": {
+        "display_usd": "< $0.01",
+        "gwei_per_tx": 12.1,
+        "time_s": 3.1,
+        "base": 0,
+        "priority": 12
+      },
+      "slow": {
+        "display_usd": "< $0.01",
+        "gwei_per_tx": 12,
+        "time_s": 5.1,
+        "base": 0,
+        "priority": 12
+      },
+      "tx_fees_24h": {
+        "display": "32.401K DAI",
+        "source": "https://browser.anubispace.org/stats"
+      },
+      "avg_tx_fee_24h": {
+        "display": "0.024 DAI"
+      },
+      "transactions_24h": {
+        "display": "1.367M"
+      },
+      "daily_transactions_home": {
+        "display": "1.37M",
+        "note": "首页首次加载，当日尚未结束；当时网络利用率 6.53%"
+      },
+      "gas_chart_latest_points": {
+        "value": null,
+        "status": "未获取"
+      }
+    },
+    "tokens": [
+      {
+        "symbol": "LGNS",
+        "name": "Longinus",
+        "contract": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8",
+        "price_usd": 0.123839,
+        "circulating_mcap_usd": 692517690.4,
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "source": "https://browser.anubispace.org/token/0x4D1D808a081FdAc440703b3765FC61f8028C06B8"
+      },
+      {
+        "symbol": "DAI",
+        "contract": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
+        "price_usd": 1.0,
+        "circulating_mcap_usd": 310946557.6,
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "source": "浏览器代币页"
+      },
+      {
+        "symbol": "USDT",
+        "name": "Bridged USDT",
+        "contract": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
+        "price_usd": 1.39,
+        "price_note": "页面原样，未校正",
+        "circulating_mcap_usd": 263689721.87,
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "source": "浏览器代币页"
+      },
+      {
+        "symbol": "USDC",
+        "name": "Bridged USDC",
+        "contract": "0x7DD9c7cBC32dF500Fa3C06fD60Cd62C4E97B2eEF",
+        "price_usd": 0.999558,
+        "circulating_mcap_usd": 1947098.75,
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "source": "浏览器代币页"
+      },
+      {
+        "symbol": "ETH",
+        "name": "Bridged ETH",
+        "contract": "0xCA326ae4fE47d07e7D20421170DADAcD92eD694C",
+        "price_usd": 1700.68,
+        "circulating_mcap_usd": 485283.32,
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "source": "浏览器代币页"
+      },
+      {
+        "symbol": "ANB",
+        "contract": "0x42Fb53153493AF70206d308dB3d171421c5d7359",
+        "price_usd": null,
+        "status": "未获取",
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "total_supply": 42000000
+      },
+      {
+        "symbol": "ANB",
+        "contract": "0x228BA3A852442193B19598A3e3Ae56c567cA6547",
+        "price_usd": null,
+        "status": "未获取",
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "total_supply": 1021000000
+      },
+      {
+        "symbol": "RM",
+        "contract": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
+        "price_usd": null,
+        "status": "未获取",
+        "note": "浏览器无报价",
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "total_supply": 16950267.538
+      },
+      {
+        "symbol": "GD",
+        "contract": "0x21b6B0b3FaB224921d3054d187E324a673411B4c",
+        "price_usd": null,
+        "status": "未获取",
+        "volume_24h": {
+          "value": null,
+          "status": "未获取"
+        },
+        "total_supply": 390000
+      }
+    ]
+  },
+  "ave_rm": {
+    "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+    "observed_from": "2026-11-27T09:47:00+08:00",
+    "observed_to": "2026-11-27T09:49:00+08:00",
+    "kind": "实时快照",
+    "price_usd": 27.73,
+    "change_24h_pct": 0.23,
+    "mcap_usd_display": "$221M",
+    "fdv_usd_display": "$221M",
+    "token_info_total_supply_display": "7.97M",
+    "audit_total_supply_display": "16.95M",
+    "liquidity_usd_display": "$74.7M",
+    "main_pair": {
+      "name": "RM/USDT",
+      "fee_pct": 0.3,
+      "volume_24h_usd_display": "$2.02M"
+    },
+    "holders_display": "681K",
+    "audit_holders_display": "682.3K",
+    "tax_header": {
+      "buy_pct": 0.3,
+      "sell_pct": 5.3
+    },
+    "tax_audit": {
+      "buy_pct": 0,
+      "sell_pct": 5
+    },
+    "buy_24h_usd_display": "$1.03M",
+    "sell_24h_usd_display": "$990K",
+    "net_24h_usd_display": "+$44.6K"
+  },
+  "phalanx": {
+    "source": "https://spartanphalanx.app/#terms",
+    "library_version": "v22.7",
+    "library_updated": "2026-11-20",
+    "dashboard_as_of": "2026-11-09",
+    "note": "仪表盘标注为 2026年11月9日数据，不是 11月27日实时数。",
+    "rm_supply": 14684764,
+    "tvl_usd": 319001132,
+    "treasury_mv_usd": 76221784,
+    "treasury_rfv_usd": 13549842,
+    "staked_pct": 69.65,
+    "mcap_usd": 456610641,
+    "protocol_owned_liquidity_usd": 76221784,
+    "flexible_pool_usd": 93113016,
+    "lp_bond_balance_usd": 170935113,
+    "buyback_fund_usdt": 4710668.03,
+    "burned_rm": 97719.33,
+    "rm_price_usd": 31.16,
+    "rm_price_note": "RocketSwap 债券页显示价格，数据日期 2026-11-09",
+    "flexible_per_rebase_pct": 0.2832,
+    "rebase": {
+      "times_per_day": 2,
+      "cap": "none",
+      "index": 2.4833
+    },
+    "long_term_caps": [
+      "4x",
+      "4.5x",
+      "5x"
+    ],
+    "bond_discounts_pct": [
+      2.79,
+      19.52,
+      26.0
+    ],
+    "bond_prices": [
+      {
+        "term_days": 180,
+        "price_usd": 30.3089,
+        "discount_pct": 2.79
+      },
+      {
+        "term_days": 360,
+        "price_usd": 26.0668,
+        "discount_pct": 19.52
+      },
+      {
+        "term_days": 540,
+        "price_usd": 24.7272,
+        "discount_pct": 26.0
+      }
+    ],
+    "stability_vault_pct": 250,
+    "energy_ratios_pct": [
+      260,
+      557
+    ],
+    "fees": {
+      "base_pct": 5,
+      "protection_pct": 1,
+      "note": "Charge 池页面的基础费与保护费"
+    },
+    "turbine_extra_ratio_pct": 1,
+    "historical_news_not_live": {
+      "price_stability_fund_usdt": 1000000,
+      "rm_usdt_liquidity_usdt": 28153200,
+      "note": "资料库旧新闻，非 11月27日实时状态"
+    }
+  },
+  "o2_tax": {
+    "current_tier": {
+      "value": null,
+      "status": "未获取",
+      "note": "各站均无“当前 O2 税档”的实时标签"
+    },
+    "anomaly_or_support_fund_move_2026_11_27": {
+      "detected": false,
+      "status": "未见",
+      "checked": [
+        "Anubis 浏览器首页/stats/tokens/代币页",
+        "Ave RM 代币页 + AUDIT + 市场行",
+        "Phalanx Terms today、O² 说明与幻灯片"
+      ],
+      "live_flow_from_ave": {
+        "buy_24h_usd_display": "$1.03M",
+        "sell_24h_usd_display": "$990K",
+        "net_24h_usd_display": "+$44.6K",
+        "liquidity_display": "$74.7M"
+      }
+    },
+    "mechanism_from_phalanx_not_live_tier": {
+      "source": "https://spartanphalanx.app/#o2",
+      "sell_tax_start_pct": 5,
+      "sell_tax_max_pct": 30,
+      "trigger": "价格相对 3 小时均线下跌超过 5% 则分档上调",
+      "reassess_hours": 3,
+      "buy_tax_pct": 0,
+      "sale_buyback_pct": 1.2,
+      "sale_buyback_targets": [
+        "RM",
+        "GD"
+      ],
+      "extra_tax_split": {
+        "burn_pct": 65,
+        "share_pct": 35
+      },
+      "note": "机制说明，不是 11月27日的实时档位"
+    }
+  }
+}
