@@ -14,9 +14,9 @@
     "disclaimer": "页面/API 原样，未校正。推算项另附公式。抓不到的字段 status 为未获取到。",
     "page_update": {
       "observed_from": "2026-11-29T17:07:00+08:00",
-      "observed_to": "2026-11-29T17:11:11+08:00",
+      "observed_to": "2026-11-29T17:41:29+08:00",
       "timezone": "Asia/Shanghai",
-      "note": "迷你走势、跨链对比、社区热度、前五十持仓与小时 K 线的抓取窗口。"
+      "note": "迷你走势、跨链对比、社区热度、前五十持仓与小时 K 线的抓取窗口。跨链对比于 2026-11-29 17:36–17:41（上海时间）扩展刷新。"
     }
   },
   "anubis_tvl": {
@@ -7037,17 +7037,28 @@
   },
   "cross_chain": {
     "title": "跨链对比",
-    "observed_tvl_at": "2026-11-29T17:07:00+08:00",
+    "observed_from": "2026-11-29T17:36:54+08:00",
+    "observed_to": "2026-11-29T17:41:29+08:00",
+    "observed_tvl_at": "2026-11-29T17:36:56+08:00",
     "tvl_window_as_of": "2026-11-29T08:00:00+08:00",
     "tvl_kind": "DefiLlama 日切快照，同一日期窗口",
-    "tps_observed_at": "2026-11-29T17:11:00+08:00",
-    "disclaimer": "TVL 用同一套 DefiLlama 日切；TPS 来源不同，不能直接当成同一口径。页面/API 原样，未校正。",
+    "tps_observed_from": "2026-11-29T17:38:43+08:00",
+    "tps_observed_to": "2026-11-29T17:39:18+08:00",
+    "projects_definition": "DefiLlama https://api.llama.fi/protocols 返回列表中，chains 数组包含该链名称的协议条数。含 CEX、桥、DEX 等该接口收录的全部类型，未剔除、未对口径作校正。BSC 在该接口中的链名是 Binance，按 Binance 计数；Optimism 的链名是 Optimism（v2/chains 当前列表现用名是 OP Mainnet，本计数仍按 protocols 里的 Optimism）。",
+    "projects_source": "https://api.llama.fi/protocols",
+    "projects_observed_at": "2026-11-29T17:36:56+08:00",
+    "projects_total_protocols_in_api": 9134,
+    "l2beat_note": "已读取 https://l2beat.com/api/scaling/summary（2026-11-29T17:36:56+08:00），摘要含 90 个扩容项目，统计的是 L2/链本身，不是各链上的生态应用数，因此未用作「生态项目数量」。",
+    "disclaimer": "TVL 用同一套 DefiLlama 日切；TPS、Gas/交易费来源和单位不同，不能直接当成同一口径。生态项目数按上方定义原样计数。页面/API 原样，未校正。",
     "chains": [
       {
         "name": "Anubis",
+        "display_name": "Anubis",
         "tvl_usd": 407286140,
+        "tvl_prior_day_usd": 408735202,
         "tvl_as_of": "2026-11-29T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Anubis",
+        "tvl_fetched_at": "2026-11-29T17:36:54+08:00",
         "tvl_change_1d_pct": -0.3545234158715794,
         "tvl_spark": [
           {
@@ -7088,77 +7099,49 @@
         ],
         "tps_official": null,
         "tps_official_status": "未获取到",
-        "tps_official_reason": "浏览器与官方站点无 TPS 字段；Chainspect 页面也未用来作为 Anubis 数据源。",
-        "tps_derived": 16.330972,
+        "tps_official_reason": "浏览器与官方站点无 TPS 字段；Chainspect 无 Anubis 页面，未作为该链数据源。",
+        "tps": null,
+        "tps_derived": 16.330972222222222,
         "tps_derived_formula": "1410996 / 86400",
         "tps_derived_as_of": "2026-11-28（浏览器日交易图最近完整日）",
-        "tps_derived_source": "https://browser.anubispace.org/api/v2/stats/charts/transactions"
-      },
-      {
-        "name": "Solana",
-        "tvl_usd": 4547973387,
-        "tvl_as_of": "2026-11-29T08:00:00+08:00",
-        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Solana",
-        "tvl_change_1d_pct": -1.3782490083493466,
-        "tvl_spark": [
-          {
-            "t": "2026-11-23",
-            "as_of": "2026-11-23T08:00:00+08:00",
-            "v": 4617460710
+        "tps_derived_source": "https://browser.anubispace.org/api/v2/stats/charts/transactions",
+        "tps_derived_fetched_at": "2026-11-29T17:39:22+08:00",
+        "gas": {
+          "explorer": {
+            "status": "ok",
+            "model": "gwei",
+            "unit": "gwei",
+            "slow": 12.41,
+            "average": 12.97,
+            "fast": 15.4,
+            "gas_price_updated_at_api": "2026-11-29T09:36:50.110300Z",
+            "as_of": "2026-11-29T17:36:50+08:00",
+            "fetched_at": "2026-11-29T17:36:58+08:00",
+            "source": "https://browser.anubispace.org/api/v2/stats",
+            "note": "浏览器 gas_prices 字段，单位按该接口惯例为 gwei。gas_price_updated_at 原值 2026-11-29T09:36:50.110300Z，换算为上海时间 2026-11-29T17:36:50+08:00。"
           },
-          {
-            "t": "2026-11-24",
-            "as_of": "2026-11-24T08:00:00+08:00",
-            "v": 4634693799
-          },
-          {
-            "t": "2026-11-25",
-            "as_of": "2026-11-25T08:00:00+08:00",
-            "v": 4521957343
-          },
-          {
-            "t": "2026-11-26",
-            "as_of": "2026-11-26T08:00:00+08:00",
-            "v": 4581417778
-          },
-          {
-            "t": "2026-11-27",
-            "as_of": "2026-11-27T08:00:00+08:00",
-            "v": 4627855068
-          },
-          {
-            "t": "2026-11-28",
-            "as_of": "2026-11-28T08:00:00+08:00",
-            "v": 4611531778
-          },
-          {
-            "t": "2026-11-29",
-            "as_of": "2026-11-29T08:00:00+08:00",
-            "v": 4547973387
+          "chainspect_avg_tx_fee": {
+            "status": "未获取到",
+            "reason": "Chainspect 无 Anubis 链页面，未获取到平均交易费。"
           }
-        ],
-        "tps_official": null,
-        "tps_official_status": "第三方页面",
-        "tps": 1068,
-        "tps_kind": "Chainspect 页面原样 TPS (1H)",
-        "tps_source": "https://chainspect.app/chain/solana",
-        "tps_as_of": "2026-11-29T17:11:00+08:00",
-        "tps_change_1h_pct": -6.89,
-        "tps_rpc_additional": {
-          "source": "https://api.mainnet-beta.solana.com",
-          "method": "getRecentPerformanceSamples",
-          "observed_at": "2026-11-29T17:09:00+08:00",
-          "latest_60s_tps": 1109.2333333333333,
-          "latest_slot": 475302212,
-          "avg_5_samples_tps": 1126.3566666666666,
-          "note": "官方 RPC 样本，口径与 Chainspect 1 小时值不同，不互相替代。"
+        },
+        "projects": {
+          "count": 8,
+          "llama_chain_name": "Anubis",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
         }
       },
       {
         "name": "Ethereum",
+        "display_name": "以太坊（Ethereum）",
         "tvl_usd": 36076872165,
+        "tvl_prior_day_usd": 36358723280,
         "tvl_as_of": "2026-11-29T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Ethereum",
+        "tvl_fetched_at": "2026-11-29T17:36:54+08:00",
         "tvl_change_1d_pct": -0.7751953027323132,
         "tvl_spark": [
           {
@@ -7199,23 +7182,252 @@
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
-        "tps": 15.05,
+        "tps": 16.9574,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/ethereum",
-        "tps_as_of": "2026-11-29T17:11:00+08:00",
-        "tps_change_1h_pct": -2.93,
-        "explorer_note": {
-          "source": "https://eth.blockscout.com/api/v2/stats",
-          "observed_at": "2026-11-29T17:09:00+08:00",
-          "transactions_today": 1923672,
-          "note": "有当日交易数字段，但不是官方 TPS；未把它当作对比 TPS。"
+        "tps_as_of": "2026-11-29T17:38:43+08:00",
+        "tps_change_1h_pct": 12.647557,
+        "tps_raw_change": 0.12647557,
+        "tps_meta_running": 16.96,
+        "gas": {
+          "explorer": {
+            "status": "ok",
+            "model": "gwei",
+            "unit": "gwei",
+            "slow": 0.08,
+            "average": 0.27,
+            "fast": 1.65,
+            "gas_price_updated_at_api": "2026-11-29T09:36:36.394470Z",
+            "as_of": "2026-11-29T17:36:36+08:00",
+            "fetched_at": "2026-11-29T17:36:58+08:00",
+            "source": "https://eth.blockscout.com/api/v2/stats",
+            "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。gas_price_updated_at 原值 2026-11-29T09:36:36.394470Z，换算为上海时间 2026-11-29T17:36:36+08:00。"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 4.30536e-05,
+            "native_change": -0.371855142030741,
+            "native_token": "ETH",
+            "usd_value": 0.0707303,
+            "usd_change": -0.379461111071528,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:38:43+08:00",
+            "source": "https://chainspect.app/chain/ethereum",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 1914,
+          "llama_chain_name": "Ethereum",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        }
+      },
+      {
+        "name": "Solana",
+        "display_name": "Solana",
+        "tvl_usd": 4547973387,
+        "tvl_prior_day_usd": 4611531778,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Solana",
+        "tvl_fetched_at": "2026-11-29T17:36:54+08:00",
+        "tvl_change_1d_pct": -1.3782490083493466,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 4617460710
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 4634693799
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 4521957343
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 4581417778
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 4627855068
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 4611531778
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 4547973387
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 1067.5343,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/solana",
+        "tps_as_of": "2026-11-29T17:38:45+08:00",
+        "tps_change_1h_pct": -6.892028,
+        "tps_raw_change": -0.06892028,
+        "tps_meta_running": null,
+        "gas": {
+          "explorer": {
+            "status": "未获取到",
+            "reason": "Solana 不是 EVM gwei 模型。本次未另取官方 lamport 费用接口，平均交易费用 Chainspect 原样值。",
+            "model": "solana_fee"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 3.29254e-05,
+            "native_change": 0.042256932152645,
+            "native_token": "SOL",
+            "usd_value": 0.0023156,
+            "usd_change": 0.0232073038829425,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:38:45+08:00",
+            "source": "https://chainspect.app/chain/solana",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 479,
+          "llama_chain_name": "Solana",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        },
+        "tps_rpc_additional": {
+          "source": "https://api.mainnet-beta.solana.com",
+          "method": "getRecentPerformanceSamples",
+          "params": [
+            5
+          ],
+          "observed_at": "2026-11-29T17:41:29+08:00",
+          "latest_60s_tps": 1068.7833333333333,
+          "latest_slot": 475311258,
+          "avg_5_samples_tps": 1142.7333333333333,
+          "note": "官方 RPC 样本，口径与 Chainspect 1 小时值不同，不互相替代。"
+        }
+      },
+      {
+        "name": "Tron",
+        "display_name": "波场（Tron）",
+        "tvl_usd": 4283839302,
+        "tvl_prior_day_usd": 4325753599,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Tron",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
+        "tvl_change_1d_pct": -0.9689478617018195,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 4445888544
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 4481359223
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 4449020722
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 4411743972
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 4400705424
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 4325753599
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 4283839302
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 139.2124,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/tron",
+        "tps_as_of": "2026-11-29T17:39:00+08:00",
+        "tps_change_1h_pct": 6.866645,
+        "tps_raw_change": 0.06866645,
+        "tps_meta_running": 139.0,
+        "gas": {
+          "explorer": {
+            "status": "ok",
+            "model": "tron_energy_bandwidth",
+            "unit": "原样字段，未换算",
+            "note": "波场是能量/带宽模型，与 EVM gwei 不可直接比较，未换算成统一单位。",
+            "getEnergyFee": 100,
+            "getTransactionFee": 1000,
+            "getFreeNetLimit": 600,
+            "energy_prices_raw": "0:100,1542607200000:20,1544724000000:10,1606240800000:40,1613044800000:140,1635422400000:280,1670133600000:420,1726747200000:210,1756468800000:100",
+            "energy_prices_latest_entry": "1756468800000:100",
+            "energy_prices_latest_time": "2025-08-29T20:00:00+08:00",
+            "bandwidth_prices_raw": "0:10,1606240800000:40,1613044800000:140,1627279200000:1000",
+            "bandwidth_prices_latest_entry": "1627279200000:1000",
+            "bandwidth_prices_latest_time": "2021-07-26T14:00:00+08:00",
+            "params_source": "https://api.trongrid.io/wallet/getchainparameters",
+            "params_fetched_at": "2026-11-29T17:39:24+08:00",
+            "energy_source": "https://api.trongrid.io/wallet/getenergyprices",
+            "energy_fetched_at": "2026-11-29T17:39:23+08:00",
+            "bandwidth_source": "https://api.trongrid.io/wallet/getbandwidthprices",
+            "bandwidth_fetched_at": "2026-11-29T17:39:25+08:00",
+            "as_of": "2026-11-29T17:39:25+08:00"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 0.150892,
+            "native_change": -0.204002387795766,
+            "native_token": "TRX",
+            "usd_value": 0.0451236,
+            "usd_change": -0.207777740788236,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:39:00+08:00",
+            "source": "https://chainspect.app/chain/tron",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 102,
+          "llama_chain_name": "Tron",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
         }
       },
       {
         "name": "Base",
+        "display_name": "Base",
         "tvl_usd": 4607164172,
+        "tvl_prior_day_usd": 4617249348,
         "tvl_as_of": "2026-11-29T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Base",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
         "tvl_change_1d_pct": -0.21842389786396263,
         "tvl_spark": [
           {
@@ -7256,17 +7468,48 @@
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
-        "tps": 73.51,
+        "tps": 118.187,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/base",
-        "tps_as_of": "2026-11-29T17:11:00+08:00",
-        "tps_change_1h_pct": 5.72
+        "tps_as_of": "2026-11-29T17:38:47+08:00",
+        "tps_change_1h_pct": 60.776984,
+        "tps_raw_change": 0.60776984,
+        "tps_meta_running": 118.0,
+        "gas": {
+          "explorer": {
+            "status": "未获取到",
+            "reason": "base.blockscout.com/api/v2/stats 返回 403，未采用。"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 3.61431e-06,
+            "native_change": -0.286462320426236,
+            "native_token": null,
+            "usd_value": 0.00593775,
+            "usd_change": -0.295102230801804,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:38:47+08:00",
+            "source": "https://chainspect.app/chain/base",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 935,
+          "llama_chain_name": "Base",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        }
       },
       {
         "name": "BSC",
+        "display_name": "BSC",
         "tvl_usd": 4210038121,
+        "tvl_prior_day_usd": 4301688224,
         "tvl_as_of": "2026-11-29T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/BSC",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
         "tvl_change_1d_pct": -2.1305612640326954,
         "tvl_spark": [
           {
@@ -7306,19 +7549,49 @@
           }
         ],
         "tps_official": null,
-        "tps_official_status": "未获取到",
-        "tps": null,
-        "tps_kind": null,
-        "tps_source": null,
-        "tps_as_of": null,
-        "tps_change_1h_pct": null,
-        "tps_official_reason": "本次未从可验证的公开接口或页面读到该链 TPS。"
+        "tps_official_status": "第三方页面",
+        "tps": 212.0895,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/bnb-chain",
+        "tps_as_of": "2026-11-29T17:38:49+08:00",
+        "tps_change_1h_pct": 1.7476909999999999,
+        "tps_raw_change": 0.01747691,
+        "tps_meta_running": 212.0,
+        "gas": {
+          "explorer": {
+            "status": "未获取到",
+            "reason": "bsc.blockscout.com/api/v2/stats 返回 404；BscScan gasoracle 返回文档站 HTML，未采用。"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 3.49324e-05,
+            "native_change": -0.0174772095566582,
+            "native_token": "BNB",
+            "usd_value": 0.019205,
+            "usd_change": -0.0263104265049268,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:38:49+08:00",
+            "source": "https://chainspect.app/chain/bnb-chain",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 1163,
+          "llama_chain_name": "Binance",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": "该接口中 BSC 对应的链名是 Binance。"
+        }
       },
       {
         "name": "Arbitrum",
+        "display_name": "Arbitrum",
         "tvl_usd": 1192159530,
+        "tvl_prior_day_usd": 1208803542,
         "tvl_as_of": "2026-11-29T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Arbitrum",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
         "tvl_change_1d_pct": -1.3768996715927888,
         "tvl_spark": [
           {
@@ -7358,13 +7631,401 @@
           }
         ],
         "tps_official": null,
-        "tps_official_status": "未获取到",
-        "tps": null,
-        "tps_kind": null,
-        "tps_source": null,
-        "tps_as_of": null,
-        "tps_change_1h_pct": null,
-        "tps_official_reason": "本次未从可验证的公开接口或页面读到该链 TPS。"
+        "tps_official_status": "第三方页面",
+        "tps": 7.4879,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/arbitrum",
+        "tps_as_of": "2026-11-29T17:38:57+08:00",
+        "tps_change_1h_pct": -60.432562999999995,
+        "tps_raw_change": -0.60432563,
+        "tps_meta_running": 7.49,
+        "gas": {
+          "explorer": {
+            "status": "未获取到",
+            "reason": "arbitrum.blockscout.com/api/v2/stats 返回 403，未采用。"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 7.26807e-06,
+            "native_change": 0.0994081380637897,
+            "native_token": null,
+            "usd_value": 0.0119403,
+            "usd_change": 0.0860958356082455,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:38:57+08:00",
+            "source": "https://chainspect.app/chain/arbitrum",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 1058,
+          "llama_chain_name": "Arbitrum",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        }
+      },
+      {
+        "name": "Avalanche",
+        "display_name": "Avalanche",
+        "tvl_usd": 426181953,
+        "tvl_prior_day_usd": 433471402,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Avalanche",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
+        "tvl_change_1d_pct": -1.6816447328167683,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 428897760
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 438285292
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 428993421
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 432421210
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 432411996
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 433471402
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 426181953
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 3.4059,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/avalanche",
+        "tps_as_of": "2026-11-29T17:39:03+08:00",
+        "tps_change_1h_pct": 87.374154,
+        "tps_raw_change": 0.87374154,
+        "tps_meta_running": 3.41,
+        "gas": {
+          "explorer": {
+            "status": "ok",
+            "model": "gasoracle_raw_unlabeled_unit",
+            "note": "Snowtrace 兼容 Etherscan 的 gasoracle 原样字段。接口未标注单位；数值量级接近 wei，本次未自行换算。",
+            "SafeGasPrice": "7538700000",
+            "ProposeGasPrice": "7538700000",
+            "FastGasPrice": "7538700000",
+            "suggestBaseFee": "7500000000",
+            "LastBlock": "101704002",
+            "source": "https://api.snowtrace.io/api?module=gastracker&action=gasoracle",
+            "as_of": "2026-11-29T17:39:33+08:00",
+            "fetched_at": "2026-11-29T17:39:33+08:00"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 0.00347101,
+            "native_change": -0.134367637303832,
+            "native_token": "AVAX",
+            "usd_value": 0.0223135,
+            "usd_change": -0.157746490558232,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:39:03+08:00",
+            "source": "https://chainspect.app/chain/avalanche",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 573,
+          "llama_chain_name": "Avalanche",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        }
+      },
+      {
+        "name": "Polygon",
+        "display_name": "Polygon",
+        "tvl_usd": 583292376,
+        "tvl_prior_day_usd": 595859953,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Polygon",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
+        "tvl_change_1d_pct": -2.109149463179312,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 632501709
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 639062767
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 585552653
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 594418566
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 589375582
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 595859953
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 583292376
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 47.7249,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/polygon",
+        "tps_as_of": "2026-11-29T17:39:07+08:00",
+        "tps_change_1h_pct": 16.660841,
+        "tps_raw_change": 0.16660841,
+        "tps_meta_running": 47.72,
+        "gas": {
+          "explorer": {
+            "status": "ok",
+            "model": "polygon_gasstation_v2",
+            "unit": "gwei（Polygon Gas Station 官方文档口径）",
+            "safeLow_maxFee": 385.3835172,
+            "standard_maxFee": 385.3835172,
+            "fast_maxFee": 385.3835172,
+            "safeLow_maxPriorityFee": 25,
+            "standard_maxPriorityFee": 25,
+            "fast_maxPriorityFee": 25,
+            "estimatedBaseFee": 240.255678133,
+            "blockNumber": 98159787,
+            "blockTimestamp_api": 1795945160,
+            "as_of": "2026-11-29T17:39:20+08:00",
+            "fetched_at": "2026-11-29T17:39:23+08:00",
+            "source": "https://gasstation.polygon.technology/v2",
+            "note": "Polygon Gas Station v2 原样字段。文档口径为 gwei。blockTimestamp 原值 1795945160，换算为上海时间 2026-11-29T17:39:20+08:00。"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 0.142029,
+            "native_change": 0.120014622688457,
+            "native_token": "POL",
+            "usd_value": 0.010703,
+            "usd_change": 0.0884266486542237,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:39:07+08:00",
+            "source": "https://chainspect.app/chain/polygon",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 730,
+          "llama_chain_name": "Polygon",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        }
+      },
+      {
+        "name": "Optimism",
+        "display_name": "Optimism（OP Mainnet）",
+        "tvl_usd": 387523716,
+        "tvl_prior_day_usd": 390304033,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Optimism",
+        "tvl_fetched_at": "2026-11-29T17:36:55+08:00",
+        "tvl_change_1d_pct": -0.7123464696558747,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 374635425
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 374386899
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 372902050
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 377658887
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 377473600
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 390304033
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 387523716
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 25.9477,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/optimism",
+        "tps_as_of": "2026-11-29T17:39:12+08:00",
+        "tps_change_1h_pct": 25.92731,
+        "tps_raw_change": 0.2592731,
+        "tps_meta_running": 25.95,
+        "gas": {
+          "explorer": {
+            "status": "ok",
+            "model": "gwei",
+            "unit": "gwei",
+            "slow": 0.01,
+            "average": 0.01,
+            "fast": 0.01,
+            "gas_price_updated_at_api": "2026-11-29T09:36:53.461742Z",
+            "as_of": "2026-11-29T17:36:53+08:00",
+            "fetched_at": "2026-11-29T17:36:59+08:00",
+            "source": "https://optimism.blockscout.com/api/v2/stats",
+            "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。gas_price_updated_at 原值 2026-11-29T09:36:53.461742Z，换算为上海时间 2026-11-29T17:36:53+08:00。DefiLlama 当前链列表现用名为 OP Mainnet，TVL 日切仍取 historicalChainTvl/Optimism。"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 5.02763e-07,
+            "native_change": 0.263014261609835,
+            "native_token": null,
+            "usd_value": 0.000825961,
+            "usd_change": 0.247720982123622,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:39:12+08:00",
+            "source": "https://chainspect.app/chain/optimism",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 395,
+          "llama_chain_name": "Optimism",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": "该接口中链名是 Optimism（v2/chains 当前列表现用名为 OP Mainnet，本计数仍按 protocols 的 Optimism）。"
+        }
+      },
+      {
+        "name": "Sui",
+        "display_name": "Sui",
+        "tvl_usd": 403864619,
+        "tvl_prior_day_usd": 410095704,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Sui",
+        "tvl_fetched_at": "2026-11-29T17:36:56+08:00",
+        "tvl_change_1d_pct": -1.5194221590772872,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 341900634
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 348653291
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 340424257
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 366605102
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 385108834
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 410095704
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 403864619
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 105.9822,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/sui",
+        "tps_as_of": "2026-11-29T17:39:18+08:00",
+        "tps_change_1h_pct": -1.5916050000000002,
+        "tps_raw_change": -0.01591605,
+        "tps_meta_running": 106.0,
+        "gas": {
+          "explorer": {
+            "status": "未获取到",
+            "reason": "本次未读到 Sui 官方 gas 价（MIST）的可验证公开接口。平均交易费用 Chainspect 原样值。",
+            "model": "sui_mist"
+          },
+          "chainspect_avg_tx_fee": {
+            "status": "ok",
+            "native_value": 0.000234112,
+            "native_change": -0.317330791522609,
+            "native_token": "SUI",
+            "usd_value": 0.000152418,
+            "usd_change": -0.339519207661915,
+            "financials_calculated_as_of": "2026-11-29T08:00:00+08:00",
+            "page_observed_at": "2026-11-29T17:39:18+08:00",
+            "source": "https://chainspect.app/chain/sui",
+            "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
+          }
+        },
+        "projects": {
+          "count": 137,
+          "llama_chain_name": "Sui",
+          "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
+          "source": "https://api.llama.fi/protocols",
+          "as_of": "2026-11-29T17:36:56+08:00",
+          "note_if_aliased": null
+        }
       }
     ]
   },

@@ -84,6 +84,12 @@
     footer { max-width: 1160px; margin: 0 auto; padding: 0 24px 32px; }
     a { color: var(--accent); }
     .section-gap { margin-top: 14px; }
+
+    .cross-table { font-size: 12.5px; min-width: 1080px; }
+    .cross-table th { white-space: nowrap; }
+    .cross-table td .note { word-break: break-word; }
+    .cross-metric { margin-bottom: 6px; }
+    .cross-metric:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -304,23 +310,100 @@
         <td>${g.members_label || "—"}</td>
       </tr>`).join("");
 
+      const srcNote = (source, time, extra) => {
+        const bits = [];
+        if (source) {
+          bits.push(String(source).startsWith("http")
+            ? `<a href="${source}" target="_blank" rel="noopener">来源</a>`
+            : source);
+        }
+        if (time) bits.push(`${time}（上海时间）`);
+        if (extra) bits.push(extra);
+        if (!bits.length) return "";
+        return `<div class="note" style="margin:0">${bits.join(" ｜ ")}</div>`;
+      };
+
+      const fmtFeeNum = (n) => {
+        if (n == null || Number.isNaN(Number(n))) return "未获取到";
+        const v = Number(n);
+        const abs = Math.abs(v);
+        let d = 2;
+        if (abs > 0 && abs < 0.000001) d = 9;
+        else if (abs < 0.0001) d = 8;
+        else if (abs < 0.01) d = 6;
+        else if (abs < 1) d = 5;
+        const s = v.toFixed(d).replace(/\.?0+$/, "");
+        return s;
+      };
+
+      const gasCell = (c) => {
+        const g = c.gas || {};
+        const parts = [];
+        const ex = g.explorer;
+        if (ex) {
+          if (ex.status === "未获取到") {
+            parts.push(`<div class="cross-metric">链上 gas 价：未获取到${srcNote(ex.source, ex.as_of || ex.fetched_at, ex.reason || "")}</div>`);
+          } else if (ex.model === "gwei") {
+            parts.push(`<div class="cross-metric">慢 ${fmtNum(ex.slow, 2)} / 平均 ${fmtNum(ex.average, 2)} / 快 ${fmtNum(ex.fast, 2)} gwei${srcNote(ex.source, ex.as_of, ex.unit || "gwei")}</div>`);
+          } else if (ex.model === "polygon_gasstation_v2") {
+            parts.push(`<div class="cross-metric">标准 maxFee ${fmtFeeNum(ex.standard_maxFee)} / 预估 baseFee ${fmtFeeNum(ex.estimatedBaseFee)} gwei（Gas Station 文档口径）${srcNote(ex.source, ex.as_of, "maxPriorityFee " + fmtFeeNum(ex.standard_maxPriorityFee))}</div>`);
+          } else if (ex.model === "gasoracle_raw_unlabeled_unit") {
+            parts.push(`<div class="cross-metric">ProposeGasPrice ${ex.ProposeGasPrice}（接口未标注单位，未换算）${srcNote(ex.source, ex.as_of, "Safe/Fast " + ex.SafeGasPrice + " ｜ suggestBaseFee " + ex.suggestBaseFee)}</div>`);
+          } else if (ex.model === "tron_energy_bandwidth") {
+            parts.push(`<div class="cross-metric">能量/带宽模型：getEnergyFee=${ex.getEnergyFee}，getTransactionFee=${ex.getTransactionFee}（TronGrid 原样，未换算）${srcNote(ex.params_source, ex.params_fetched_at, "另 energy 最新档 " + (ex.energy_prices_latest_entry || "") + "（档位时间 " + (ex.energy_prices_latest_time || "") + "）")}</div>`);
+          } else {
+            parts.push(`<div class="cross-metric">链上 gas：已获取但未分类${srcNote(ex.source, ex.as_of || ex.fetched_at, ex.note || "")}</div>`);
+          }
+        }
+        const fee = g.chainspect_avg_tx_fee;
+        if (fee) {
+          if (fee.status === "未获取到") {
+            parts.push(`<div class="cross-metric">Chainspect 平均交易费：未获取到${srcNote(fee.source, fee.page_observed_at, fee.reason || "")}</div>`);
+          } else {
+            const tok = fee.native_token ? (" " + fee.native_token) : "（页面未给出 tokens 字段）";
+            const usd = fee.usd_value != null ? (" ／ $" + fmtFeeNum(fee.usd_value)) : "";
+            parts.push(`<div class="cross-metric">平均交易费 ${fmtFeeNum(fee.native_value)}${tok}${usd}${srcNote(fee.source, fee.page_observed_at, "Chainspect avgTxFee；财务计算日 " + (fee.financials_calculated_as_of || "—") + "。不是 gas price，未换算单位。")}</div>`);
+          }
+        }
+        return parts.length ? parts.join("") : "未获取到";
+      };
+
+      const tpsCell = (c) => {
+        if (c.name === "Anubis") {
+          const der = c.tps_official_status === "未获取到"
+            ? `官方未获取到<div class="note" style="margin:0">推算 ${fmtNum(c.tps_derived, 2)}（${c.tps_derived_formula || "日交易数/86400"}）</div>${srcNote(c.tps_derived_source, c.tps_derived_fetched_at || c.tps_derived_as_of, c.tps_derived_as_of || "")}`
+            : fmtNum(c.tps, 2);
+          return der;
+        }
+        if (c.tps != null) {
+          const dec = c.tps >= 100 ? 2 : 2;
+          const chg = c.tps_change_1h_pct != null ? " ｜ " + `<span class="${clsPct(c.tps_change_1h_pct)}">${fmtPct(c.tps_change_1h_pct)}</span>` : "";
+          let extra = "";
+          if (c.tps_rpc_additional) {
+            extra = `<div class="note" style="margin:0">官方 RPC 最近 60 秒 ${fmtNum(c.tps_rpc_additional.latest_60s_tps, 2)}，5 样本均值 ${fmtNum(c.tps_rpc_additional.avg_5_samples_tps, 2)}${srcNote(c.tps_rpc_additional.source, c.tps_rpc_additional.observed_at, c.tps_rpc_additional.method || "")}</div>`;
+          }
+          return `${fmtNum(c.tps, dec)}<div class="note" style="margin:0">${c.tps_kind || ""}${chg}</div>${srcNote(c.tps_source, c.tps_as_of)}${extra}`;
+        }
+        return `未获取到${c.tps_official_reason ? srcNote(c.tps_source, c.tps_as_of, c.tps_official_reason) : ""}`;
+      };
+
       const chainRows = (cross.chains || []).map(c => {
-        const tps = c.name === "Anubis"
-          ? (c.tps_official_status === "未获取到"
-            ? `官方未获取到<div class="note" style="margin:0">推算 ${fmtNum(c.tps_derived, 2)}（日交易数/86400）</div>`
-            : fmtNum(c.tps, 2))
-          : (c.tps != null
-            ? `${fmtNum(c.tps, c.tps >= 100 ? 0 : 2)}<div class="note" style="margin:0">${c.tps_kind || ""}${c.tps_change_1h_pct != null ? " ｜ " + `<span class="${clsPct(c.tps_change_1h_pct)}">${fmtPct(c.tps_change_1h_pct)}</span>` : ""}</div>`
-            : "未获取到");
-        const extra = c.tps_rpc_additional
-          ? `<div class="note" style="margin:0">官方 RPC 最近 60 秒 ${fmtNum(c.tps_rpc_additional.latest_60s_tps, 2)}，5 样本均值 ${fmtNum(c.tps_rpc_additional.avg_5_samples_tps, 2)}</div>`
-          : "";
+        const sparkNotes = (c.tvl_spark && c.tvl_spark.length)
+          ? srcNote(c.tvl_source, (c.tvl_spark[0].as_of || "") + " 至 " + (c.tvl_spark[c.tvl_spark.length-1].as_of || ""), "近七日日切")
+          : srcNote(c.tvl_source, c.tvl_as_of, "近七日序列未获取到");
+        const proj = c.projects || {};
+        const projVal = proj.count != null ? fmtNum(proj.count, 0) : "未获取到";
+        const alias = proj.llama_chain_name && proj.llama_chain_name !== c.name
+          ? ("接口链名 " + proj.llama_chain_name)
+          : (proj.note_if_aliased || "chains 字段包含该链名的协议条数");
         return `<tr>
-          <td>${c.name}</td>
-          <td class="num">${fmtMoney(c.tvl_usd)}</td>
-          <td class="num ${clsPct(c.tvl_change_1d_pct)}">${fmtPct(c.tvl_change_1d_pct)}</td>
-          <td>${sparkCell((c.tvl_spark || []).map(p => Number(p.v)))}</td>
-          <td>${tps}${extra}</td>
+          <td>${c.display_name || c.name}</td>
+          <td class="num">${fmtMoney(c.tvl_usd)}${srcNote(c.tvl_source, c.tvl_as_of, "抓取 " + (c.tvl_fetched_at || "") )}</td>
+          <td class="num ${clsPct(c.tvl_change_1d_pct)}">${fmtPct(c.tvl_change_1d_pct)}${srcNote(c.tvl_source, c.tvl_as_of, "由相邻两日日切推算")}</td>
+          <td>${sparkCell((c.tvl_spark || []).map(p => Number(p.v)))}${sparkNotes}</td>
+          <td>${tpsCell(c)}</td>
+          <td>${gasCell(c)}</td>
+          <td class="num">${projVal}${srcNote(proj.source || (cross.projects_source), proj.as_of || (cross.projects_observed_at), alias)}</td>
         </tr>`;
       }).join("");
 
@@ -398,14 +481,14 @@
 
         <section class="card wide section-gap">
           <h2>跨链对比</h2>
-          <div class="hint">把 Anubis 和几条主流链锁了多少钱、每秒能处理多少笔放在一起看。TVL 是同一天的 DefiLlama 日切；TPS 来源不同，不能直接当成同一口径。</div>
+          <div class="hint">把 Anubis 和主流公链锁了多少钱、每秒处理多少笔、手续费、生态项目数量放在一起看。TVL 是同一天的 DefiLlama 日切。TPS 和 Gas/交易费来源、单位都不同，不能直接当成同一个数字来比。生态项目数按 DefiLlama /protocols 接口里 chains 字段包含该链名称的协议条数统计（含 CEX、桥、DEX 等该接口收录的类型，未剔除）；BSC 在该接口中的链名是 Binance。</div>
           <div class="scroll">
-          <table>
-            <thead><tr><th>链</th><th class="num">TVL</th><th class="num">较前日</th><th>近七日 TVL</th><th>TPS</th></tr></thead>
+          <table class="cross-table">
+            <thead><tr><th>链</th><th class="num">TVL</th><th class="num">较前日</th><th>近七日 TVL</th><th>TPS</th><th>Gas / 交易费</th><th class="num">生态项目数</th></tr></thead>
             <tbody>${chainRows}</tbody>
           </table>
           </div>
-          <div class="note">TVL 日切时点 ${cross.tvl_window_as_of || "—"}。Solana / Ethereum / Base 的 TPS 读自 Chainspect 页面「TPS (1H)」，观察时间 ${cross.tps_observed_at || "—"}。BSC、Arbitrum 的 TPS 未获取到。</div>
+          <div class="note">TVL 日切时点 ${cross.tvl_window_as_of || "—"}（上海时间）。除 Anubis 外，TPS 读自 Chainspect 页面「TPS (1H)」，观察 ${cross.tps_observed_from || "—"} 至 ${cross.tps_observed_to || "—"}（上海时间）。Anubis 官方 TPS 未获取到，表中为浏览器日交易数÷86400 的推算。Gas 价和平均交易费不是同一口径，各链单位未强制换算。生态项目数观察时间 ${cross.projects_observed_at || "—"}（上海时间），接口共 ${cross.projects_total_protocols_in_api != null ? cross.projects_total_protocols_in_api : "—"} 条协议。${cross.l2beat_note || ""} 页面/API 原样，未校正。数据仅供展示，不替代用户判断。</div>
         </section>
 
         <section class="card wide section-gap">
