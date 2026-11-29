@@ -292,6 +292,21 @@
       const chg24 = hourPrice.change_24h_pct_derived != null ? hourPrice.change_24h_pct_derived : rm.change_24h_pct;
       const chg7 = hourPrice.change_7d_pct_derived != null ? hourPrice.change_7d_pct_derived : rm.change_7d_pct_derived;
 
+      const xFeed = data.x_feed || {};
+      const xPostRows = (xFeed.posts || []).map(p => {
+        const time = (p.time_shanghai || "").replace("T", " ").replace("+08:00", "");
+        const who = p.handle
+          ? `@${p.handle}${p.author ? `<div class="note" style="margin:0">${p.author}</div>` : ""}`
+          : (p.author || p.author_id || "—");
+        const eng = `赞 ${p.likes != null ? p.likes : "—"} ｜ 转发 ${p.reposts != null ? p.reposts : "—"} ｜ 回复 ${p.replies != null ? p.replies : "—"}`;
+        return `<tr>
+          <td>${who}<div class="note" style="margin:0">${time} 上海时间</div></td>
+          <td>${p.summary_zh || ""}</td>
+          <td class="num">${eng}</td>
+          <td><a href="${p.url}" target="_blank" rel="noopener">查看原帖</a></td>
+        </tr>`;
+      }).join("");
+
       const xRows = (community.x_accounts || []).map(acc => {
         const fol = acc.followers == null ? (acc.status || "未获取到") : fmtNum(acc.followers, 0);
         const growth = acc.growth_status || "增长未获取到";
@@ -461,7 +476,7 @@
           <div class="label">RM 小时 K 线（UTC+8）</div>
           <div class="hint">最近每小时的价格走势</div>
           <canvas id="kline" width="1100" height="320"></canvas>
-          <div class="note">图中展示最近 ${hourWin.length} 根小时线（${hourLabel(hourWin[0] && hourWin[0].time_utc8)} 至 ${hourLabel(hourWin[hourWin.length-1] && hourWin[hourWin.length-1].time_utc8)}，最后一根是当前未走完的小时）。接口共 ${hourly.candle_count || hourAll.length} 根，缺 2026-11-17 20:00 一根（未补点），该缺口不在当前图窗内。来源 Ave.ai kline_v2，抓取于 ${hourly.fetched_at || "—"}。</div>
+          <div class="note">图中展示最近 ${hourWin.length} 根小时线（${hourLabel(hourWin[0] && hourWin[0].time_utc8)} 至 ${hourLabel(hourWin[hourWin.length-1] && hourWin[hourWin.length-1].time_utc8)}，最后一根是当前未走完的小时）。接口共 ${hourly.candle_count || hourAll.length} 根，缺 2026-11-17 20:00 一根（未补点），该缺口不在当前图窗内。来源 ${hourly.source_label || hourly.api_url || hourly.source_url || "—"}，抓取于 ${hourly.fetched_at || "—"}。</div>
         </section>
 
         <section class="card wide section-gap">
@@ -489,6 +504,18 @@
           </table>
           </div>
           <div class="note">TVL 日切时点 ${cross.tvl_window_as_of || "—"}（上海时间）。除 Anubis 外，TPS 读自 Chainspect 页面「TPS (1H)」，观察 ${cross.tps_observed_from || "—"} 至 ${cross.tps_observed_to || "—"}（上海时间）。Anubis 官方 TPS 未获取到，表中为浏览器日交易数÷86400 的推算。Gas 价和平均交易费不是同一口径，各链单位未强制换算。生态项目数观察时间 ${cross.projects_observed_at || "—"}（上海时间），接口共 ${cross.projects_total_protocols_in_api != null ? cross.projects_total_protocols_in_api : "—"} 条协议。${cross.l2beat_note || ""} 页面/API 原样，未校正。数据仅供展示，不替代用户判断。</div>
+        </section>
+
+        <section class="card wide section-gap">
+          <h2>X 上的 Anubis 动态</h2>
+          <div class="hint">公开检索到的相关帖文，附原帖链接。不编造帖文。互动数为抓取时的原样数字。</div>
+          <div class="scroll">
+          <table>
+            <thead><tr><th>作者</th><th>摘要</th><th class="num">互动</th><th>链接</th></tr></thead>
+            <tbody>${xPostRows || `<tr><td colspan="4">未获取到相关帖文</td></tr>`}</tbody>
+          </table>
+          </div>
+          <div class="note">${xFeed.note || ""} 观察时间 ${xFeed.observed_at || "—"}（上海时间）。</div>
         </section>
 
         <section class="card wide section-gap">
