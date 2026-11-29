@@ -11,7 +11,13 @@
       "to": "2026-11-29T13:33:00+08:00",
       "main_snapshot": "2026-11-29T13:32:00+08:00"
     },
-    "disclaimer": "页面/API 原样，未校正。推算项另附公式。抓不到的字段 status 为未获取到。"
+    "disclaimer": "页面/API 原样，未校正。推算项另附公式。抓不到的字段 status 为未获取到。",
+    "page_update": {
+      "observed_from": "2026-11-29T17:07:00+08:00",
+      "observed_to": "2026-11-29T17:11:11+08:00",
+      "timezone": "Asia/Shanghai",
+      "note": "迷你走势、跨链对比、社区热度、前五十持仓与小时 K 线的抓取窗口。"
+    }
   },
   "anubis_tvl": {
     "explorer": {
@@ -23,12 +29,15 @@
       "note": "浏览器 stats.market_cap 4333355816.44 不是 Anubis TVL"
     },
     "defillama_chain_anubis": {
-      "value_usd": 406562374,
+      "value_usd": 407286140,
       "kind": "日切快照",
       "as_of": "2026-11-29T08:00:00+08:00",
       "prior_day_usd": 408735202,
       "prior_day_as_of": "2026-11-28T08:00:00+08:00",
-      "source": "https://api.llama.fi/v2/chains"
+      "source": "https://api.llama.fi/v2/historicalChainTvl/Anubis",
+      "also_v2_chains_usd": 407286139.76415145,
+      "also_v2_chains_source": "https://api.llama.fi/v2/chains",
+      "also_v2_chains_observed_at": "2026-11-29T17:07:00+08:00"
     },
     "rocketswap_v2": {
       "value_usd": 405468705,
@@ -68,17 +77,18 @@
     },
     "defillama_overview": {
       "source": "https://api.llama.fi/overview/bridges/Anubis",
-      "observed_at": "2026-11-29T13:10:00+08:00",
+      "observed_at": "2026-11-29T17:07:00+08:00",
       "kind": "区间变化",
       "total24h_usd": 5032334,
       "totalLastFullDay_usd": 5032334,
-      "note_24h": "与 11-28 08:00 日线点一致",
-      "protocol_anubis_bridge_total24h_usd": 4925129,
-      "protocol_note": "与 11-29 08:00 日线点一致。两口径冲突，未调和。",
+      "note_24h": "total24h 与 totalLastFullDay 均为 11-28 日线点 5032334；11-29 日线点为 4817212，见 totalDataChart。",
+      "protocol_anubis_bridge_total24h_usd": 4817212,
+      "protocol_note": "与 11-29 日线点 4817212 一致。聚合口径与协议口径冲突，未调和。",
       "total30d_usd": 158592645,
       "total7d_usd": 33936539,
       "change_1d_pct_aggregate": -0.87,
-      "change_1d_pct_protocol": -2.98
+      "change_1d_pct_protocol": -5.11,
+      "change_7d_pct_aggregate": 5.37
     }
   },
   "tokens": {
@@ -474,6 +484,841 @@
       "holders_rank": 8,
       "observed_at": "2026-11-29T13:14:00+08:00",
       "note": "这是持仓不是当笔买卖；前 7 名为协议合约"
+    },
+    "top50": {
+      "source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D/holders",
+      "token_source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
+      "observed_at": "2026-11-29T17:07:00+08:00",
+      "token_symbol": "RM",
+      "decimals": 9,
+      "holders_count": 688791,
+      "total_supply_rm": "17278887.27500641",
+      "returned": 50,
+      "requested": 50,
+      "note": "接口第一页即返回 50 条。前 7 名为协议/合约地址。累计持仓变化方面，除第 8 名 EOA 可与同日 13:14 +08 的单点快照对照外，其余地址均无历史快照，不能计算变化。",
+      "items": [
+        {
+          "rank": 1,
+          "address": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": "Staking",
+              "address": "0x73875cFeD67C7A5740770768FA310088fb733736"
+            }
+          ],
+          "rm": "9787097.413687361",
+          "share_pct": 56.641943,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xC63ec5fC5837cd93A08B040d7072772396E2DDdD"
+        },
+        {
+          "rank": 2,
+          "address": "0x7Dde640342b5A871a777AD726E74505D712D73f4",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x43FF7017A900E11D5680A57F4A1BF5Ffca737e1f"
+            }
+          ],
+          "rm": "2047030.849134153",
+          "share_pct": 11.847006,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x7Dde640342b5A871a777AD726E74505D712D73f4"
+        },
+        {
+          "rank": 3,
+          "address": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x1dFd8084Cc20B3Bb06A8853800A6F9b556bD66Cc"
+            }
+          ],
+          "rm": "1469516.539467281",
+          "share_pct": 8.504694,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x52eAF5237522cd96cDa342C640571c34A7aA3740"
+        },
+        {
+          "rank": 4,
+          "address": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+          "is_contract": true,
+          "kind": "合约",
+          "name": "RocketSwap LP Token",
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1347138.450909466",
+          "share_pct": 7.796442,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5"
+        },
+        {
+          "rank": 5,
+          "address": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x4a8440A089cD7B6407103bA012c69D1D78d235a7"
+            }
+          ],
+          "rm": "1159738.668098607",
+          "share_pct": 6.711883,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd"
+        },
+        {
+          "rank": 6,
+          "address": "0xB2a6a2f339d6bEA5B61f52471b171FAf64582b79",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": "ILORewardAccelerator",
+              "address": "0x875d55613F2ad65166FA8950a8BAA4989B7A6a03"
+            }
+          ],
+          "rm": "312093.213671405",
+          "share_pct": 1.806211,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xB2a6a2f339d6bEA5B61f52471b171FAf64582b79"
+        },
+        {
+          "rank": 7,
+          "address": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x48C1B40f6e26DF93A04418086c2dDF70e2cE6B90"
+            }
+          ],
+          "rm": "192218.244641916",
+          "share_pct": 1.112446,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x99F715628b35E5b4FECEB26420543e3E704ad98b"
+        },
+        {
+          "rank": 8,
+          "address": "0x0c52A0ac4c59b5144DB1E92755137138995d53Fd",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "168758.518857243",
+          "share_pct": 0.976675,
+          "change_rm": "1966.017400243",
+          "change_status": "相较同日更早的单点快照",
+          "explorer": "https://browser.anubispace.org/address/0x0c52A0ac4c59b5144DB1E92755137138995d53Fd",
+          "change_basis": {
+            "previous_rm": "166792.501457",
+            "previous_rank": 8,
+            "previous_at": "2026-11-29T13:14:00+08:00",
+            "note": "仅此地址在 2026-11-29 13:14 +08 有持仓记录；不是七日累计，其余地址无历史快照。"
+          }
+        },
+        {
+          "rank": 9,
+          "address": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x48C1B40f6e26DF93A04418086c2dDF70e2cE6B90"
+            }
+          ],
+          "rm": "71897.523405706",
+          "share_pct": 0.4161,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197"
+        },
+        {
+          "rank": 10,
+          "address": "0xD17a46FfCC08E430874a059626e15fe4D02e15bb",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": "PriceProtectionVault",
+              "address": "0xDbB47e1C6772602C259b5538C9f0419332b282A1"
+            }
+          ],
+          "rm": "62882.336823577",
+          "share_pct": 0.363926,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xD17a46FfCC08E430874a059626e15fe4D02e15bb"
+        },
+        {
+          "rank": 11,
+          "address": "0xabFe1C8b66D64Bc96645b5811aD1d2636b4473E7",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": "BurnBond",
+              "address": "0x50762440E7afb4F586c1ff94BeFbb485f651e4Dc"
+            }
+          ],
+          "rm": "10069.784620764",
+          "share_pct": 0.058278,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xabFe1C8b66D64Bc96645b5811aD1d2636b4473E7"
+        },
+        {
+          "rank": 12,
+          "address": "0x41Cf51d62fe08D1Df227c6E5a741025c46906fd7",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip7702",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0xD3135D98A7036605c1Dd0117524F22D689B6852A"
+            }
+          ],
+          "rm": "6025.161522216",
+          "share_pct": 0.03487,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x41Cf51d62fe08D1Df227c6E5a741025c46906fd7"
+        },
+        {
+          "rank": 13,
+          "address": "0x84BAfF07E17E8d8563585beE533A92a193E1AfC5",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x48C1B40f6e26DF93A04418086c2dDF70e2cE6B90"
+            }
+          ],
+          "rm": "5053.128622379",
+          "share_pct": 0.029245,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x84BAfF07E17E8d8563585beE533A92a193E1AfC5"
+        },
+        {
+          "rank": 14,
+          "address": "0x8eBD2EC7b9540554269Bb146F8A35082DAdf7C7f",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "4737.17820739",
+          "share_pct": 0.027416,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x8eBD2EC7b9540554269Bb146F8A35082DAdf7C7f"
+        },
+        {
+          "rank": 15,
+          "address": "0xDE6eEa873330007be6b209b6B39328227964a4e5",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "4296.738316057",
+          "share_pct": 0.024867,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xDE6eEa873330007be6b209b6B39328227964a4e5"
+        },
+        {
+          "rank": 16,
+          "address": "0x4a8bb165a3f760fcAA9540100e52aC6Efa80EB66",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "4024.548",
+          "share_pct": 0.023292,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x4a8bb165a3f760fcAA9540100e52aC6Efa80EB66"
+        },
+        {
+          "rank": 17,
+          "address": "0xFddF9063f7c36D6F1585AFf458FbF60273F9da60",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "4011.501104939",
+          "share_pct": 0.023216,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xFddF9063f7c36D6F1585AFf458FbF60273F9da60"
+        },
+        {
+          "rank": 18,
+          "address": "0xfe4428f3d58B7206E6609bEC111633FFcF0C6f14",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "3659.9",
+          "share_pct": 0.021181,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xfe4428f3d58B7206E6609bEC111633FFcF0C6f14"
+        },
+        {
+          "rank": 19,
+          "address": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0xF1EF3A062Af42C63fB1b56cF65C18863759C208b"
+            }
+          ],
+          "rm": "3328.009298825",
+          "share_pct": 0.019261,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26"
+        },
+        {
+          "rank": 20,
+          "address": "0x996a7bF377269008bf2955e96cC7aB8C92c21F45",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "3112",
+          "share_pct": 0.01801,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x996a7bF377269008bf2955e96cC7aB8C92c21F45"
+        },
+        {
+          "rank": 21,
+          "address": "0x9e17596e6e227873FC88D6De478ebA9414a3814D",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "3106.858026759",
+          "share_pct": 0.017981,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x9e17596e6e227873FC88D6De478ebA9414a3814D"
+        },
+        {
+          "rank": 22,
+          "address": "0x58bc06AA3De155E9eE7d4DD73C6d3Dd37E7F9Ebd",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2988.7965",
+          "share_pct": 0.017297,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x58bc06AA3De155E9eE7d4DD73C6d3Dd37E7F9Ebd"
+        },
+        {
+          "rank": 23,
+          "address": "0xAacb12360c3798060D567FB1aa94BB696e7AB301",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2653.605250691",
+          "share_pct": 0.015358,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xAacb12360c3798060D567FB1aa94BB696e7AB301"
+        },
+        {
+          "rank": 24,
+          "address": "0x95d9EE7D7B4E894D57c25d1E2553f26ed65B60B5",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2630.0684",
+          "share_pct": 0.015221,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x95d9EE7D7B4E894D57c25d1E2553f26ed65B60B5"
+        },
+        {
+          "rank": 25,
+          "address": "0x6f4F3A21AB83194396807B8D65B76D079B11B150",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2588.4",
+          "share_pct": 0.01498,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x6f4F3A21AB83194396807B8D65B76D079B11B150"
+        },
+        {
+          "rank": 26,
+          "address": "0x5ACd1bd600593808da7a8e1eF56F26988B7788bD",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2500.077882524",
+          "share_pct": 0.014469,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x5ACd1bd600593808da7a8e1eF56F26988B7788bD"
+        },
+        {
+          "rank": 27,
+          "address": "0xc3cB96d61a63834f37281150b1cd0A60142DB3E0",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2373.984928126",
+          "share_pct": 0.013739,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xc3cB96d61a63834f37281150b1cd0A60142DB3E0"
+        },
+        {
+          "rank": 28,
+          "address": "0xfb7Db421fCBF8cC6e4255baeD22c481127E3c729",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2260.256441759",
+          "share_pct": 0.013081,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xfb7Db421fCBF8cC6e4255baeD22c481127E3c729"
+        },
+        {
+          "rank": 29,
+          "address": "0x314B9a90804ec9AE6CC010c6b8E5d2FFd01487aA",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2208.350818892",
+          "share_pct": 0.012781,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x314B9a90804ec9AE6CC010c6b8E5d2FFd01487aA"
+        },
+        {
+          "rank": 30,
+          "address": "0x46778B803E1c066475196Ebb7E1B6361f3664875",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "2114.661943262",
+          "share_pct": 0.012238,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x46778B803E1c066475196Ebb7E1B6361f3664875"
+        },
+        {
+          "rank": 31,
+          "address": "0xb97087a2b6BaA59E081cafC825dadA10d0ca0644",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1852.632807089",
+          "share_pct": 0.010722,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xb97087a2b6BaA59E081cafC825dadA10d0ca0644"
+        },
+        {
+          "rank": 32,
+          "address": "0x5A62eE6ff268b508AF37C6426fB176746a4AeEbb",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1848.342",
+          "share_pct": 0.010697,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x5A62eE6ff268b508AF37C6426fB176746a4AeEbb"
+        },
+        {
+          "rank": 33,
+          "address": "0xBE41aB4419B79324A83A7B3aCe210E069a17c54A",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1843.789660622",
+          "share_pct": 0.010671,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xBE41aB4419B79324A83A7B3aCe210E069a17c54A"
+        },
+        {
+          "rank": 34,
+          "address": "0xb6Fea04226cE3b0738Da474F5E94CFfDF8114035",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1754.147927769",
+          "share_pct": 0.010152,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xb6Fea04226cE3b0738Da474F5E94CFfDF8114035"
+        },
+        {
+          "rank": 35,
+          "address": "0x1C952eFD59aA0aE800C5EdF8c0bfb2586cA4b5C4",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1576",
+          "share_pct": 0.009121,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x1C952eFD59aA0aE800C5EdF8c0bfb2586cA4b5C4"
+        },
+        {
+          "rank": 36,
+          "address": "0x147365B591d741D5E08ffF21EF509f0EFA042d24",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1568.451809227",
+          "share_pct": 0.009077,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x147365B591d741D5E08ffF21EF509f0EFA042d24"
+        },
+        {
+          "rank": 37,
+          "address": "0x04fF6831eB45Fa59768bD00C8d8035a7999Aea4c",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1531.269755255",
+          "share_pct": 0.008862,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x04fF6831eB45Fa59768bD00C8d8035a7999Aea4c"
+        },
+        {
+          "rank": 38,
+          "address": "0xBBd42704a1bb3F038C505196A118Ba522C530074",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1500.000396215",
+          "share_pct": 0.008681,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xBBd42704a1bb3F038C505196A118Ba522C530074"
+        },
+        {
+          "rank": 39,
+          "address": "0x6bF835d3635Fc9a747991a8c9CF1be316e47B0b7",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1497.9",
+          "share_pct": 0.008669,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x6bF835d3635Fc9a747991a8c9CF1be316e47B0b7"
+        },
+        {
+          "rank": 40,
+          "address": "0x3DCA5d6B47322B0587CC08fCD7BddCDAB09d616D",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1436.447095378",
+          "share_pct": 0.008313,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x3DCA5d6B47322B0587CC08fCD7BddCDAB09d616D"
+        },
+        {
+          "rank": 41,
+          "address": "0xfa25761C7f4E7fA4C2f30f2aa405c93bdf48C88d",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1408.629221156",
+          "share_pct": 0.008152,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xfa25761C7f4E7fA4C2f30f2aa405c93bdf48C88d"
+        },
+        {
+          "rank": 42,
+          "address": "0x7aFA26b952Ca6392A9381081568d75E42fc36945",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1375",
+          "share_pct": 0.007958,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x7aFA26b952Ca6392A9381081568d75E42fc36945"
+        },
+        {
+          "rank": 43,
+          "address": "0x1141fca9d5935877ec0CeAf497217F559b3a263B",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1347.688918704",
+          "share_pct": 0.0078,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x1141fca9d5935877ec0CeAf497217F559b3a263B"
+        },
+        {
+          "rank": 44,
+          "address": "0x799731ed3c49A1ff71aB1225b93C6a3422dc8fFA",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1344.2649",
+          "share_pct": 0.00778,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x799731ed3c49A1ff71aB1225b93C6a3422dc8fFA"
+        },
+        {
+          "rank": 45,
+          "address": "0x62F72B1Ff27Ac2E69F37c5033D12193C744741c0",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1225.372882042",
+          "share_pct": 0.007092,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x62F72B1Ff27Ac2E69F37c5033D12193C744741c0"
+        },
+        {
+          "rank": 46,
+          "address": "0x32a24F0Ce48E99d68Fd9151f4dfD84E4532031d1",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1221.333364935",
+          "share_pct": 0.007068,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x32a24F0Ce48E99d68Fd9151f4dfD84E4532031d1"
+        },
+        {
+          "rank": 47,
+          "address": "0x4FcD6776CFE697C99AfC91725C84964bc7F6C726",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1176.94",
+          "share_pct": 0.006811,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x4FcD6776CFE697C99AfC91725C84964bc7F6C726"
+        },
+        {
+          "rank": 48,
+          "address": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
+          "is_contract": true,
+          "kind": "合约",
+          "name": "Rome",
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0x2D193A3F7eae275959cA695392Ab7d2c65b3e2A5"
+            }
+          ],
+          "rm": "1174.037458892",
+          "share_pct": 0.006795,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D"
+        },
+        {
+          "rank": 49,
+          "address": "0x6e514546B2db4913d10908805C20A7C0E4576450",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1169.977489181",
+          "share_pct": 0.006771,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x6e514546B2db4913d10908805C20A7C0E4576450"
+        },
+        {
+          "rank": 50,
+          "address": "0x760bae1431ee1102c4F3FA40419F10c8bD0eCE1c",
+          "is_contract": false,
+          "kind": "EOA",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1105.63351887",
+          "share_pct": 0.006399,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0x760bae1431ee1102c4F3FA40419F10c8bD0eCE1c"
+        }
+      ]
     }
   },
   "network": {
@@ -522,7 +1367,24 @@
     "total_addresses": 30989882,
     "total_transactions": 244821623,
     "net_peer_count": 50,
-    "peer_count_note": "只是该 RPC 对等连接数，不是验证者数"
+    "peer_count_note": "只是该 RPC 对等连接数，不是验证者数",
+    "latest_stats": {
+      "source": "https://browser.anubispace.org/api/v2/stats",
+      "observed_at": "2026-11-29T17:07:52+08:00",
+      "gas_price_updated_at_api": "2026-11-29T09:07:52.364507Z",
+      "gas": {
+        "slow_gwei": 12.0,
+        "average_gwei": 12.84,
+        "fast_gwei": 15.67,
+        "utilization_pct": 2.18128298
+      },
+      "height": 20369012,
+      "average_block_time_ms": 1040.0,
+      "transactions_today": 1410996,
+      "total_transactions": 245033922,
+      "total_addresses": 30996123,
+      "tvl_field": null
+    }
   },
   "ave_rm": {
     "source": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
@@ -1299,6 +2161,4555 @@
           "note": "latest/partial 1h bar at about 13:31 UTC+8"
         }
       ]
+    },
+    "hourly": {
+      "interval": "1H",
+      "interval_seconds": 3600,
+      "timezone": "UTC+8",
+      "source_url": "https://ave.ai/token/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D-anubis",
+      "api_url": "https://ccwlsc.com/v2api/token_info/v1/token/kline_v2?pair=0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5&chain=anubis&interval=3600&from=1794758931&to=0&category=u&limit_count=500",
+      "fetched_at": "2026-11-29 17:08:10 UTC+8",
+      "pair": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+      "token": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
+      "candle_count": 501,
+      "gaps": [
+        {
+          "missing_time_unix": 1794916800,
+          "missing_time_utc8": "2026-11-17 20:00:00 UTC+8",
+          "after_time_utc8": "2026-11-17 19:00:00 UTC+8",
+          "before_time_utc8": "2026-11-17 21:00:00 UTC+8",
+          "gap_seconds": 7200,
+          "note": "API returned no bar for this hour. Not interpolated. All other adjacent bars are 3600s apart."
+        }
+      ],
+      "consecutive_latest_run": {
+        "count": 285,
+        "from_utc8": "2026-11-17 21:00:00 UTC+8",
+        "to_utc8": "2026-11-29 17:00:00 UTC+8",
+        "note": "Latest uninterrupted 1h sequence, which includes more than 48 bars."
+      },
+      "chart_window_note": "页面默认展示最近 72 根小时线。该窗不包含 11-17 20:00 的缺口。",
+      "chart_window_bars": 72,
+      "price_latest": {
+        "kind": "当前小时未走完",
+        "time_utc8": "2026-11-29 17:00:00 UTC+8",
+        "close_usd": 27.75036,
+        "change_24h_pct_derived": 0.0379,
+        "change_24h_basis": "2026-11-28 17:00 收盘 27.73986 → 2026-11-29 17:00 收盘 27.75036，公式 (C今-C对照)/C对照",
+        "change_7d_pct_derived": 1.0893,
+        "change_7d_basis": "2026-11-22 17:00 收盘 27.45133 → 2026-11-29 17:00 收盘 27.75036，公式 (C今-C对照)/C对照"
+      },
+      "candles": [
+        {
+          "time_unix": 1794139200,
+          "time_utc8": "2026-11-08 20:00:00 UTC+8",
+          "o": 31.28606,
+          "h": 31.3213,
+          "l": 31.27618,
+          "c": 31.29131,
+          "vol": 592659.07915
+        },
+        {
+          "time_unix": 1794142800,
+          "time_utc8": "2026-11-08 21:00:00 UTC+8",
+          "o": 31.29131,
+          "h": 31.30014,
+          "l": 31.27698,
+          "c": 31.2839,
+          "vol": 495700.01997
+        },
+        {
+          "time_unix": 1794146400,
+          "time_utc8": "2026-11-08 22:00:00 UTC+8",
+          "o": 31.2839,
+          "h": 31.30095,
+          "l": 31.27955,
+          "c": 31.28885,
+          "vol": 482506.36256
+        },
+        {
+          "time_unix": 1794150000,
+          "time_utc8": "2026-11-08 23:00:00 UTC+8",
+          "o": 31.28885,
+          "h": 31.30568,
+          "l": 31.2789,
+          "c": 31.2853,
+          "vol": 283167.57984
+        },
+        {
+          "time_unix": 1794153600,
+          "time_utc8": "2026-11-09 00:00:00 UTC+8",
+          "o": 31.2853,
+          "h": 31.30341,
+          "l": 31.27382,
+          "c": 31.29026,
+          "vol": 181751.79063
+        },
+        {
+          "time_unix": 1794157200,
+          "time_utc8": "2026-11-09 01:00:00 UTC+8",
+          "o": 31.29026,
+          "h": 31.32833,
+          "l": 31.28099,
+          "c": 31.30126,
+          "vol": 167363.25459
+        },
+        {
+          "time_unix": 1794160800,
+          "time_utc8": "2026-11-09 02:00:00 UTC+8",
+          "o": 31.30126,
+          "h": 31.32958,
+          "l": 31.28305,
+          "c": 31.29359,
+          "vol": 284844.60931
+        },
+        {
+          "time_unix": 1794164400,
+          "time_utc8": "2026-11-09 03:00:00 UTC+8",
+          "o": 31.29359,
+          "h": 31.29763,
+          "l": 31.27707,
+          "c": 31.29212,
+          "vol": 133214.35427
+        },
+        {
+          "time_unix": 1794168000,
+          "time_utc8": "2026-11-09 04:00:00 UTC+8",
+          "o": 31.29212,
+          "h": 31.29669,
+          "l": 31.28781,
+          "c": 31.29133,
+          "vol": 122783.4132
+        },
+        {
+          "time_unix": 1794171600,
+          "time_utc8": "2026-11-09 05:00:00 UTC+8",
+          "o": 31.29133,
+          "h": 31.29308,
+          "l": 31.27883,
+          "c": 31.28568,
+          "vol": 171643.9191
+        },
+        {
+          "time_unix": 1794175200,
+          "time_utc8": "2026-11-09 06:00:00 UTC+8",
+          "o": 31.28568,
+          "h": 31.2919,
+          "l": 31.27278,
+          "c": 31.28379,
+          "vol": 301125.11807
+        },
+        {
+          "time_unix": 1794178800,
+          "time_utc8": "2026-11-09 07:00:00 UTC+8",
+          "o": 31.28379,
+          "h": 31.2927,
+          "l": 31.26687,
+          "c": 31.28486,
+          "vol": 370108.61122
+        },
+        {
+          "time_unix": 1794182400,
+          "time_utc8": "2026-11-09 08:00:00 UTC+8",
+          "o": 31.28486,
+          "h": 31.30539,
+          "l": 31.28457,
+          "c": 31.29649,
+          "vol": 380711.49341
+        },
+        {
+          "time_unix": 1794186000,
+          "time_utc8": "2026-11-09 09:00:00 UTC+8",
+          "o": 31.29649,
+          "h": 31.33234,
+          "l": 31.28864,
+          "c": 31.30391,
+          "vol": 403832.80243
+        },
+        {
+          "time_unix": 1794189600,
+          "time_utc8": "2026-11-09 10:00:00 UTC+8",
+          "o": 31.30391,
+          "h": 31.31818,
+          "l": 31.28193,
+          "c": 31.30155,
+          "vol": 458856.95998
+        },
+        {
+          "time_unix": 1794193200,
+          "time_utc8": "2026-11-09 11:00:00 UTC+8",
+          "o": 31.30155,
+          "h": 31.32069,
+          "l": 31.29373,
+          "c": 31.29735,
+          "vol": 406324.70284
+        },
+        {
+          "time_unix": 1794196800,
+          "time_utc8": "2026-11-09 12:00:00 UTC+8",
+          "o": 31.29735,
+          "h": 31.30733,
+          "l": 31.29333,
+          "c": 31.29667,
+          "vol": 319960.6141
+        },
+        {
+          "time_unix": 1794200400,
+          "time_utc8": "2026-11-09 13:00:00 UTC+8",
+          "o": 31.29667,
+          "h": 31.344,
+          "l": 31.28206,
+          "c": 31.34255,
+          "vol": 385893.04104
+        },
+        {
+          "time_unix": 1794204000,
+          "time_utc8": "2026-11-09 14:00:00 UTC+8",
+          "o": 31.34255,
+          "h": 31.34864,
+          "l": 31.29122,
+          "c": 31.30178,
+          "vol": 1226466.61753
+        },
+        {
+          "time_unix": 1794207600,
+          "time_utc8": "2026-11-09 15:00:00 UTC+8",
+          "o": 31.30178,
+          "h": 31.32769,
+          "l": 31.2832,
+          "c": 31.2942,
+          "vol": 1141552.60629
+        },
+        {
+          "time_unix": 1794211200,
+          "time_utc8": "2026-11-09 16:00:00 UTC+8",
+          "o": 31.2942,
+          "h": 31.32338,
+          "l": 31.28397,
+          "c": 31.30444,
+          "vol": 1005702.10289
+        },
+        {
+          "time_unix": 1794214800,
+          "time_utc8": "2026-11-09 17:00:00 UTC+8",
+          "o": 31.30444,
+          "h": 31.31575,
+          "l": 31.29131,
+          "c": 31.30385,
+          "vol": 683672.04902
+        },
+        {
+          "time_unix": 1794218400,
+          "time_utc8": "2026-11-09 18:00:00 UTC+8",
+          "o": 31.30385,
+          "h": 31.32043,
+          "l": 31.28748,
+          "c": 31.30595,
+          "vol": 672808.95039
+        },
+        {
+          "time_unix": 1794222000,
+          "time_utc8": "2026-11-09 19:00:00 UTC+8",
+          "o": 31.30595,
+          "h": 31.31867,
+          "l": 31.28432,
+          "c": 31.29625,
+          "vol": 576734.73204
+        },
+        {
+          "time_unix": 1794225600,
+          "time_utc8": "2026-11-09 20:00:00 UTC+8",
+          "o": 31.29625,
+          "h": 31.30223,
+          "l": 31.29127,
+          "c": 31.29662,
+          "vol": 544973.63413
+        },
+        {
+          "time_unix": 1794229200,
+          "time_utc8": "2026-11-09 21:00:00 UTC+8",
+          "o": 31.29662,
+          "h": 31.32823,
+          "l": 31.29034,
+          "c": 31.29833,
+          "vol": 755126.72734
+        },
+        {
+          "time_unix": 1794232800,
+          "time_utc8": "2026-11-09 22:00:00 UTC+8",
+          "o": 31.29833,
+          "h": 31.30816,
+          "l": 31.26228,
+          "c": 31.26336,
+          "vol": 501750.43525
+        },
+        {
+          "time_unix": 1794236400,
+          "time_utc8": "2026-11-09 23:00:00 UTC+8",
+          "o": 31.26336,
+          "h": 31.27898,
+          "l": 29.73508,
+          "c": 29.73508,
+          "vol": 1288927.53924
+        },
+        {
+          "time_unix": 1794240000,
+          "time_utc8": "2026-11-10 00:00:00 UTC+8",
+          "o": 29.73508,
+          "h": 29.73508,
+          "l": 28.38318,
+          "c": 28.38318,
+          "vol": 1040511.32837
+        },
+        {
+          "time_unix": 1794243600,
+          "time_utc8": "2026-11-10 01:00:00 UTC+8",
+          "o": 28.38318,
+          "h": 28.60749,
+          "l": 28.21685,
+          "c": 28.60596,
+          "vol": 452608.52194
+        },
+        {
+          "time_unix": 1794247200,
+          "time_utc8": "2026-11-10 02:00:00 UTC+8",
+          "o": 28.60596,
+          "h": 28.76097,
+          "l": 28.60518,
+          "c": 28.75949,
+          "vol": 178494.04935
+        },
+        {
+          "time_unix": 1794250800,
+          "time_utc8": "2026-11-10 03:00:00 UTC+8",
+          "o": 28.75949,
+          "h": 28.85294,
+          "l": 28.75947,
+          "c": 28.85151,
+          "vol": 105519.47302
+        },
+        {
+          "time_unix": 1794254400,
+          "time_utc8": "2026-11-10 04:00:00 UTC+8",
+          "o": 28.85151,
+          "h": 28.91329,
+          "l": 28.84982,
+          "c": 28.91184,
+          "vol": 75868.50095
+        },
+        {
+          "time_unix": 1794258000,
+          "time_utc8": "2026-11-10 05:00:00 UTC+8",
+          "o": 28.91184,
+          "h": 28.9502,
+          "l": 28.90489,
+          "c": 28.9079,
+          "vol": 122397.35501
+        },
+        {
+          "time_unix": 1794261600,
+          "time_utc8": "2026-11-10 06:00:00 UTC+8",
+          "o": 28.9079,
+          "h": 28.92528,
+          "l": 28.89615,
+          "c": 28.90916,
+          "vol": 140574.8636
+        },
+        {
+          "time_unix": 1794265200,
+          "time_utc8": "2026-11-10 07:00:00 UTC+8",
+          "o": 28.90916,
+          "h": 28.91075,
+          "l": 28.69491,
+          "c": 28.69491,
+          "vol": 286171.99076
+        },
+        {
+          "time_unix": 1794268800,
+          "time_utc8": "2026-11-10 08:00:00 UTC+8",
+          "o": 28.69491,
+          "h": 28.69607,
+          "l": 28.28394,
+          "c": 28.28446,
+          "vol": 405962.32548
+        },
+        {
+          "time_unix": 1794272400,
+          "time_utc8": "2026-11-10 09:00:00 UTC+8",
+          "o": 28.28446,
+          "h": 28.28446,
+          "l": 27.31055,
+          "c": 27.31055,
+          "vol": 738514.14404
+        },
+        {
+          "time_unix": 1794276000,
+          "time_utc8": "2026-11-10 10:00:00 UTC+8",
+          "o": 27.31055,
+          "h": 27.31082,
+          "l": 26.03012,
+          "c": 26.03012,
+          "vol": 958305.13826
+        },
+        {
+          "time_unix": 1794279600,
+          "time_utc8": "2026-11-10 11:00:00 UTC+8",
+          "o": 26.03012,
+          "h": 26.03119,
+          "l": 24.73922,
+          "c": 24.74006,
+          "vol": 974254.54594
+        },
+        {
+          "time_unix": 1794283200,
+          "time_utc8": "2026-11-10 12:00:00 UTC+8",
+          "o": 24.74006,
+          "h": 24.74006,
+          "l": 24.01412,
+          "c": 24.01412,
+          "vol": 612162.84086
+        },
+        {
+          "time_unix": 1794286800,
+          "time_utc8": "2026-11-10 13:00:00 UTC+8",
+          "o": 24.01412,
+          "h": 24.01524,
+          "l": 23.62235,
+          "c": 23.62529,
+          "vol": 426032.68468
+        },
+        {
+          "time_unix": 1794290400,
+          "time_utc8": "2026-11-10 14:00:00 UTC+8",
+          "o": 23.62529,
+          "h": 23.82898,
+          "l": 23.61316,
+          "c": 23.82761,
+          "vol": 301003.03285
+        },
+        {
+          "time_unix": 1794294000,
+          "time_utc8": "2026-11-10 15:00:00 UTC+8",
+          "o": 23.82761,
+          "h": 24.0153,
+          "l": 23.82761,
+          "c": 24.0153,
+          "vol": 175498.26216
+        },
+        {
+          "time_unix": 1794297600,
+          "time_utc8": "2026-11-10 16:00:00 UTC+8",
+          "o": 24.0153,
+          "h": 24.34013,
+          "l": 24.0153,
+          "c": 24.33989,
+          "vol": 346573.91724
+        },
+        {
+          "time_unix": 1794301200,
+          "time_utc8": "2026-11-10 17:00:00 UTC+8",
+          "o": 24.33989,
+          "h": 24.62015,
+          "l": 24.33954,
+          "c": 24.61903,
+          "vol": 256369.53518
+        },
+        {
+          "time_unix": 1794304800,
+          "time_utc8": "2026-11-10 18:00:00 UTC+8",
+          "o": 24.61903,
+          "h": 24.82697,
+          "l": 24.61885,
+          "c": 24.82548,
+          "vol": 188718.51356
+        },
+        {
+          "time_unix": 1794308400,
+          "time_utc8": "2026-11-10 19:00:00 UTC+8",
+          "o": 24.82548,
+          "h": 25.04544,
+          "l": 24.82199,
+          "c": 25.04496,
+          "vol": 180577.86588
+        },
+        {
+          "time_unix": 1794312000,
+          "time_utc8": "2026-11-10 20:00:00 UTC+8",
+          "o": 25.04496,
+          "h": 25.16788,
+          "l": 25.0449,
+          "c": 25.16669,
+          "vol": 131650.64155
+        },
+        {
+          "time_unix": 1794315600,
+          "time_utc8": "2026-11-10 21:00:00 UTC+8",
+          "o": 25.16669,
+          "h": 25.27135,
+          "l": 25.15617,
+          "c": 25.26977,
+          "vol": 120779.78113
+        },
+        {
+          "time_unix": 1794319200,
+          "time_utc8": "2026-11-10 22:00:00 UTC+8",
+          "o": 25.26977,
+          "h": 25.56984,
+          "l": 25.2678,
+          "c": 25.56935,
+          "vol": 227228.04148
+        },
+        {
+          "time_unix": 1794322800,
+          "time_utc8": "2026-11-10 23:00:00 UTC+8",
+          "o": 25.56935,
+          "h": 25.83893,
+          "l": 25.56935,
+          "c": 25.83853,
+          "vol": 210405.36276
+        },
+        {
+          "time_unix": 1794326400,
+          "time_utc8": "2026-11-11 00:00:00 UTC+8",
+          "o": 25.83853,
+          "h": 25.94004,
+          "l": 25.83702,
+          "c": 25.93939,
+          "vol": 85984.82999
+        },
+        {
+          "time_unix": 1794330000,
+          "time_utc8": "2026-11-11 01:00:00 UTC+8",
+          "o": 25.93939,
+          "h": 25.97245,
+          "l": 25.92981,
+          "c": 25.97011,
+          "vol": 30273.40675
+        },
+        {
+          "time_unix": 1794333600,
+          "time_utc8": "2026-11-11 02:00:00 UTC+8",
+          "o": 25.97011,
+          "h": 25.98018,
+          "l": 25.95597,
+          "c": 25.97858,
+          "vol": 14759.69499
+        },
+        {
+          "time_unix": 1794337200,
+          "time_utc8": "2026-11-11 03:00:00 UTC+8",
+          "o": 25.97858,
+          "h": 26.0023,
+          "l": 25.96258,
+          "c": 25.99962,
+          "vol": 31086.3614
+        },
+        {
+          "time_unix": 1794340800,
+          "time_utc8": "2026-11-11 04:00:00 UTC+8",
+          "o": 25.99962,
+          "h": 26.02918,
+          "l": 25.99954,
+          "c": 26.02905,
+          "vol": 26444.41089
+        },
+        {
+          "time_unix": 1794344400,
+          "time_utc8": "2026-11-11 05:00:00 UTC+8",
+          "o": 26.02905,
+          "h": 26.04763,
+          "l": 26.02186,
+          "c": 26.04705,
+          "vol": 21699.39812
+        },
+        {
+          "time_unix": 1794348000,
+          "time_utc8": "2026-11-11 06:00:00 UTC+8",
+          "o": 26.04705,
+          "h": 26.08522,
+          "l": 26.0458,
+          "c": 26.08315,
+          "vol": 46599.44583
+        },
+        {
+          "time_unix": 1794351600,
+          "time_utc8": "2026-11-11 07:00:00 UTC+8",
+          "o": 26.08315,
+          "h": 26.12505,
+          "l": 26.07823,
+          "c": 26.12437,
+          "vol": 42630.35582
+        },
+        {
+          "time_unix": 1794355200,
+          "time_utc8": "2026-11-11 08:00:00 UTC+8",
+          "o": 26.12437,
+          "h": 26.17908,
+          "l": 26.11835,
+          "c": 26.16888,
+          "vol": 90178.6982
+        },
+        {
+          "time_unix": 1794358800,
+          "time_utc8": "2026-11-11 09:00:00 UTC+8",
+          "o": 26.16888,
+          "h": 26.17639,
+          "l": 26.16331,
+          "c": 26.1701,
+          "vol": 92928.43383
+        },
+        {
+          "time_unix": 1794362400,
+          "time_utc8": "2026-11-11 10:00:00 UTC+8",
+          "o": 26.1701,
+          "h": 26.18529,
+          "l": 26.1701,
+          "c": 26.1766,
+          "vol": 131827.4394
+        },
+        {
+          "time_unix": 1794366000,
+          "time_utc8": "2026-11-11 11:00:00 UTC+8",
+          "o": 26.1766,
+          "h": 26.18922,
+          "l": 26.17442,
+          "c": 26.17699,
+          "vol": 151561.43592
+        },
+        {
+          "time_unix": 1794369600,
+          "time_utc8": "2026-11-11 12:00:00 UTC+8",
+          "o": 26.17699,
+          "h": 26.20796,
+          "l": 26.16757,
+          "c": 26.2075,
+          "vol": 178838.38913
+        },
+        {
+          "time_unix": 1794373200,
+          "time_utc8": "2026-11-11 13:00:00 UTC+8",
+          "o": 26.2075,
+          "h": 26.23053,
+          "l": 26.20683,
+          "c": 26.22441,
+          "vol": 151161.39401
+        },
+        {
+          "time_unix": 1794376800,
+          "time_utc8": "2026-11-11 14:00:00 UTC+8",
+          "o": 26.22441,
+          "h": 26.24614,
+          "l": 26.22109,
+          "c": 26.2297,
+          "vol": 205943.25122
+        },
+        {
+          "time_unix": 1794380400,
+          "time_utc8": "2026-11-11 15:00:00 UTC+8",
+          "o": 26.2297,
+          "h": 26.24381,
+          "l": 26.21318,
+          "c": 26.23824,
+          "vol": 174794.05475
+        },
+        {
+          "time_unix": 1794384000,
+          "time_utc8": "2026-11-11 16:00:00 UTC+8",
+          "o": 26.23824,
+          "h": 26.27718,
+          "l": 26.23824,
+          "c": 26.27683,
+          "vol": 210212.74104
+        },
+        {
+          "time_unix": 1794387600,
+          "time_utc8": "2026-11-11 17:00:00 UTC+8",
+          "o": 26.27683,
+          "h": 26.34521,
+          "l": 26.27569,
+          "c": 26.33804,
+          "vol": 193290.58944
+        },
+        {
+          "time_unix": 1794391200,
+          "time_utc8": "2026-11-11 18:00:00 UTC+8",
+          "o": 26.33804,
+          "h": 26.37518,
+          "l": 26.33469,
+          "c": 26.37453,
+          "vol": 120575.85818
+        },
+        {
+          "time_unix": 1794394800,
+          "time_utc8": "2026-11-11 19:00:00 UTC+8",
+          "o": 26.37453,
+          "h": 26.40805,
+          "l": 26.37352,
+          "c": 26.3803,
+          "vol": 183036.13926
+        },
+        {
+          "time_unix": 1794398400,
+          "time_utc8": "2026-11-11 20:00:00 UTC+8",
+          "o": 26.3803,
+          "h": 26.38811,
+          "l": 26.35739,
+          "c": 26.38032,
+          "vol": 128244.47762
+        },
+        {
+          "time_unix": 1794402000,
+          "time_utc8": "2026-11-11 21:00:00 UTC+8",
+          "o": 26.38032,
+          "h": 26.38853,
+          "l": 26.37812,
+          "c": 26.38128,
+          "vol": 114129.25727
+        },
+        {
+          "time_unix": 1794405600,
+          "time_utc8": "2026-11-11 22:00:00 UTC+8",
+          "o": 26.38128,
+          "h": 26.43585,
+          "l": 26.38015,
+          "c": 26.43354,
+          "vol": 165363.89319
+        },
+        {
+          "time_unix": 1794409200,
+          "time_utc8": "2026-11-11 23:00:00 UTC+8",
+          "o": 26.43354,
+          "h": 26.43388,
+          "l": 26.39883,
+          "c": 26.3999,
+          "vol": 111016.92204
+        },
+        {
+          "time_unix": 1794412800,
+          "time_utc8": "2026-11-12 00:00:00 UTC+8",
+          "o": 26.3999,
+          "h": 26.43075,
+          "l": 26.39497,
+          "c": 26.40265,
+          "vol": 108049.77499
+        },
+        {
+          "time_unix": 1794416400,
+          "time_utc8": "2026-11-12 01:00:00 UTC+8",
+          "o": 26.40265,
+          "h": 26.41403,
+          "l": 26.40137,
+          "c": 26.41,
+          "vol": 37604.42953
+        },
+        {
+          "time_unix": 1794420000,
+          "time_utc8": "2026-11-12 02:00:00 UTC+8",
+          "o": 26.41,
+          "h": 26.42631,
+          "l": 26.3988,
+          "c": 26.41365,
+          "vol": 70209.82421
+        },
+        {
+          "time_unix": 1794423600,
+          "time_utc8": "2026-11-12 03:00:00 UTC+8",
+          "o": 26.41365,
+          "h": 26.43035,
+          "l": 26.40885,
+          "c": 26.42872,
+          "vol": 32345.65631
+        },
+        {
+          "time_unix": 1794427200,
+          "time_utc8": "2026-11-12 04:00:00 UTC+8",
+          "o": 26.42872,
+          "h": 26.43095,
+          "l": 26.42567,
+          "c": 26.42767,
+          "vol": 17431.92781
+        },
+        {
+          "time_unix": 1794430800,
+          "time_utc8": "2026-11-12 05:00:00 UTC+8",
+          "o": 26.42767,
+          "h": 26.43435,
+          "l": 26.41306,
+          "c": 26.42802,
+          "vol": 32850.13287
+        },
+        {
+          "time_unix": 1794434400,
+          "time_utc8": "2026-11-12 06:00:00 UTC+8",
+          "o": 26.42802,
+          "h": 26.43149,
+          "l": 26.42126,
+          "c": 26.42425,
+          "vol": 48452.58244
+        },
+        {
+          "time_unix": 1794438000,
+          "time_utc8": "2026-11-12 07:00:00 UTC+8",
+          "o": 26.42425,
+          "h": 26.43152,
+          "l": 26.408,
+          "c": 26.40838,
+          "vol": 70536.00291
+        },
+        {
+          "time_unix": 1794441600,
+          "time_utc8": "2026-11-12 08:00:00 UTC+8",
+          "o": 26.40838,
+          "h": 26.4673,
+          "l": 26.40838,
+          "c": 26.46064,
+          "vol": 83771.61175
+        },
+        {
+          "time_unix": 1794445200,
+          "time_utc8": "2026-11-12 09:00:00 UTC+8",
+          "o": 26.46064,
+          "h": 26.47786,
+          "l": 26.46007,
+          "c": 26.46988,
+          "vol": 56417.13638
+        },
+        {
+          "time_unix": 1794448800,
+          "time_utc8": "2026-11-12 10:00:00 UTC+8",
+          "o": 26.46988,
+          "h": 26.48094,
+          "l": 26.45377,
+          "c": 26.47119,
+          "vol": 94646.98428
+        },
+        {
+          "time_unix": 1794452400,
+          "time_utc8": "2026-11-12 11:00:00 UTC+8",
+          "o": 26.47119,
+          "h": 26.4917,
+          "l": 26.47047,
+          "c": 26.48547,
+          "vol": 88809.54101
+        },
+        {
+          "time_unix": 1794456000,
+          "time_utc8": "2026-11-12 12:00:00 UTC+8",
+          "o": 26.48547,
+          "h": 26.49692,
+          "l": 26.48512,
+          "c": 26.49007,
+          "vol": 73916.89379
+        },
+        {
+          "time_unix": 1794459600,
+          "time_utc8": "2026-11-12 13:00:00 UTC+8",
+          "o": 26.49007,
+          "h": 26.50649,
+          "l": 26.48868,
+          "c": 26.49778,
+          "vol": 97278.4102
+        },
+        {
+          "time_unix": 1794463200,
+          "time_utc8": "2026-11-12 14:00:00 UTC+8",
+          "o": 26.49778,
+          "h": 26.53001,
+          "l": 26.49599,
+          "c": 26.52552,
+          "vol": 200532.29259
+        },
+        {
+          "time_unix": 1794466800,
+          "time_utc8": "2026-11-12 15:00:00 UTC+8",
+          "o": 26.52552,
+          "h": 26.55265,
+          "l": 26.52255,
+          "c": 26.53606,
+          "vol": 175171.11141
+        },
+        {
+          "time_unix": 1794470400,
+          "time_utc8": "2026-11-12 16:00:00 UTC+8",
+          "o": 26.53606,
+          "h": 26.56403,
+          "l": 26.53293,
+          "c": 26.55001,
+          "vol": 144651.74465
+        },
+        {
+          "time_unix": 1794474000,
+          "time_utc8": "2026-11-12 17:00:00 UTC+8",
+          "o": 26.55001,
+          "h": 26.57127,
+          "l": 26.54869,
+          "c": 26.55072,
+          "vol": 154097.82829
+        },
+        {
+          "time_unix": 1794477600,
+          "time_utc8": "2026-11-12 18:00:00 UTC+8",
+          "o": 26.55072,
+          "h": 26.56043,
+          "l": 26.54923,
+          "c": 26.5506,
+          "vol": 102694.69371
+        },
+        {
+          "time_unix": 1794481200,
+          "time_utc8": "2026-11-12 19:00:00 UTC+8",
+          "o": 26.5506,
+          "h": 26.56827,
+          "l": 26.54894,
+          "c": 26.55203,
+          "vol": 108956.96902
+        },
+        {
+          "time_unix": 1794484800,
+          "time_utc8": "2026-11-12 20:00:00 UTC+8",
+          "o": 26.55203,
+          "h": 26.56261,
+          "l": 26.55089,
+          "c": 26.553,
+          "vol": 96313.37488
+        },
+        {
+          "time_unix": 1794488400,
+          "time_utc8": "2026-11-12 21:00:00 UTC+8",
+          "o": 26.553,
+          "h": 26.56883,
+          "l": 26.55165,
+          "c": 26.56292,
+          "vol": 126753.41205
+        },
+        {
+          "time_unix": 1794492000,
+          "time_utc8": "2026-11-12 22:00:00 UTC+8",
+          "o": 26.56292,
+          "h": 26.56773,
+          "l": 26.55603,
+          "c": 26.56477,
+          "vol": 98449.74769
+        },
+        {
+          "time_unix": 1794495600,
+          "time_utc8": "2026-11-12 23:00:00 UTC+8",
+          "o": 26.56477,
+          "h": 26.57707,
+          "l": 26.56005,
+          "c": 26.56131,
+          "vol": 143510.18423
+        },
+        {
+          "time_unix": 1794499200,
+          "time_utc8": "2026-11-13 00:00:00 UTC+8",
+          "o": 26.56131,
+          "h": 26.57296,
+          "l": 26.56059,
+          "c": 26.57087,
+          "vol": 72864.59253
+        },
+        {
+          "time_unix": 1794502800,
+          "time_utc8": "2026-11-13 01:00:00 UTC+8",
+          "o": 26.57087,
+          "h": 26.58891,
+          "l": 26.57087,
+          "c": 26.58483,
+          "vol": 49038.38068
+        },
+        {
+          "time_unix": 1794506400,
+          "time_utc8": "2026-11-13 02:00:00 UTC+8",
+          "o": 26.58483,
+          "h": 26.60099,
+          "l": 26.58278,
+          "c": 26.58974,
+          "vol": 66161.37289
+        },
+        {
+          "time_unix": 1794510000,
+          "time_utc8": "2026-11-13 03:00:00 UTC+8",
+          "o": 26.58974,
+          "h": 26.6043,
+          "l": 26.58014,
+          "c": 26.5949,
+          "vol": 32449.35142
+        },
+        {
+          "time_unix": 1794513600,
+          "time_utc8": "2026-11-13 04:00:00 UTC+8",
+          "o": 26.5949,
+          "h": 26.59711,
+          "l": 26.59319,
+          "c": 26.59497,
+          "vol": 23122.31653
+        },
+        {
+          "time_unix": 1794517200,
+          "time_utc8": "2026-11-13 05:00:00 UTC+8",
+          "o": 26.59497,
+          "h": 26.60313,
+          "l": 26.59398,
+          "c": 26.60014,
+          "vol": 40996.00363
+        },
+        {
+          "time_unix": 1794520800,
+          "time_utc8": "2026-11-13 06:00:00 UTC+8",
+          "o": 26.60014,
+          "h": 26.60214,
+          "l": 26.59403,
+          "c": 26.59523,
+          "vol": 38439.78639
+        },
+        {
+          "time_unix": 1794524400,
+          "time_utc8": "2026-11-13 07:00:00 UTC+8",
+          "o": 26.59523,
+          "h": 26.59808,
+          "l": 26.5858,
+          "c": 26.58783,
+          "vol": 55818.24016
+        },
+        {
+          "time_unix": 1794528000,
+          "time_utc8": "2026-11-13 08:00:00 UTC+8",
+          "o": 26.58783,
+          "h": 26.62578,
+          "l": 26.58717,
+          "c": 26.62368,
+          "vol": 47380.94052
+        },
+        {
+          "time_unix": 1794531600,
+          "time_utc8": "2026-11-13 09:00:00 UTC+8",
+          "o": 26.62368,
+          "h": 26.71361,
+          "l": 26.6214,
+          "c": 26.68422,
+          "vol": 136039.06773
+        },
+        {
+          "time_unix": 1794535200,
+          "time_utc8": "2026-11-13 10:00:00 UTC+8",
+          "o": 26.68422,
+          "h": 26.73481,
+          "l": 26.67797,
+          "c": 26.69135,
+          "vol": 106100.6026
+        },
+        {
+          "time_unix": 1794538800,
+          "time_utc8": "2026-11-13 11:00:00 UTC+8",
+          "o": 26.69135,
+          "h": 26.69139,
+          "l": 26.68202,
+          "c": 26.68581,
+          "vol": 51252.67542
+        },
+        {
+          "time_unix": 1794542400,
+          "time_utc8": "2026-11-13 12:00:00 UTC+8",
+          "o": 26.68581,
+          "h": 26.8027,
+          "l": 26.6849,
+          "c": 26.76968,
+          "vol": 169085.03953
+        },
+        {
+          "time_unix": 1794546000,
+          "time_utc8": "2026-11-13 13:00:00 UTC+8",
+          "o": 26.76968,
+          "h": 26.79628,
+          "l": 26.76946,
+          "c": 26.79046,
+          "vol": 102623.5233
+        },
+        {
+          "time_unix": 1794549600,
+          "time_utc8": "2026-11-13 14:00:00 UTC+8",
+          "o": 26.79046,
+          "h": 26.80223,
+          "l": 26.78812,
+          "c": 26.80021,
+          "vol": 159655.41385
+        },
+        {
+          "time_unix": 1794553200,
+          "time_utc8": "2026-11-13 15:00:00 UTC+8",
+          "o": 26.80021,
+          "h": 26.80848,
+          "l": 26.78917,
+          "c": 26.79121,
+          "vol": 157527.83392
+        },
+        {
+          "time_unix": 1794556800,
+          "time_utc8": "2026-11-13 16:00:00 UTC+8",
+          "o": 26.79121,
+          "h": 26.80118,
+          "l": 26.78573,
+          "c": 26.78798,
+          "vol": 146882.92733
+        },
+        {
+          "time_unix": 1794560400,
+          "time_utc8": "2026-11-13 17:00:00 UTC+8",
+          "o": 26.78798,
+          "h": 26.79949,
+          "l": 26.78336,
+          "c": 26.78974,
+          "vol": 208468.53506
+        },
+        {
+          "time_unix": 1794564000,
+          "time_utc8": "2026-11-13 18:00:00 UTC+8",
+          "o": 26.78974,
+          "h": 26.80982,
+          "l": 26.78435,
+          "c": 26.79032,
+          "vol": 228323.25872
+        },
+        {
+          "time_unix": 1794567600,
+          "time_utc8": "2026-11-13 19:00:00 UTC+8",
+          "o": 26.79032,
+          "h": 26.80792,
+          "l": 26.78485,
+          "c": 26.79016,
+          "vol": 182087.13891
+        },
+        {
+          "time_unix": 1794571200,
+          "time_utc8": "2026-11-13 20:00:00 UTC+8",
+          "o": 26.79016,
+          "h": 26.79725,
+          "l": 26.78874,
+          "c": 26.79046,
+          "vol": 127652.14496
+        },
+        {
+          "time_unix": 1794574800,
+          "time_utc8": "2026-11-13 21:00:00 UTC+8",
+          "o": 26.79046,
+          "h": 26.80416,
+          "l": 26.78972,
+          "c": 26.79838,
+          "vol": 103256.0088
+        },
+        {
+          "time_unix": 1794578400,
+          "time_utc8": "2026-11-13 22:00:00 UTC+8",
+          "o": 26.79838,
+          "h": 26.81542,
+          "l": 26.79397,
+          "c": 26.79751,
+          "vol": 111168.16025
+        },
+        {
+          "time_unix": 1794582000,
+          "time_utc8": "2026-11-13 23:00:00 UTC+8",
+          "o": 26.79751,
+          "h": 26.80294,
+          "l": 26.78034,
+          "c": 26.80067,
+          "vol": 49818.21145
+        },
+        {
+          "time_unix": 1794585600,
+          "time_utc8": "2026-11-14 00:00:00 UTC+8",
+          "o": 26.80067,
+          "h": 26.81395,
+          "l": 26.79806,
+          "c": 26.81009,
+          "vol": 51272.24318
+        },
+        {
+          "time_unix": 1794589200,
+          "time_utc8": "2026-11-14 01:00:00 UTC+8",
+          "o": 26.81009,
+          "h": 26.81816,
+          "l": 26.80769,
+          "c": 26.81077,
+          "vol": 47657.92741
+        },
+        {
+          "time_unix": 1794592800,
+          "time_utc8": "2026-11-14 02:00:00 UTC+8",
+          "o": 26.81077,
+          "h": 26.82502,
+          "l": 26.80719,
+          "c": 26.81743,
+          "vol": 63998.53764
+        },
+        {
+          "time_unix": 1794596400,
+          "time_utc8": "2026-11-14 03:00:00 UTC+8",
+          "o": 26.81743,
+          "h": 26.81862,
+          "l": 26.79916,
+          "c": 26.8109,
+          "vol": 25571.02492
+        },
+        {
+          "time_unix": 1794600000,
+          "time_utc8": "2026-11-14 04:00:00 UTC+8",
+          "o": 26.8109,
+          "h": 26.81308,
+          "l": 26.80955,
+          "c": 26.81092,
+          "vol": 15196.10407
+        },
+        {
+          "time_unix": 1794603600,
+          "time_utc8": "2026-11-14 05:00:00 UTC+8",
+          "o": 26.81092,
+          "h": 26.81904,
+          "l": 26.80978,
+          "c": 26.8118,
+          "vol": 38043.79663
+        },
+        {
+          "time_unix": 1794607200,
+          "time_utc8": "2026-11-14 06:00:00 UTC+8",
+          "o": 26.8118,
+          "h": 26.81316,
+          "l": 26.79837,
+          "c": 26.81076,
+          "vol": 42189.89559
+        },
+        {
+          "time_unix": 1794610800,
+          "time_utc8": "2026-11-14 07:00:00 UTC+8",
+          "o": 26.81076,
+          "h": 26.81323,
+          "l": 26.806,
+          "c": 26.80772,
+          "vol": 52644.34994
+        },
+        {
+          "time_unix": 1794614400,
+          "time_utc8": "2026-11-14 08:00:00 UTC+8",
+          "o": 26.80772,
+          "h": 26.83195,
+          "l": 26.80471,
+          "c": 26.83005,
+          "vol": 39332.61623
+        },
+        {
+          "time_unix": 1794618000,
+          "time_utc8": "2026-11-14 09:00:00 UTC+8",
+          "o": 26.83005,
+          "h": 26.84342,
+          "l": 26.82492,
+          "c": 26.82966,
+          "vol": 66973.25205
+        },
+        {
+          "time_unix": 1794621600,
+          "time_utc8": "2026-11-14 10:00:00 UTC+8",
+          "o": 26.82966,
+          "h": 26.83707,
+          "l": 26.82537,
+          "c": 26.83184,
+          "vol": 64640.02081
+        },
+        {
+          "time_unix": 1794625200,
+          "time_utc8": "2026-11-14 11:00:00 UTC+8",
+          "o": 26.83184,
+          "h": 26.83538,
+          "l": 26.8214,
+          "c": 26.82865,
+          "vol": 78131.83506
+        },
+        {
+          "time_unix": 1794628800,
+          "time_utc8": "2026-11-14 12:00:00 UTC+8",
+          "o": 26.82865,
+          "h": 26.84657,
+          "l": 26.82681,
+          "c": 26.83518,
+          "vol": 78221.59516
+        },
+        {
+          "time_unix": 1794632400,
+          "time_utc8": "2026-11-14 13:00:00 UTC+8",
+          "o": 26.83518,
+          "h": 26.85111,
+          "l": 26.83238,
+          "c": 26.83362,
+          "vol": 120457.44422
+        },
+        {
+          "time_unix": 1794636000,
+          "time_utc8": "2026-11-14 14:00:00 UTC+8",
+          "o": 26.83362,
+          "h": 26.8471,
+          "l": 26.83258,
+          "c": 26.83968,
+          "vol": 122494.82671
+        },
+        {
+          "time_unix": 1794639600,
+          "time_utc8": "2026-11-14 15:00:00 UTC+8",
+          "o": 26.83968,
+          "h": 26.86359,
+          "l": 26.83784,
+          "c": 26.84566,
+          "vol": 219920.69167
+        },
+        {
+          "time_unix": 1794643200,
+          "time_utc8": "2026-11-14 16:00:00 UTC+8",
+          "o": 26.84566,
+          "h": 26.87,
+          "l": 26.84406,
+          "c": 26.85853,
+          "vol": 162983.43085
+        },
+        {
+          "time_unix": 1794646800,
+          "time_utc8": "2026-11-14 17:00:00 UTC+8",
+          "o": 26.85853,
+          "h": 26.87019,
+          "l": 26.85241,
+          "c": 26.86064,
+          "vol": 148239.88326
+        },
+        {
+          "time_unix": 1794650400,
+          "time_utc8": "2026-11-14 18:00:00 UTC+8",
+          "o": 26.86064,
+          "h": 26.86115,
+          "l": 26.84876,
+          "c": 26.85362,
+          "vol": 115227.00099
+        },
+        {
+          "time_unix": 1794654000,
+          "time_utc8": "2026-11-14 19:00:00 UTC+8",
+          "o": 26.85362,
+          "h": 26.86832,
+          "l": 26.8501,
+          "c": 26.8677,
+          "vol": 104174.63565
+        },
+        {
+          "time_unix": 1794657600,
+          "time_utc8": "2026-11-14 20:00:00 UTC+8",
+          "o": 26.8677,
+          "h": 26.8758,
+          "l": 26.85555,
+          "c": 26.86595,
+          "vol": 73271.20048
+        },
+        {
+          "time_unix": 1794661200,
+          "time_utc8": "2026-11-14 21:00:00 UTC+8",
+          "o": 26.86595,
+          "h": 26.88411,
+          "l": 26.86395,
+          "c": 26.86698,
+          "vol": 115938.77577
+        },
+        {
+          "time_unix": 1794664800,
+          "time_utc8": "2026-11-14 22:00:00 UTC+8",
+          "o": 26.86698,
+          "h": 26.87786,
+          "l": 26.86644,
+          "c": 26.8709,
+          "vol": 72677.95271
+        },
+        {
+          "time_unix": 1794668400,
+          "time_utc8": "2026-11-14 23:00:00 UTC+8",
+          "o": 26.8709,
+          "h": 26.90158,
+          "l": 26.86844,
+          "c": 26.87884,
+          "vol": 102151.76918
+        },
+        {
+          "time_unix": 1794672000,
+          "time_utc8": "2026-11-15 00:00:00 UTC+8",
+          "o": 26.87884,
+          "h": 26.88288,
+          "l": 26.86725,
+          "c": 26.87446,
+          "vol": 50278.74275
+        },
+        {
+          "time_unix": 1794675600,
+          "time_utc8": "2026-11-15 01:00:00 UTC+8",
+          "o": 26.87446,
+          "h": 26.88275,
+          "l": 26.86799,
+          "c": 26.8708,
+          "vol": 43181.47394
+        },
+        {
+          "time_unix": 1794679200,
+          "time_utc8": "2026-11-15 02:00:00 UTC+8",
+          "o": 26.8708,
+          "h": 26.87895,
+          "l": 26.8701,
+          "c": 26.8747,
+          "vol": 40052.2094
+        },
+        {
+          "time_unix": 1794682800,
+          "time_utc8": "2026-11-15 03:00:00 UTC+8",
+          "o": 26.8747,
+          "h": 26.87845,
+          "l": 26.86975,
+          "c": 26.8743,
+          "vol": 27843.06551
+        },
+        {
+          "time_unix": 1794686400,
+          "time_utc8": "2026-11-15 04:00:00 UTC+8",
+          "o": 26.8743,
+          "h": 26.87583,
+          "l": 26.8624,
+          "c": 26.87249,
+          "vol": 21784.29994
+        },
+        {
+          "time_unix": 1794690000,
+          "time_utc8": "2026-11-15 05:00:00 UTC+8",
+          "o": 26.87249,
+          "h": 26.87923,
+          "l": 26.87128,
+          "c": 26.87535,
+          "vol": 29560.6612
+        },
+        {
+          "time_unix": 1794693600,
+          "time_utc8": "2026-11-15 06:00:00 UTC+8",
+          "o": 26.87535,
+          "h": 26.87831,
+          "l": 26.87224,
+          "c": 26.87289,
+          "vol": 39891.84109
+        },
+        {
+          "time_unix": 1794697200,
+          "time_utc8": "2026-11-15 07:00:00 UTC+8",
+          "o": 26.87289,
+          "h": 26.8778,
+          "l": 26.85168,
+          "c": 26.86785,
+          "vol": 43511.45636
+        },
+        {
+          "time_unix": 1794700800,
+          "time_utc8": "2026-11-15 08:00:00 UTC+8",
+          "o": 26.86785,
+          "h": 26.89123,
+          "l": 26.86702,
+          "c": 26.89055,
+          "vol": 55184.48341
+        },
+        {
+          "time_unix": 1794704400,
+          "time_utc8": "2026-11-15 09:00:00 UTC+8",
+          "o": 26.89055,
+          "h": 26.89881,
+          "l": 26.88842,
+          "c": 26.89151,
+          "vol": 44902.45546
+        },
+        {
+          "time_unix": 1794708000,
+          "time_utc8": "2026-11-15 10:00:00 UTC+8",
+          "o": 26.89151,
+          "h": 26.89301,
+          "l": 26.87994,
+          "c": 26.88997,
+          "vol": 39521.12556
+        },
+        {
+          "time_unix": 1794711600,
+          "time_utc8": "2026-11-15 11:00:00 UTC+8",
+          "o": 26.88997,
+          "h": 26.93059,
+          "l": 26.88962,
+          "c": 26.9293,
+          "vol": 54144.03776
+        },
+        {
+          "time_unix": 1794715200,
+          "time_utc8": "2026-11-15 12:00:00 UTC+8",
+          "o": 26.9293,
+          "h": 26.93752,
+          "l": 26.92733,
+          "c": 26.9298,
+          "vol": 84489.18779
+        },
+        {
+          "time_unix": 1794718800,
+          "time_utc8": "2026-11-15 13:00:00 UTC+8",
+          "o": 26.9298,
+          "h": 26.93338,
+          "l": 26.90536,
+          "c": 26.91464,
+          "vol": 60992.77391
+        },
+        {
+          "time_unix": 1794722400,
+          "time_utc8": "2026-11-15 14:00:00 UTC+8",
+          "o": 26.91464,
+          "h": 26.93545,
+          "l": 26.91455,
+          "c": 26.93009,
+          "vol": 116710.43832
+        },
+        {
+          "time_unix": 1794726000,
+          "time_utc8": "2026-11-15 15:00:00 UTC+8",
+          "o": 26.93009,
+          "h": 26.94339,
+          "l": 26.9227,
+          "c": 26.9289,
+          "vol": 167112.16712
+        },
+        {
+          "time_unix": 1794729600,
+          "time_utc8": "2026-11-15 16:00:00 UTC+8",
+          "o": 26.9289,
+          "h": 26.93796,
+          "l": 26.92252,
+          "c": 26.92664,
+          "vol": 144116.98625
+        },
+        {
+          "time_unix": 1794733200,
+          "time_utc8": "2026-11-15 17:00:00 UTC+8",
+          "o": 26.92664,
+          "h": 26.93685,
+          "l": 26.92625,
+          "c": 26.9318,
+          "vol": 112470.74364
+        },
+        {
+          "time_unix": 1794736800,
+          "time_utc8": "2026-11-15 18:00:00 UTC+8",
+          "o": 26.9318,
+          "h": 26.93611,
+          "l": 26.93006,
+          "c": 26.93203,
+          "vol": 93364.00757
+        },
+        {
+          "time_unix": 1794740400,
+          "time_utc8": "2026-11-15 19:00:00 UTC+8",
+          "o": 26.93203,
+          "h": 26.93791,
+          "l": 26.9277,
+          "c": 26.93205,
+          "vol": 104080.79075
+        },
+        {
+          "time_unix": 1794744000,
+          "time_utc8": "2026-11-15 20:00:00 UTC+8",
+          "o": 26.93205,
+          "h": 26.94178,
+          "l": 26.93079,
+          "c": 26.93672,
+          "vol": 105497.2944
+        },
+        {
+          "time_unix": 1794747600,
+          "time_utc8": "2026-11-15 21:00:00 UTC+8",
+          "o": 26.93672,
+          "h": 26.93892,
+          "l": 26.93006,
+          "c": 26.93474,
+          "vol": 106703.09461
+        },
+        {
+          "time_unix": 1794751200,
+          "time_utc8": "2026-11-15 22:00:00 UTC+8",
+          "o": 26.93474,
+          "h": 26.94745,
+          "l": 26.92614,
+          "c": 26.94259,
+          "vol": 132268.19394
+        },
+        {
+          "time_unix": 1794754800,
+          "time_utc8": "2026-11-15 23:00:00 UTC+8",
+          "o": 26.94259,
+          "h": 26.94274,
+          "l": 26.93553,
+          "c": 26.93801,
+          "vol": 82878.51962
+        },
+        {
+          "time_unix": 1794758400,
+          "time_utc8": "2026-11-16 00:00:00 UTC+8",
+          "o": 26.93801,
+          "h": 26.95382,
+          "l": 26.93446,
+          "c": 26.95146,
+          "vol": 93981.88118
+        },
+        {
+          "time_unix": 1794762000,
+          "time_utc8": "2026-11-16 01:00:00 UTC+8",
+          "o": 26.95146,
+          "h": 26.95175,
+          "l": 26.93855,
+          "c": 26.94284,
+          "vol": 74035.63986
+        },
+        {
+          "time_unix": 1794765600,
+          "time_utc8": "2026-11-16 02:00:00 UTC+8",
+          "o": 26.94284,
+          "h": 26.94595,
+          "l": 26.94198,
+          "c": 26.94374,
+          "vol": 17874.29881
+        },
+        {
+          "time_unix": 1794769200,
+          "time_utc8": "2026-11-16 03:00:00 UTC+8",
+          "o": 26.94374,
+          "h": 26.94575,
+          "l": 26.94244,
+          "c": 26.9435,
+          "vol": 12026.24853
+        },
+        {
+          "time_unix": 1794772800,
+          "time_utc8": "2026-11-16 04:00:00 UTC+8",
+          "o": 26.9435,
+          "h": 26.94636,
+          "l": 26.94133,
+          "c": 26.94317,
+          "vol": 17105.32585
+        },
+        {
+          "time_unix": 1794776400,
+          "time_utc8": "2026-11-16 05:00:00 UTC+8",
+          "o": 26.94317,
+          "h": 26.94811,
+          "l": 26.94189,
+          "c": 26.9437,
+          "vol": 23757.8763
+        },
+        {
+          "time_unix": 1794780000,
+          "time_utc8": "2026-11-16 06:00:00 UTC+8",
+          "o": 26.9437,
+          "h": 26.94489,
+          "l": 26.93694,
+          "c": 26.93971,
+          "vol": 45636.54194
+        },
+        {
+          "time_unix": 1794783600,
+          "time_utc8": "2026-11-16 07:00:00 UTC+8",
+          "o": 26.93971,
+          "h": 26.93971,
+          "l": 26.88691,
+          "c": 26.89519,
+          "vol": 86274.36998
+        },
+        {
+          "time_unix": 1794787200,
+          "time_utc8": "2026-11-16 08:00:00 UTC+8",
+          "o": 26.89519,
+          "h": 26.9461,
+          "l": 26.89519,
+          "c": 26.92822,
+          "vol": 85555.17744
+        },
+        {
+          "time_unix": 1794790800,
+          "time_utc8": "2026-11-16 09:00:00 UTC+8",
+          "o": 26.92822,
+          "h": 26.93224,
+          "l": 26.91741,
+          "c": 26.92864,
+          "vol": 50477.01448
+        },
+        {
+          "time_unix": 1794794400,
+          "time_utc8": "2026-11-16 10:00:00 UTC+8",
+          "o": 26.92864,
+          "h": 26.93396,
+          "l": 26.91373,
+          "c": 26.9148,
+          "vol": 48202.05664
+        },
+        {
+          "time_unix": 1794798000,
+          "time_utc8": "2026-11-16 11:00:00 UTC+8",
+          "o": 26.9148,
+          "h": 26.92277,
+          "l": 26.89882,
+          "c": 26.92224,
+          "vol": 124430.34911
+        },
+        {
+          "time_unix": 1794801600,
+          "time_utc8": "2026-11-16 12:00:00 UTC+8",
+          "o": 26.92224,
+          "h": 26.92608,
+          "l": 26.91875,
+          "c": 26.92145,
+          "vol": 85821.07763
+        },
+        {
+          "time_unix": 1794805200,
+          "time_utc8": "2026-11-16 13:00:00 UTC+8",
+          "o": 26.92145,
+          "h": 26.9269,
+          "l": 26.90823,
+          "c": 26.92528,
+          "vol": 111274.38533
+        },
+        {
+          "time_unix": 1794808800,
+          "time_utc8": "2026-11-16 14:00:00 UTC+8",
+          "o": 26.92528,
+          "h": 26.94585,
+          "l": 26.92176,
+          "c": 26.945,
+          "vol": 108501.31079
+        },
+        {
+          "time_unix": 1794812400,
+          "time_utc8": "2026-11-16 15:00:00 UTC+8",
+          "o": 26.945,
+          "h": 26.95838,
+          "l": 26.94126,
+          "c": 26.94773,
+          "vol": 148329.63466
+        },
+        {
+          "time_unix": 1794816000,
+          "time_utc8": "2026-11-16 16:00:00 UTC+8",
+          "o": 26.94773,
+          "h": 26.95957,
+          "l": 26.94294,
+          "c": 26.94764,
+          "vol": 142642.18294
+        },
+        {
+          "time_unix": 1794819600,
+          "time_utc8": "2026-11-16 17:00:00 UTC+8",
+          "o": 26.94764,
+          "h": 26.95944,
+          "l": 26.94282,
+          "c": 26.94842,
+          "vol": 60224.81078
+        },
+        {
+          "time_unix": 1794823200,
+          "time_utc8": "2026-11-16 18:00:00 UTC+8",
+          "o": 26.94842,
+          "h": 26.96394,
+          "l": 26.93681,
+          "c": 26.9485,
+          "vol": 56574.16595
+        },
+        {
+          "time_unix": 1794826800,
+          "time_utc8": "2026-11-16 19:00:00 UTC+8",
+          "o": 26.9485,
+          "h": 26.9719,
+          "l": 26.94658,
+          "c": 26.95359,
+          "vol": 199137.52169
+        },
+        {
+          "time_unix": 1794830400,
+          "time_utc8": "2026-11-16 20:00:00 UTC+8",
+          "o": 26.95359,
+          "h": 26.96553,
+          "l": 26.94705,
+          "c": 26.95615,
+          "vol": 185346.64968
+        },
+        {
+          "time_unix": 1794834000,
+          "time_utc8": "2026-11-16 21:00:00 UTC+8",
+          "o": 26.95615,
+          "h": 26.95976,
+          "l": 26.95002,
+          "c": 26.95512,
+          "vol": 169231.31216
+        },
+        {
+          "time_unix": 1794837600,
+          "time_utc8": "2026-11-16 22:00:00 UTC+8",
+          "o": 26.95512,
+          "h": 26.9674,
+          "l": 26.9479,
+          "c": 26.9516,
+          "vol": 170125.85572
+        },
+        {
+          "time_unix": 1794841200,
+          "time_utc8": "2026-11-16 23:00:00 UTC+8",
+          "o": 26.9516,
+          "h": 26.96787,
+          "l": 26.95019,
+          "c": 26.96477,
+          "vol": 102203.57906
+        },
+        {
+          "time_unix": 1794844800,
+          "time_utc8": "2026-11-17 00:00:00 UTC+8",
+          "o": 26.96477,
+          "h": 26.96529,
+          "l": 26.95887,
+          "c": 26.96015,
+          "vol": 67012.27316
+        },
+        {
+          "time_unix": 1794848400,
+          "time_utc8": "2026-11-17 01:00:00 UTC+8",
+          "o": 26.96015,
+          "h": 26.9626,
+          "l": 26.95711,
+          "c": 26.962,
+          "vol": 30803.41982
+        },
+        {
+          "time_unix": 1794852000,
+          "time_utc8": "2026-11-17 02:00:00 UTC+8",
+          "o": 26.962,
+          "h": 26.96869,
+          "l": 26.96088,
+          "c": 26.96497,
+          "vol": 42593.97375
+        },
+        {
+          "time_unix": 1794855600,
+          "time_utc8": "2026-11-17 03:00:00 UTC+8",
+          "o": 26.96497,
+          "h": 26.96644,
+          "l": 26.9583,
+          "c": 26.96139,
+          "vol": 17122.50873
+        },
+        {
+          "time_unix": 1794859200,
+          "time_utc8": "2026-11-17 04:00:00 UTC+8",
+          "o": 26.96139,
+          "h": 26.97291,
+          "l": 26.96139,
+          "c": 26.96437,
+          "vol": 37687.48838
+        },
+        {
+          "time_unix": 1794862800,
+          "time_utc8": "2026-11-17 05:00:00 UTC+8",
+          "o": 26.96437,
+          "h": 26.96672,
+          "l": 26.96088,
+          "c": 26.96488,
+          "vol": 36384.0991
+        },
+        {
+          "time_unix": 1794866400,
+          "time_utc8": "2026-11-17 06:00:00 UTC+8",
+          "o": 26.96488,
+          "h": 26.96667,
+          "l": 26.96154,
+          "c": 26.96369,
+          "vol": 34255.8975
+        },
+        {
+          "time_unix": 1794870000,
+          "time_utc8": "2026-11-17 07:00:00 UTC+8",
+          "o": 26.96369,
+          "h": 26.97527,
+          "l": 26.92592,
+          "c": 26.92799,
+          "vol": 93716.09882
+        },
+        {
+          "time_unix": 1794873600,
+          "time_utc8": "2026-11-17 08:00:00 UTC+8",
+          "o": 26.92799,
+          "h": 26.97387,
+          "l": 26.92796,
+          "c": 26.96391,
+          "vol": 78986.58396
+        },
+        {
+          "time_unix": 1794877200,
+          "time_utc8": "2026-11-17 09:00:00 UTC+8",
+          "o": 26.96391,
+          "h": 26.97148,
+          "l": 26.96224,
+          "c": 26.96665,
+          "vol": 51303.6348
+        },
+        {
+          "time_unix": 1794880800,
+          "time_utc8": "2026-11-17 10:00:00 UTC+8",
+          "o": 26.96665,
+          "h": 26.98751,
+          "l": 26.95906,
+          "c": 26.97328,
+          "vol": 101815.8368
+        },
+        {
+          "time_unix": 1794884400,
+          "time_utc8": "2026-11-17 11:00:00 UTC+8",
+          "o": 26.97328,
+          "h": 26.98656,
+          "l": 26.9702,
+          "c": 26.98495,
+          "vol": 55292.80582
+        },
+        {
+          "time_unix": 1794888000,
+          "time_utc8": "2026-11-17 12:00:00 UTC+8",
+          "o": 26.98495,
+          "h": 26.99214,
+          "l": 26.9754,
+          "c": 26.97965,
+          "vol": 99666.96306
+        },
+        {
+          "time_unix": 1794891600,
+          "time_utc8": "2026-11-17 13:00:00 UTC+8",
+          "o": 26.97965,
+          "h": 26.9902,
+          "l": 26.9694,
+          "c": 26.9846,
+          "vol": 93318.85095
+        },
+        {
+          "time_unix": 1794895200,
+          "time_utc8": "2026-11-17 14:00:00 UTC+8",
+          "o": 26.9846,
+          "h": 26.99159,
+          "l": 26.98251,
+          "c": 26.98477,
+          "vol": 166174.06728
+        },
+        {
+          "time_unix": 1794898800,
+          "time_utc8": "2026-11-17 15:00:00 UTC+8",
+          "o": 26.98477,
+          "h": 27.00266,
+          "l": 26.97235,
+          "c": 26.97904,
+          "vol": 189022.8305
+        },
+        {
+          "time_unix": 1794902400,
+          "time_utc8": "2026-11-17 16:00:00 UTC+8",
+          "o": 26.97904,
+          "h": 26.99706,
+          "l": 26.97587,
+          "c": 26.9889,
+          "vol": 148403.45365
+        },
+        {
+          "time_unix": 1794906000,
+          "time_utc8": "2026-11-17 17:00:00 UTC+8",
+          "o": 26.9889,
+          "h": 26.99857,
+          "l": 26.98695,
+          "c": 26.99174,
+          "vol": 35553.46393
+        },
+        {
+          "time_unix": 1794909600,
+          "time_utc8": "2026-11-17 18:00:00 UTC+8",
+          "o": 26.99174,
+          "h": 27.0024,
+          "l": 26.97467,
+          "c": 26.99173,
+          "vol": 116921.8829
+        },
+        {
+          "time_unix": 1794913200,
+          "time_utc8": "2026-11-17 19:00:00 UTC+8",
+          "o": 26.99173,
+          "h": 26.99204,
+          "l": 26.97411,
+          "c": 26.99042,
+          "vol": 58590.14315
+        },
+        {
+          "time_unix": 1794920400,
+          "time_utc8": "2026-11-17 21:00:00 UTC+8",
+          "o": 26.99042,
+          "h": 27.01561,
+          "l": 26.98562,
+          "c": 27.00928,
+          "vol": 135319.50281
+        },
+        {
+          "time_unix": 1794924000,
+          "time_utc8": "2026-11-17 22:00:00 UTC+8",
+          "o": 27.00928,
+          "h": 27.01075,
+          "l": 26.9845,
+          "c": 26.99186,
+          "vol": 144957.62912
+        },
+        {
+          "time_unix": 1794927600,
+          "time_utc8": "2026-11-17 23:00:00 UTC+8",
+          "o": 26.99186,
+          "h": 26.99999,
+          "l": 26.99114,
+          "c": 26.99436,
+          "vol": 104955.63254
+        },
+        {
+          "time_unix": 1794931200,
+          "time_utc8": "2026-11-18 00:00:00 UTC+8",
+          "o": 26.99436,
+          "h": 27.00915,
+          "l": 26.99261,
+          "c": 26.99784,
+          "vol": 90609.73376
+        },
+        {
+          "time_unix": 1794934800,
+          "time_utc8": "2026-11-18 01:00:00 UTC+8",
+          "o": 26.99784,
+          "h": 27.00963,
+          "l": 26.98669,
+          "c": 27.00415,
+          "vol": 40849.31009
+        },
+        {
+          "time_unix": 1794938400,
+          "time_utc8": "2026-11-18 02:00:00 UTC+8",
+          "o": 27.00415,
+          "h": 27.01133,
+          "l": 26.99146,
+          "c": 27.00918,
+          "vol": 54232.1851
+        },
+        {
+          "time_unix": 1794942000,
+          "time_utc8": "2026-11-18 03:00:00 UTC+8",
+          "o": 27.00918,
+          "h": 27.00985,
+          "l": 27.0026,
+          "c": 27.00488,
+          "vol": 19314.68681
+        },
+        {
+          "time_unix": 1794945600,
+          "time_utc8": "2026-11-18 04:00:00 UTC+8",
+          "o": 27.00488,
+          "h": 27.01781,
+          "l": 27.0048,
+          "c": 27.01781,
+          "vol": 26204.09311
+        },
+        {
+          "time_unix": 1794949200,
+          "time_utc8": "2026-11-18 05:00:00 UTC+8",
+          "o": 27.01781,
+          "h": 27.02955,
+          "l": 27.01739,
+          "c": 27.02752,
+          "vol": 31413.79813
+        },
+        {
+          "time_unix": 1794952800,
+          "time_utc8": "2026-11-18 06:00:00 UTC+8",
+          "o": 27.02752,
+          "h": 27.02987,
+          "l": 27.01538,
+          "c": 27.026,
+          "vol": 30287.78365
+        },
+        {
+          "time_unix": 1794956400,
+          "time_utc8": "2026-11-18 07:00:00 UTC+8",
+          "o": 27.026,
+          "h": 27.03915,
+          "l": 26.9867,
+          "c": 26.98732,
+          "vol": 90408.6979
+        },
+        {
+          "time_unix": 1794960000,
+          "time_utc8": "2026-11-18 08:00:00 UTC+8",
+          "o": 26.98732,
+          "h": 27.00546,
+          "l": 26.98684,
+          "c": 27.0046,
+          "vol": 47979.03208
+        },
+        {
+          "time_unix": 1794963600,
+          "time_utc8": "2026-11-18 09:00:00 UTC+8",
+          "o": 27.0046,
+          "h": 27.03327,
+          "l": 27.00118,
+          "c": 27.03022,
+          "vol": 67446.98852
+        },
+        {
+          "time_unix": 1794967200,
+          "time_utc8": "2026-11-18 10:00:00 UTC+8",
+          "o": 27.03022,
+          "h": 27.03815,
+          "l": 27.02311,
+          "c": 27.02469,
+          "vol": 64238.94182
+        },
+        {
+          "time_unix": 1794970800,
+          "time_utc8": "2026-11-18 11:00:00 UTC+8",
+          "o": 27.02469,
+          "h": 27.03577,
+          "l": 27.01685,
+          "c": 27.0341,
+          "vol": 62308.42116
+        },
+        {
+          "time_unix": 1794974400,
+          "time_utc8": "2026-11-18 12:00:00 UTC+8",
+          "o": 27.0341,
+          "h": 27.07448,
+          "l": 27.03329,
+          "c": 27.07285,
+          "vol": 75720.25214
+        },
+        {
+          "time_unix": 1794978000,
+          "time_utc8": "2026-11-18 13:00:00 UTC+8",
+          "o": 27.07285,
+          "h": 27.09129,
+          "l": 27.04768,
+          "c": 27.07315,
+          "vol": 128478.66625
+        },
+        {
+          "time_unix": 1794981600,
+          "time_utc8": "2026-11-18 14:00:00 UTC+8",
+          "o": 27.07315,
+          "h": 27.10927,
+          "l": 27.07112,
+          "c": 27.10106,
+          "vol": 208523.07014
+        },
+        {
+          "time_unix": 1794985200,
+          "time_utc8": "2026-11-18 15:00:00 UTC+8",
+          "o": 27.10106,
+          "h": 27.11279,
+          "l": 27.08999,
+          "c": 27.10867,
+          "vol": 214973.42232
+        },
+        {
+          "time_unix": 1794988800,
+          "time_utc8": "2026-11-18 16:00:00 UTC+8",
+          "o": 27.10867,
+          "h": 27.12905,
+          "l": 27.10765,
+          "c": 27.11857,
+          "vol": 169493.2376
+        },
+        {
+          "time_unix": 1794992400,
+          "time_utc8": "2026-11-18 17:00:00 UTC+8",
+          "o": 27.11857,
+          "h": 27.13597,
+          "l": 27.11691,
+          "c": 27.12971,
+          "vol": 163451.72148
+        },
+        {
+          "time_unix": 1794996000,
+          "time_utc8": "2026-11-18 18:00:00 UTC+8",
+          "o": 27.12971,
+          "h": 27.18272,
+          "l": 27.12906,
+          "c": 27.13375,
+          "vol": 188164.48406
+        },
+        {
+          "time_unix": 1794999600,
+          "time_utc8": "2026-11-18 19:00:00 UTC+8",
+          "o": 27.13375,
+          "h": 27.13555,
+          "l": 27.12506,
+          "c": 27.1295,
+          "vol": 130711.07489
+        },
+        {
+          "time_unix": 1795003200,
+          "time_utc8": "2026-11-18 20:00:00 UTC+8",
+          "o": 27.1295,
+          "h": 27.13717,
+          "l": 27.12224,
+          "c": 27.13485,
+          "vol": 101375.30505
+        },
+        {
+          "time_unix": 1795006800,
+          "time_utc8": "2026-11-18 21:00:00 UTC+8",
+          "o": 27.13485,
+          "h": 27.14069,
+          "l": 27.12738,
+          "c": 27.13208,
+          "vol": 110729.74026
+        },
+        {
+          "time_unix": 1795010400,
+          "time_utc8": "2026-11-18 22:00:00 UTC+8",
+          "o": 27.13208,
+          "h": 27.14725,
+          "l": 27.12948,
+          "c": 27.1408,
+          "vol": 144884.66338
+        },
+        {
+          "time_unix": 1795014000,
+          "time_utc8": "2026-11-18 23:00:00 UTC+8",
+          "o": 27.1408,
+          "h": 27.15072,
+          "l": 27.12932,
+          "c": 27.13945,
+          "vol": 128499.69322
+        },
+        {
+          "time_unix": 1795017600,
+          "time_utc8": "2026-11-19 00:00:00 UTC+8",
+          "o": 27.13945,
+          "h": 27.1412,
+          "l": 27.12623,
+          "c": 27.1298,
+          "vol": 75153.7079
+        },
+        {
+          "time_unix": 1795021200,
+          "time_utc8": "2026-11-19 01:00:00 UTC+8",
+          "o": 27.1298,
+          "h": 27.14751,
+          "l": 27.12614,
+          "c": 27.13887,
+          "vol": 42848.46698
+        },
+        {
+          "time_unix": 1795024800,
+          "time_utc8": "2026-11-19 02:00:00 UTC+8",
+          "o": 27.13887,
+          "h": 27.15148,
+          "l": 27.1364,
+          "c": 27.14622,
+          "vol": 50426.50494
+        },
+        {
+          "time_unix": 1795028400,
+          "time_utc8": "2026-11-19 03:00:00 UTC+8",
+          "o": 27.14622,
+          "h": 27.15167,
+          "l": 27.14522,
+          "c": 27.14755,
+          "vol": 20493.61204
+        },
+        {
+          "time_unix": 1795032000,
+          "time_utc8": "2026-11-19 04:00:00 UTC+8",
+          "o": 27.14755,
+          "h": 27.15594,
+          "l": 27.14543,
+          "c": 27.14962,
+          "vol": 35045.24944
+        },
+        {
+          "time_unix": 1795035600,
+          "time_utc8": "2026-11-19 05:00:00 UTC+8",
+          "o": 27.14962,
+          "h": 27.15274,
+          "l": 27.14449,
+          "c": 27.1495,
+          "vol": 41682.30634
+        },
+        {
+          "time_unix": 1795039200,
+          "time_utc8": "2026-11-19 06:00:00 UTC+8",
+          "o": 27.1495,
+          "h": 27.15209,
+          "l": 27.14143,
+          "c": 27.14647,
+          "vol": 33239.28756
+        },
+        {
+          "time_unix": 1795042800,
+          "time_utc8": "2026-11-19 07:00:00 UTC+8",
+          "o": 27.14647,
+          "h": 27.1505,
+          "l": 27.10655,
+          "c": 27.1076,
+          "vol": 77334.40673
+        },
+        {
+          "time_unix": 1795046400,
+          "time_utc8": "2026-11-19 08:00:00 UTC+8",
+          "o": 27.1076,
+          "h": 27.14963,
+          "l": 27.10751,
+          "c": 27.14816,
+          "vol": 77761.6674
+        },
+        {
+          "time_unix": 1795050000,
+          "time_utc8": "2026-11-19 09:00:00 UTC+8",
+          "o": 27.14816,
+          "h": 27.18413,
+          "l": 27.14635,
+          "c": 27.17248,
+          "vol": 91970.78273
+        },
+        {
+          "time_unix": 1795053600,
+          "time_utc8": "2026-11-19 10:00:00 UTC+8",
+          "o": 27.17248,
+          "h": 27.18027,
+          "l": 27.17049,
+          "c": 27.17686,
+          "vol": 69341.04202
+        },
+        {
+          "time_unix": 1795057200,
+          "time_utc8": "2026-11-19 11:00:00 UTC+8",
+          "o": 27.17686,
+          "h": 27.18394,
+          "l": 27.17209,
+          "c": 27.17323,
+          "vol": 88423.58464
+        },
+        {
+          "time_unix": 1795060800,
+          "time_utc8": "2026-11-19 12:00:00 UTC+8",
+          "o": 27.17323,
+          "h": 27.19568,
+          "l": 27.16904,
+          "c": 27.1952,
+          "vol": 84664.16353
+        },
+        {
+          "time_unix": 1795064400,
+          "time_utc8": "2026-11-19 13:00:00 UTC+8",
+          "o": 27.1952,
+          "h": 27.22042,
+          "l": 27.19458,
+          "c": 27.21915,
+          "vol": 142363.95873
+        },
+        {
+          "time_unix": 1795068000,
+          "time_utc8": "2026-11-19 14:00:00 UTC+8",
+          "o": 27.21915,
+          "h": 27.2209,
+          "l": 27.20936,
+          "c": 27.21454,
+          "vol": 215892.63237
+        },
+        {
+          "time_unix": 1795071600,
+          "time_utc8": "2026-11-19 15:00:00 UTC+8",
+          "o": 27.21454,
+          "h": 27.21775,
+          "l": 27.18968,
+          "c": 27.2138,
+          "vol": 251967.30715
+        },
+        {
+          "time_unix": 1795075200,
+          "time_utc8": "2026-11-19 16:00:00 UTC+8",
+          "o": 27.2138,
+          "h": 27.22175,
+          "l": 27.21039,
+          "c": 27.21687,
+          "vol": 207332.58096
+        },
+        {
+          "time_unix": 1795078800,
+          "time_utc8": "2026-11-19 17:00:00 UTC+8",
+          "o": 27.21687,
+          "h": 27.2228,
+          "l": 27.20272,
+          "c": 27.21515,
+          "vol": 176829.30999
+        },
+        {
+          "time_unix": 1795082400,
+          "time_utc8": "2026-11-19 18:00:00 UTC+8",
+          "o": 27.21515,
+          "h": 27.22332,
+          "l": 27.20974,
+          "c": 27.21761,
+          "vol": 139216.17946
+        },
+        {
+          "time_unix": 1795086000,
+          "time_utc8": "2026-11-19 19:00:00 UTC+8",
+          "o": 27.21761,
+          "h": 27.22152,
+          "l": 27.20806,
+          "c": 27.2184,
+          "vol": 155619.55079
+        },
+        {
+          "time_unix": 1795089600,
+          "time_utc8": "2026-11-19 20:00:00 UTC+8",
+          "o": 27.2184,
+          "h": 27.22308,
+          "l": 27.21122,
+          "c": 27.21384,
+          "vol": 150875.57833
+        },
+        {
+          "time_unix": 1795093200,
+          "time_utc8": "2026-11-19 21:00:00 UTC+8",
+          "o": 27.21384,
+          "h": 27.25461,
+          "l": 27.2101,
+          "c": 27.23016,
+          "vol": 164153.62141
+        },
+        {
+          "time_unix": 1795096800,
+          "time_utc8": "2026-11-19 22:00:00 UTC+8",
+          "o": 27.23016,
+          "h": 27.2455,
+          "l": 27.22882,
+          "c": 27.23083,
+          "vol": 145000.78915
+        },
+        {
+          "time_unix": 1795100400,
+          "time_utc8": "2026-11-19 23:00:00 UTC+8",
+          "o": 27.23083,
+          "h": 27.23574,
+          "l": 27.22299,
+          "c": 27.23311,
+          "vol": 101875.74801
+        },
+        {
+          "time_unix": 1795104000,
+          "time_utc8": "2026-11-20 00:00:00 UTC+8",
+          "o": 27.23311,
+          "h": 27.24011,
+          "l": 27.23246,
+          "c": 27.23451,
+          "vol": 56052.56897
+        },
+        {
+          "time_unix": 1795107600,
+          "time_utc8": "2026-11-20 01:00:00 UTC+8",
+          "o": 27.23451,
+          "h": 27.23715,
+          "l": 27.22701,
+          "c": 27.22739,
+          "vol": 35608.31084
+        },
+        {
+          "time_unix": 1795111200,
+          "time_utc8": "2026-11-20 02:00:00 UTC+8",
+          "o": 27.22739,
+          "h": 27.2407,
+          "l": 27.22618,
+          "c": 27.23515,
+          "vol": 47535.6365
+        },
+        {
+          "time_unix": 1795114800,
+          "time_utc8": "2026-11-20 03:00:00 UTC+8",
+          "o": 27.23515,
+          "h": 27.24067,
+          "l": 27.23169,
+          "c": 27.23864,
+          "vol": 26667.25524
+        },
+        {
+          "time_unix": 1795118400,
+          "time_utc8": "2026-11-20 04:00:00 UTC+8",
+          "o": 27.23864,
+          "h": 27.24094,
+          "l": 27.23587,
+          "c": 27.23845,
+          "vol": 25674.42113
+        },
+        {
+          "time_unix": 1795122000,
+          "time_utc8": "2026-11-20 05:00:00 UTC+8",
+          "o": 27.23845,
+          "h": 27.24119,
+          "l": 27.2334,
+          "c": 27.23496,
+          "vol": 42598.13942
+        },
+        {
+          "time_unix": 1795125600,
+          "time_utc8": "2026-11-20 06:00:00 UTC+8",
+          "o": 27.23496,
+          "h": 27.24259,
+          "l": 27.23169,
+          "c": 27.23898,
+          "vol": 43104.07614
+        },
+        {
+          "time_unix": 1795129200,
+          "time_utc8": "2026-11-20 07:00:00 UTC+8",
+          "o": 27.23898,
+          "h": 27.24145,
+          "l": 27.2122,
+          "c": 27.2207,
+          "vol": 88745.37959
+        },
+        {
+          "time_unix": 1795132800,
+          "time_utc8": "2026-11-20 08:00:00 UTC+8",
+          "o": 27.2207,
+          "h": 27.23964,
+          "l": 27.2188,
+          "c": 27.23691,
+          "vol": 77761.13546
+        },
+        {
+          "time_unix": 1795136400,
+          "time_utc8": "2026-11-20 09:00:00 UTC+8",
+          "o": 27.23691,
+          "h": 27.23937,
+          "l": 27.2289,
+          "c": 27.2374,
+          "vol": 108674.62195
+        },
+        {
+          "time_unix": 1795140000,
+          "time_utc8": "2026-11-20 10:00:00 UTC+8",
+          "o": 27.2374,
+          "h": 27.26149,
+          "l": 27.2196,
+          "c": 27.26029,
+          "vol": 105270.63497
+        },
+        {
+          "time_unix": 1795143600,
+          "time_utc8": "2026-11-20 11:00:00 UTC+8",
+          "o": 27.26029,
+          "h": 27.27556,
+          "l": 27.25051,
+          "c": 27.27217,
+          "vol": 105835.42753
+        },
+        {
+          "time_unix": 1795147200,
+          "time_utc8": "2026-11-20 12:00:00 UTC+8",
+          "o": 27.27217,
+          "h": 27.27825,
+          "l": 27.25883,
+          "c": 27.27298,
+          "vol": 85592.49607
+        },
+        {
+          "time_unix": 1795150800,
+          "time_utc8": "2026-11-20 13:00:00 UTC+8",
+          "o": 27.27298,
+          "h": 27.27917,
+          "l": 27.26518,
+          "c": 27.27565,
+          "vol": 90079.25162
+        },
+        {
+          "time_unix": 1795154400,
+          "time_utc8": "2026-11-20 14:00:00 UTC+8",
+          "o": 27.27565,
+          "h": 27.30412,
+          "l": 27.27317,
+          "c": 27.29476,
+          "vol": 282510.56608
+        },
+        {
+          "time_unix": 1795158000,
+          "time_utc8": "2026-11-20 15:00:00 UTC+8",
+          "o": 27.29476,
+          "h": 27.31006,
+          "l": 27.28835,
+          "c": 27.29567,
+          "vol": 263574.52124
+        },
+        {
+          "time_unix": 1795161600,
+          "time_utc8": "2026-11-20 16:00:00 UTC+8",
+          "o": 27.29567,
+          "h": 27.31395,
+          "l": 27.28949,
+          "c": 27.30955,
+          "vol": 292684.55013
+        },
+        {
+          "time_unix": 1795165200,
+          "time_utc8": "2026-11-20 17:00:00 UTC+8",
+          "o": 27.30955,
+          "h": 27.33579,
+          "l": 27.30274,
+          "c": 27.31155,
+          "vol": 228998.46426
+        },
+        {
+          "time_unix": 1795168800,
+          "time_utc8": "2026-11-20 18:00:00 UTC+8",
+          "o": 27.31155,
+          "h": 27.33177,
+          "l": 27.3115,
+          "c": 27.32982,
+          "vol": 164266.7201
+        },
+        {
+          "time_unix": 1795172400,
+          "time_utc8": "2026-11-20 19:00:00 UTC+8",
+          "o": 27.32982,
+          "h": 27.33314,
+          "l": 27.32004,
+          "c": 27.32035,
+          "vol": 165605.07041
+        },
+        {
+          "time_unix": 1795176000,
+          "time_utc8": "2026-11-20 20:00:00 UTC+8",
+          "o": 27.32035,
+          "h": 27.3434,
+          "l": 27.31891,
+          "c": 27.32771,
+          "vol": 115186.22849
+        },
+        {
+          "time_unix": 1795179600,
+          "time_utc8": "2026-11-20 21:00:00 UTC+8",
+          "o": 27.32771,
+          "h": 27.34214,
+          "l": 27.32507,
+          "c": 27.33573,
+          "vol": 146861.73536
+        },
+        {
+          "time_unix": 1795183200,
+          "time_utc8": "2026-11-20 22:00:00 UTC+8",
+          "o": 27.33573,
+          "h": 27.34871,
+          "l": 27.32691,
+          "c": 27.32766,
+          "vol": 130978.9673
+        },
+        {
+          "time_unix": 1795186800,
+          "time_utc8": "2026-11-20 23:00:00 UTC+8",
+          "o": 27.32766,
+          "h": 27.35121,
+          "l": 27.32642,
+          "c": 27.33823,
+          "vol": 166520.72379
+        },
+        {
+          "time_unix": 1795190400,
+          "time_utc8": "2026-11-21 00:00:00 UTC+8",
+          "o": 27.33823,
+          "h": 27.34132,
+          "l": 27.3324,
+          "c": 27.33987,
+          "vol": 73537.08779
+        },
+        {
+          "time_unix": 1795194000,
+          "time_utc8": "2026-11-21 01:00:00 UTC+8",
+          "o": 27.33987,
+          "h": 27.35502,
+          "l": 27.33982,
+          "c": 27.35344,
+          "vol": 68144.95525
+        },
+        {
+          "time_unix": 1795197600,
+          "time_utc8": "2026-11-21 02:00:00 UTC+8",
+          "o": 27.35344,
+          "h": 27.36056,
+          "l": 27.34234,
+          "c": 27.34579,
+          "vol": 76714.42314
+        },
+        {
+          "time_unix": 1795201200,
+          "time_utc8": "2026-11-21 03:00:00 UTC+8",
+          "o": 27.34579,
+          "h": 27.3548,
+          "l": 27.3451,
+          "c": 27.34845,
+          "vol": 37474.94624
+        },
+        {
+          "time_unix": 1795204800,
+          "time_utc8": "2026-11-21 04:00:00 UTC+8",
+          "o": 27.34845,
+          "h": 27.35088,
+          "l": 27.34477,
+          "c": 27.34553,
+          "vol": 28211.13175
+        },
+        {
+          "time_unix": 1795208400,
+          "time_utc8": "2026-11-21 05:00:00 UTC+8",
+          "o": 27.34553,
+          "h": 27.36312,
+          "l": 27.34389,
+          "c": 27.35529,
+          "vol": 63949.69892
+        },
+        {
+          "time_unix": 1795212000,
+          "time_utc8": "2026-11-21 06:00:00 UTC+8",
+          "o": 27.35529,
+          "h": 27.35928,
+          "l": 27.35084,
+          "c": 27.35214,
+          "vol": 46089.617
+        },
+        {
+          "time_unix": 1795215600,
+          "time_utc8": "2026-11-21 07:00:00 UTC+8",
+          "o": 27.35214,
+          "h": 27.37106,
+          "l": 27.34659,
+          "c": 27.34715,
+          "vol": 85832.02716
+        },
+        {
+          "time_unix": 1795219200,
+          "time_utc8": "2026-11-21 08:00:00 UTC+8",
+          "o": 27.34715,
+          "h": 27.3583,
+          "l": 27.34715,
+          "c": 27.35105,
+          "vol": 83451.1278
+        },
+        {
+          "time_unix": 1795222800,
+          "time_utc8": "2026-11-21 09:00:00 UTC+8",
+          "o": 27.35105,
+          "h": 27.36098,
+          "l": 27.34449,
+          "c": 27.35586,
+          "vol": 99477.69305
+        },
+        {
+          "time_unix": 1795226400,
+          "time_utc8": "2026-11-21 10:00:00 UTC+8",
+          "o": 27.35586,
+          "h": 27.36253,
+          "l": 27.35211,
+          "c": 27.35495,
+          "vol": 111701.38912
+        },
+        {
+          "time_unix": 1795230000,
+          "time_utc8": "2026-11-21 11:00:00 UTC+8",
+          "o": 27.35495,
+          "h": 27.3638,
+          "l": 27.34433,
+          "c": 27.35108,
+          "vol": 177607.02482
+        },
+        {
+          "time_unix": 1795233600,
+          "time_utc8": "2026-11-21 12:00:00 UTC+8",
+          "o": 27.35108,
+          "h": 27.36583,
+          "l": 27.34714,
+          "c": 27.35659,
+          "vol": 119748.99523
+        },
+        {
+          "time_unix": 1795237200,
+          "time_utc8": "2026-11-21 13:00:00 UTC+8",
+          "o": 27.35659,
+          "h": 27.3676,
+          "l": 27.33863,
+          "c": 27.35323,
+          "vol": 98785.72984
+        },
+        {
+          "time_unix": 1795240800,
+          "time_utc8": "2026-11-21 14:00:00 UTC+8",
+          "o": 27.35323,
+          "h": 27.38738,
+          "l": 27.35229,
+          "c": 27.38648,
+          "vol": 225846.19144
+        },
+        {
+          "time_unix": 1795244400,
+          "time_utc8": "2026-11-21 15:00:00 UTC+8",
+          "o": 27.38648,
+          "h": 27.39224,
+          "l": 27.37849,
+          "c": 27.38948,
+          "vol": 263190.70597
+        },
+        {
+          "time_unix": 1795248000,
+          "time_utc8": "2026-11-21 16:00:00 UTC+8",
+          "o": 27.38948,
+          "h": 27.38954,
+          "l": 27.37545,
+          "c": 27.37916,
+          "vol": 298771.89196
+        },
+        {
+          "time_unix": 1795251600,
+          "time_utc8": "2026-11-21 17:00:00 UTC+8",
+          "o": 27.37916,
+          "h": 27.38717,
+          "l": 27.37211,
+          "c": 27.38131,
+          "vol": 218098.79632
+        },
+        {
+          "time_unix": 1795255200,
+          "time_utc8": "2026-11-21 18:00:00 UTC+8",
+          "o": 27.38131,
+          "h": 27.38743,
+          "l": 27.37663,
+          "c": 27.37977,
+          "vol": 214055.38503
+        },
+        {
+          "time_unix": 1795258800,
+          "time_utc8": "2026-11-21 19:00:00 UTC+8",
+          "o": 27.37977,
+          "h": 27.39217,
+          "l": 27.37591,
+          "c": 27.38921,
+          "vol": 188002.8
+        },
+        {
+          "time_unix": 1795262400,
+          "time_utc8": "2026-11-21 20:00:00 UTC+8",
+          "o": 27.38921,
+          "h": 27.39667,
+          "l": 27.38698,
+          "c": 27.39281,
+          "vol": 136871.87392
+        },
+        {
+          "time_unix": 1795266000,
+          "time_utc8": "2026-11-21 21:00:00 UTC+8",
+          "o": 27.39281,
+          "h": 27.40096,
+          "l": 27.37893,
+          "c": 27.39167,
+          "vol": 191302.60363
+        },
+        {
+          "time_unix": 1795269600,
+          "time_utc8": "2026-11-21 22:00:00 UTC+8",
+          "o": 27.39167,
+          "h": 27.40672,
+          "l": 27.38373,
+          "c": 27.38871,
+          "vol": 149431.12323
+        },
+        {
+          "time_unix": 1795273200,
+          "time_utc8": "2026-11-21 23:00:00 UTC+8",
+          "o": 27.38871,
+          "h": 27.40658,
+          "l": 27.38104,
+          "c": 27.40441,
+          "vol": 200420.05084
+        },
+        {
+          "time_unix": 1795276800,
+          "time_utc8": "2026-11-22 00:00:00 UTC+8",
+          "o": 27.40441,
+          "h": 27.40589,
+          "l": 27.38938,
+          "c": 27.39816,
+          "vol": 149690.17208
+        },
+        {
+          "time_unix": 1795280400,
+          "time_utc8": "2026-11-22 01:00:00 UTC+8",
+          "o": 27.39816,
+          "h": 27.4063,
+          "l": 27.39278,
+          "c": 27.39421,
+          "vol": 106250.42986
+        },
+        {
+          "time_unix": 1795284000,
+          "time_utc8": "2026-11-22 02:00:00 UTC+8",
+          "o": 27.39421,
+          "h": 27.40797,
+          "l": 27.39124,
+          "c": 27.39979,
+          "vol": 98735.65221
+        },
+        {
+          "time_unix": 1795287600,
+          "time_utc8": "2026-11-22 03:00:00 UTC+8",
+          "o": 27.39979,
+          "h": 27.40763,
+          "l": 27.39575,
+          "c": 27.39863,
+          "vol": 42937.90532
+        },
+        {
+          "time_unix": 1795291200,
+          "time_utc8": "2026-11-22 04:00:00 UTC+8",
+          "o": 27.39863,
+          "h": 27.404,
+          "l": 27.39783,
+          "c": 27.40238,
+          "vol": 31303.3646
+        },
+        {
+          "time_unix": 1795294800,
+          "time_utc8": "2026-11-22 05:00:00 UTC+8",
+          "o": 27.40238,
+          "h": 27.40702,
+          "l": 27.3991,
+          "c": 27.40282,
+          "vol": 32653.98841
+        },
+        {
+          "time_unix": 1795298400,
+          "time_utc8": "2026-11-22 06:00:00 UTC+8",
+          "o": 27.40282,
+          "h": 27.40496,
+          "l": 27.39678,
+          "c": 27.3981,
+          "vol": 66109.53941
+        },
+        {
+          "time_unix": 1795302000,
+          "time_utc8": "2026-11-22 07:00:00 UTC+8",
+          "o": 27.3981,
+          "h": 27.40568,
+          "l": 27.36544,
+          "c": 27.36608,
+          "vol": 125167.36015
+        },
+        {
+          "time_unix": 1795305600,
+          "time_utc8": "2026-11-22 08:00:00 UTC+8",
+          "o": 27.36608,
+          "h": 27.41862,
+          "l": 27.36348,
+          "c": 27.41192,
+          "vol": 130641.28401
+        },
+        {
+          "time_unix": 1795309200,
+          "time_utc8": "2026-11-22 09:00:00 UTC+8",
+          "o": 27.41192,
+          "h": 27.42207,
+          "l": 27.40849,
+          "c": 27.4165,
+          "vol": 92525.82098
+        },
+        {
+          "time_unix": 1795312800,
+          "time_utc8": "2026-11-22 10:00:00 UTC+8",
+          "o": 27.4165,
+          "h": 27.45124,
+          "l": 27.41503,
+          "c": 27.45034,
+          "vol": 157435.35939
+        },
+        {
+          "time_unix": 1795316400,
+          "time_utc8": "2026-11-22 11:00:00 UTC+8",
+          "o": 27.45034,
+          "h": 27.45667,
+          "l": 27.43917,
+          "c": 27.44751,
+          "vol": 173046.07853
+        },
+        {
+          "time_unix": 1795320000,
+          "time_utc8": "2026-11-22 12:00:00 UTC+8",
+          "o": 27.44751,
+          "h": 27.44982,
+          "l": 27.42467,
+          "c": 27.43656,
+          "vol": 130379.45233
+        },
+        {
+          "time_unix": 1795323600,
+          "time_utc8": "2026-11-22 13:00:00 UTC+8",
+          "o": 27.43656,
+          "h": 27.44257,
+          "l": 27.4205,
+          "c": 27.44055,
+          "vol": 159774.98704
+        },
+        {
+          "time_unix": 1795327200,
+          "time_utc8": "2026-11-22 14:00:00 UTC+8",
+          "o": 27.44055,
+          "h": 27.46469,
+          "l": 27.43527,
+          "c": 27.45494,
+          "vol": 292567.68064
+        },
+        {
+          "time_unix": 1795330800,
+          "time_utc8": "2026-11-22 15:00:00 UTC+8",
+          "o": 27.45494,
+          "h": 27.46239,
+          "l": 27.44013,
+          "c": 27.45943,
+          "vol": 228672.489
+        },
+        {
+          "time_unix": 1795334400,
+          "time_utc8": "2026-11-22 16:00:00 UTC+8",
+          "o": 27.45943,
+          "h": 27.46927,
+          "l": 27.4437,
+          "c": 27.44629,
+          "vol": 189139.88582
+        },
+        {
+          "time_unix": 1795338000,
+          "time_utc8": "2026-11-22 17:00:00 UTC+8",
+          "o": 27.44629,
+          "h": 27.46191,
+          "l": 27.43169,
+          "c": 27.45133,
+          "vol": 227340.11914
+        },
+        {
+          "time_unix": 1795341600,
+          "time_utc8": "2026-11-22 18:00:00 UTC+8",
+          "o": 27.45133,
+          "h": 27.46923,
+          "l": 27.43982,
+          "c": 27.46555,
+          "vol": 267153.63817
+        },
+        {
+          "time_unix": 1795345200,
+          "time_utc8": "2026-11-22 19:00:00 UTC+8",
+          "o": 27.46555,
+          "h": 27.47778,
+          "l": 27.44605,
+          "c": 27.44859,
+          "vol": 201715.47316
+        },
+        {
+          "time_unix": 1795348800,
+          "time_utc8": "2026-11-22 20:00:00 UTC+8",
+          "o": 27.44859,
+          "h": 27.45641,
+          "l": 27.44857,
+          "c": 27.451,
+          "vol": 159975.52595
+        },
+        {
+          "time_unix": 1795352400,
+          "time_utc8": "2026-11-22 21:00:00 UTC+8",
+          "o": 27.451,
+          "h": 27.45618,
+          "l": 27.44232,
+          "c": 27.45187,
+          "vol": 182142.49313
+        },
+        {
+          "time_unix": 1795356000,
+          "time_utc8": "2026-11-22 22:00:00 UTC+8",
+          "o": 27.45187,
+          "h": 27.45636,
+          "l": 27.44817,
+          "c": 27.45164,
+          "vol": 143274.8978
+        },
+        {
+          "time_unix": 1795359600,
+          "time_utc8": "2026-11-22 23:00:00 UTC+8",
+          "o": 27.45164,
+          "h": 27.45782,
+          "l": 27.43478,
+          "c": 27.45133,
+          "vol": 127514.8534
+        },
+        {
+          "time_unix": 1795363200,
+          "time_utc8": "2026-11-23 00:00:00 UTC+8",
+          "o": 27.45133,
+          "h": 27.4564,
+          "l": 27.44801,
+          "c": 27.45105,
+          "vol": 128379.64742
+        },
+        {
+          "time_unix": 1795366800,
+          "time_utc8": "2026-11-23 01:00:00 UTC+8",
+          "o": 27.45105,
+          "h": 27.45786,
+          "l": 27.44737,
+          "c": 27.45392,
+          "vol": 80020.89873
+        },
+        {
+          "time_unix": 1795370400,
+          "time_utc8": "2026-11-23 02:00:00 UTC+8",
+          "o": 27.45392,
+          "h": 27.4573,
+          "l": 27.43623,
+          "c": 27.45035,
+          "vol": 92839.66948
+        },
+        {
+          "time_unix": 1795374000,
+          "time_utc8": "2026-11-23 03:00:00 UTC+8",
+          "o": 27.45035,
+          "h": 27.45192,
+          "l": 27.43911,
+          "c": 27.44541,
+          "vol": 60245.27693
+        },
+        {
+          "time_unix": 1795377600,
+          "time_utc8": "2026-11-23 04:00:00 UTC+8",
+          "o": 27.44541,
+          "h": 27.47216,
+          "l": 27.44232,
+          "c": 27.45856,
+          "vol": 90339.11219
+        },
+        {
+          "time_unix": 1795381200,
+          "time_utc8": "2026-11-23 05:00:00 UTC+8",
+          "o": 27.45856,
+          "h": 27.45994,
+          "l": 27.44416,
+          "c": 27.44551,
+          "vol": 97848.692
+        },
+        {
+          "time_unix": 1795384800,
+          "time_utc8": "2026-11-23 06:00:00 UTC+8",
+          "o": 27.44551,
+          "h": 27.44982,
+          "l": 27.43898,
+          "c": 27.44599,
+          "vol": 168370.52571
+        },
+        {
+          "time_unix": 1795388400,
+          "time_utc8": "2026-11-23 07:00:00 UTC+8",
+          "o": 27.44599,
+          "h": 27.44759,
+          "l": 27.38807,
+          "c": 27.39957,
+          "vol": 276301.0575
+        },
+        {
+          "time_unix": 1795392000,
+          "time_utc8": "2026-11-23 08:00:00 UTC+8",
+          "o": 27.39957,
+          "h": 27.43431,
+          "l": 27.39957,
+          "c": 27.43107,
+          "vol": 302078.48753
+        },
+        {
+          "time_unix": 1795395600,
+          "time_utc8": "2026-11-23 09:00:00 UTC+8",
+          "o": 27.43107,
+          "h": 27.44329,
+          "l": 27.42642,
+          "c": 27.4407,
+          "vol": 324397.07654
+        },
+        {
+          "time_unix": 1795399200,
+          "time_utc8": "2026-11-23 10:00:00 UTC+8",
+          "o": 27.4407,
+          "h": 27.45138,
+          "l": 27.42849,
+          "c": 27.44039,
+          "vol": 444666.22667
+        },
+        {
+          "time_unix": 1795402800,
+          "time_utc8": "2026-11-23 11:00:00 UTC+8",
+          "o": 27.44039,
+          "h": 27.46124,
+          "l": 27.42778,
+          "c": 27.45296,
+          "vol": 362634.35988
+        },
+        {
+          "time_unix": 1795406400,
+          "time_utc8": "2026-11-23 12:00:00 UTC+8",
+          "o": 27.45296,
+          "h": 27.46326,
+          "l": 27.42634,
+          "c": 27.45626,
+          "vol": 422925.72276
+        },
+        {
+          "time_unix": 1795410000,
+          "time_utc8": "2026-11-23 13:00:00 UTC+8",
+          "o": 27.45626,
+          "h": 27.46478,
+          "l": 27.44194,
+          "c": 27.46068,
+          "vol": 401722.4949
+        },
+        {
+          "time_unix": 1795413600,
+          "time_utc8": "2026-11-23 14:00:00 UTC+8",
+          "o": 27.46068,
+          "h": 27.47041,
+          "l": 27.4585,
+          "c": 27.46208,
+          "vol": 305587.55472
+        },
+        {
+          "time_unix": 1795417200,
+          "time_utc8": "2026-11-23 15:00:00 UTC+8",
+          "o": 27.46208,
+          "h": 27.46617,
+          "l": 27.44416,
+          "c": 27.45011,
+          "vol": 360859.17594
+        },
+        {
+          "time_unix": 1795420800,
+          "time_utc8": "2026-11-23 16:00:00 UTC+8",
+          "o": 27.45011,
+          "h": 27.45011,
+          "l": 27.16197,
+          "c": 27.32959,
+          "vol": 491001.09369
+        },
+        {
+          "time_unix": 1795424400,
+          "time_utc8": "2026-11-23 17:00:00 UTC+8",
+          "o": 27.32959,
+          "h": 27.41565,
+          "l": 27.32798,
+          "c": 27.41459,
+          "vol": 122128.92506
+        },
+        {
+          "time_unix": 1795428000,
+          "time_utc8": "2026-11-23 18:00:00 UTC+8",
+          "o": 27.41459,
+          "h": 27.42942,
+          "l": 27.41424,
+          "c": 27.42942,
+          "vol": 50225.79828
+        },
+        {
+          "time_unix": 1795431600,
+          "time_utc8": "2026-11-23 19:00:00 UTC+8",
+          "o": 27.42942,
+          "h": 27.44069,
+          "l": 27.41944,
+          "c": 27.439,
+          "vol": 29691.90098
+        },
+        {
+          "time_unix": 1795435200,
+          "time_utc8": "2026-11-23 20:00:00 UTC+8",
+          "o": 27.439,
+          "h": 27.46382,
+          "l": 27.43219,
+          "c": 27.46382,
+          "vol": 53400.03686
+        },
+        {
+          "time_unix": 1795438800,
+          "time_utc8": "2026-11-23 21:00:00 UTC+8",
+          "o": 27.46382,
+          "h": 27.47584,
+          "l": 27.43221,
+          "c": 27.43257,
+          "vol": 73464.02634
+        },
+        {
+          "time_unix": 1795442400,
+          "time_utc8": "2026-11-23 22:00:00 UTC+8",
+          "o": 27.43257,
+          "h": 27.44973,
+          "l": 27.42524,
+          "c": 27.44973,
+          "vol": 77268.32815
+        },
+        {
+          "time_unix": 1795446000,
+          "time_utc8": "2026-11-23 23:00:00 UTC+8",
+          "o": 27.44973,
+          "h": 27.45078,
+          "l": 27.4433,
+          "c": 27.44545,
+          "vol": 76392.7866
+        },
+        {
+          "time_unix": 1795449600,
+          "time_utc8": "2026-11-24 00:00:00 UTC+8",
+          "o": 27.44545,
+          "h": 27.44947,
+          "l": 27.44232,
+          "c": 27.44686,
+          "vol": 34740.58255
+        },
+        {
+          "time_unix": 1795453200,
+          "time_utc8": "2026-11-24 01:00:00 UTC+8",
+          "o": 27.44686,
+          "h": 27.44842,
+          "l": 27.44337,
+          "c": 27.44636,
+          "vol": 18466.59842
+        },
+        {
+          "time_unix": 1795456800,
+          "time_utc8": "2026-11-24 02:00:00 UTC+8",
+          "o": 27.44636,
+          "h": 27.45402,
+          "l": 27.4461,
+          "c": 27.44954,
+          "vol": 22167.46134
+        },
+        {
+          "time_unix": 1795460400,
+          "time_utc8": "2026-11-24 03:00:00 UTC+8",
+          "o": 27.44954,
+          "h": 27.45474,
+          "l": 27.44564,
+          "c": 27.45384,
+          "vol": 22436.03607
+        },
+        {
+          "time_unix": 1795464000,
+          "time_utc8": "2026-11-24 04:00:00 UTC+8",
+          "o": 27.45384,
+          "h": 27.45661,
+          "l": 27.45215,
+          "c": 27.45454,
+          "vol": 11372.45191
+        },
+        {
+          "time_unix": 1795467600,
+          "time_utc8": "2026-11-24 05:00:00 UTC+8",
+          "o": 27.45454,
+          "h": 27.50441,
+          "l": 27.45093,
+          "c": 27.47011,
+          "vol": 74299.01173
+        },
+        {
+          "time_unix": 1795471200,
+          "time_utc8": "2026-11-24 06:00:00 UTC+8",
+          "o": 27.47011,
+          "h": 27.47278,
+          "l": 27.46791,
+          "c": 27.47024,
+          "vol": 13874.59647
+        },
+        {
+          "time_unix": 1795474800,
+          "time_utc8": "2026-11-24 07:00:00 UTC+8",
+          "o": 27.47024,
+          "h": 27.47245,
+          "l": 27.43733,
+          "c": 27.43774,
+          "vol": 41582.41267
+        },
+        {
+          "time_unix": 1795478400,
+          "time_utc8": "2026-11-24 08:00:00 UTC+8",
+          "o": 27.43774,
+          "h": 27.46812,
+          "l": 27.43774,
+          "c": 27.46227,
+          "vol": 48494.92453
+        },
+        {
+          "time_unix": 1795482000,
+          "time_utc8": "2026-11-24 09:00:00 UTC+8",
+          "o": 27.46227,
+          "h": 27.46967,
+          "l": 27.46098,
+          "c": 27.46716,
+          "vol": 27287.81488
+        },
+        {
+          "time_unix": 1795485600,
+          "time_utc8": "2026-11-24 10:00:00 UTC+8",
+          "o": 27.46716,
+          "h": 27.46884,
+          "l": 27.46068,
+          "c": 27.46543,
+          "vol": 42864.19196
+        },
+        {
+          "time_unix": 1795489200,
+          "time_utc8": "2026-11-24 11:00:00 UTC+8",
+          "o": 27.46543,
+          "h": 27.48046,
+          "l": 27.45911,
+          "c": 27.47934,
+          "vol": 53838.47807
+        },
+        {
+          "time_unix": 1795492800,
+          "time_utc8": "2026-11-24 12:00:00 UTC+8",
+          "o": 27.47934,
+          "h": 27.49746,
+          "l": 27.47663,
+          "c": 27.49322,
+          "vol": 42358.80713
+        },
+        {
+          "time_unix": 1795496400,
+          "time_utc8": "2026-11-24 13:00:00 UTC+8",
+          "o": 27.49322,
+          "h": 27.50982,
+          "l": 27.48835,
+          "c": 27.50786,
+          "vol": 50723.88668
+        },
+        {
+          "time_unix": 1795500000,
+          "time_utc8": "2026-11-24 14:00:00 UTC+8",
+          "o": 27.50786,
+          "h": 27.53247,
+          "l": 27.50167,
+          "c": 27.52979,
+          "vol": 88493.05004
+        },
+        {
+          "time_unix": 1795503600,
+          "time_utc8": "2026-11-24 15:00:00 UTC+8",
+          "o": 27.52979,
+          "h": 27.54133,
+          "l": 27.5284,
+          "c": 27.53732,
+          "vol": 203704.54973
+        },
+        {
+          "time_unix": 1795507200,
+          "time_utc8": "2026-11-24 16:00:00 UTC+8",
+          "o": 27.53732,
+          "h": 27.5495,
+          "l": 27.53259,
+          "c": 27.53668,
+          "vol": 148442.32858
+        },
+        {
+          "time_unix": 1795510800,
+          "time_utc8": "2026-11-24 17:00:00 UTC+8",
+          "o": 27.53668,
+          "h": 27.54569,
+          "l": 27.53473,
+          "c": 27.54255,
+          "vol": 111829.68761
+        },
+        {
+          "time_unix": 1795514400,
+          "time_utc8": "2026-11-24 18:00:00 UTC+8",
+          "o": 27.54255,
+          "h": 27.54722,
+          "l": 27.53411,
+          "c": 27.5411,
+          "vol": 62758.32362
+        },
+        {
+          "time_unix": 1795518000,
+          "time_utc8": "2026-11-24 19:00:00 UTC+8",
+          "o": 27.5411,
+          "h": 27.54605,
+          "l": 27.54049,
+          "c": 27.54367,
+          "vol": 97224.0281
+        },
+        {
+          "time_unix": 1795521600,
+          "time_utc8": "2026-11-24 20:00:00 UTC+8",
+          "o": 27.54367,
+          "h": 27.55392,
+          "l": 27.53948,
+          "c": 27.54663,
+          "vol": 88596.19107
+        },
+        {
+          "time_unix": 1795525200,
+          "time_utc8": "2026-11-24 21:00:00 UTC+8",
+          "o": 27.54663,
+          "h": 27.5533,
+          "l": 27.5283,
+          "c": 27.54624,
+          "vol": 96948.07932
+        },
+        {
+          "time_unix": 1795528800,
+          "time_utc8": "2026-11-24 22:00:00 UTC+8",
+          "o": 27.54624,
+          "h": 27.60633,
+          "l": 27.54191,
+          "c": 27.60558,
+          "vol": 124024.63997
+        },
+        {
+          "time_unix": 1795532400,
+          "time_utc8": "2026-11-24 23:00:00 UTC+8",
+          "o": 27.60558,
+          "h": 27.60623,
+          "l": 27.57071,
+          "c": 27.57168,
+          "vol": 68552.97092
+        },
+        {
+          "time_unix": 1795536000,
+          "time_utc8": "2026-11-25 00:00:00 UTC+8",
+          "o": 27.57168,
+          "h": 27.57909,
+          "l": 27.56938,
+          "c": 27.57486,
+          "vol": 40872.29818
+        },
+        {
+          "time_unix": 1795539600,
+          "time_utc8": "2026-11-25 01:00:00 UTC+8",
+          "o": 27.57486,
+          "h": 27.5768,
+          "l": 27.56603,
+          "c": 27.57191,
+          "vol": 25379.52232
+        },
+        {
+          "time_unix": 1795543200,
+          "time_utc8": "2026-11-25 02:00:00 UTC+8",
+          "o": 27.57191,
+          "h": 27.58317,
+          "l": 27.57146,
+          "c": 27.57978,
+          "vol": 26050.27052
+        },
+        {
+          "time_unix": 1795546800,
+          "time_utc8": "2026-11-25 03:00:00 UTC+8",
+          "o": 27.57978,
+          "h": 27.58283,
+          "l": 27.57669,
+          "c": 27.57714,
+          "vol": 12414.62793
+        },
+        {
+          "time_unix": 1795550400,
+          "time_utc8": "2026-11-25 04:00:00 UTC+8",
+          "o": 27.57714,
+          "h": 27.58082,
+          "l": 27.57496,
+          "c": 27.58039,
+          "vol": 14172.70062
+        },
+        {
+          "time_unix": 1795554000,
+          "time_utc8": "2026-11-25 05:00:00 UTC+8",
+          "o": 27.58039,
+          "h": 27.58349,
+          "l": 27.57861,
+          "c": 27.58059,
+          "vol": 14187.64416
+        },
+        {
+          "time_unix": 1795557600,
+          "time_utc8": "2026-11-25 06:00:00 UTC+8",
+          "o": 27.58059,
+          "h": 27.58596,
+          "l": 27.57871,
+          "c": 27.58022,
+          "vol": 37207.58427
+        },
+        {
+          "time_unix": 1795561200,
+          "time_utc8": "2026-11-25 07:00:00 UTC+8",
+          "o": 27.58022,
+          "h": 27.58215,
+          "l": 27.56665,
+          "c": 27.56687,
+          "vol": 30000.75084
+        },
+        {
+          "time_unix": 1795564800,
+          "time_utc8": "2026-11-25 08:00:00 UTC+8",
+          "o": 27.56687,
+          "h": 27.58478,
+          "l": 27.56678,
+          "c": 27.58294,
+          "vol": 29910.5348
+        },
+        {
+          "time_unix": 1795568400,
+          "time_utc8": "2026-11-25 09:00:00 UTC+8",
+          "o": 27.58294,
+          "h": 27.58516,
+          "l": 27.57471,
+          "c": 27.57788,
+          "vol": 34596.78674
+        },
+        {
+          "time_unix": 1795572000,
+          "time_utc8": "2026-11-25 10:00:00 UTC+8",
+          "o": 27.57788,
+          "h": 27.58562,
+          "l": 27.57644,
+          "c": 27.58443,
+          "vol": 33378.54805
+        },
+        {
+          "time_unix": 1795575600,
+          "time_utc8": "2026-11-25 11:00:00 UTC+8",
+          "o": 27.58443,
+          "h": 27.60419,
+          "l": 27.58142,
+          "c": 27.60302,
+          "vol": 45583.79565
+        },
+        {
+          "time_unix": 1795579200,
+          "time_utc8": "2026-11-25 12:00:00 UTC+8",
+          "o": 27.60302,
+          "h": 27.61399,
+          "l": 27.60232,
+          "c": 27.61279,
+          "vol": 36183.91844
+        },
+        {
+          "time_unix": 1795582800,
+          "time_utc8": "2026-11-25 13:00:00 UTC+8",
+          "o": 27.61279,
+          "h": 27.65704,
+          "l": 27.61189,
+          "c": 27.64822,
+          "vol": 110771.97532
+        },
+        {
+          "time_unix": 1795586400,
+          "time_utc8": "2026-11-25 14:00:00 UTC+8",
+          "o": 27.64822,
+          "h": 27.65506,
+          "l": 27.64014,
+          "c": 27.64944,
+          "vol": 106605.5287
+        },
+        {
+          "time_unix": 1795590000,
+          "time_utc8": "2026-11-25 15:00:00 UTC+8",
+          "o": 27.64944,
+          "h": 27.65495,
+          "l": 27.63436,
+          "c": 27.64924,
+          "vol": 107426.22514
+        },
+        {
+          "time_unix": 1795593600,
+          "time_utc8": "2026-11-25 16:00:00 UTC+8",
+          "o": 27.64924,
+          "h": 27.65788,
+          "l": 27.64708,
+          "c": 27.65319,
+          "vol": 106996.64685
+        },
+        {
+          "time_unix": 1795597200,
+          "time_utc8": "2026-11-25 17:00:00 UTC+8",
+          "o": 27.65319,
+          "h": 27.66208,
+          "l": 27.64627,
+          "c": 27.65328,
+          "vol": 97266.01815
+        },
+        {
+          "time_unix": 1795600800,
+          "time_utc8": "2026-11-25 18:00:00 UTC+8",
+          "o": 27.65328,
+          "h": 27.65894,
+          "l": 27.6448,
+          "c": 27.65585,
+          "vol": 113128.28591
+        },
+        {
+          "time_unix": 1795604400,
+          "time_utc8": "2026-11-25 19:00:00 UTC+8",
+          "o": 27.65585,
+          "h": 27.66134,
+          "l": 27.64817,
+          "c": 27.65672,
+          "vol": 88766.39405
+        },
+        {
+          "time_unix": 1795608000,
+          "time_utc8": "2026-11-25 20:00:00 UTC+8",
+          "o": 27.65672,
+          "h": 27.66115,
+          "l": 27.65048,
+          "c": 27.65761,
+          "vol": 76615.57695
+        },
+        {
+          "time_unix": 1795611600,
+          "time_utc8": "2026-11-25 21:00:00 UTC+8",
+          "o": 27.65761,
+          "h": 27.66371,
+          "l": 27.65427,
+          "c": 27.66106,
+          "vol": 77911.41847
+        },
+        {
+          "time_unix": 1795615200,
+          "time_utc8": "2026-11-25 22:00:00 UTC+8",
+          "o": 27.66106,
+          "h": 27.66328,
+          "l": 27.65609,
+          "c": 27.65812,
+          "vol": 58834.64832
+        },
+        {
+          "time_unix": 1795618800,
+          "time_utc8": "2026-11-25 23:00:00 UTC+8",
+          "o": 27.65812,
+          "h": 27.66499,
+          "l": 27.65496,
+          "c": 27.65916,
+          "vol": 47226.2036
+        },
+        {
+          "time_unix": 1795622400,
+          "time_utc8": "2026-11-26 00:00:00 UTC+8",
+          "o": 27.65916,
+          "h": 27.66317,
+          "l": 27.656,
+          "c": 27.656,
+          "vol": 30228.85797
+        },
+        {
+          "time_unix": 1795626000,
+          "time_utc8": "2026-11-26 01:00:00 UTC+8",
+          "o": 27.656,
+          "h": 27.66817,
+          "l": 27.65549,
+          "c": 27.6651,
+          "vol": 32177.62504
+        },
+        {
+          "time_unix": 1795629600,
+          "time_utc8": "2026-11-26 02:00:00 UTC+8",
+          "o": 27.6651,
+          "h": 27.66912,
+          "l": 27.66082,
+          "c": 27.66161,
+          "vol": 24446.28857
+        },
+        {
+          "time_unix": 1795633200,
+          "time_utc8": "2026-11-26 03:00:00 UTC+8",
+          "o": 27.66161,
+          "h": 27.66657,
+          "l": 27.66013,
+          "c": 27.66164,
+          "vol": 25699.21528
+        },
+        {
+          "time_unix": 1795636800,
+          "time_utc8": "2026-11-26 04:00:00 UTC+8",
+          "o": 27.66164,
+          "h": 27.66346,
+          "l": 27.65713,
+          "c": 27.65802,
+          "vol": 18692.10657
+        },
+        {
+          "time_unix": 1795640400,
+          "time_utc8": "2026-11-26 05:00:00 UTC+8",
+          "o": 27.65802,
+          "h": 27.66875,
+          "l": 27.65389,
+          "c": 27.66516,
+          "vol": 24187.10107
+        },
+        {
+          "time_unix": 1795644000,
+          "time_utc8": "2026-11-26 06:00:00 UTC+8",
+          "o": 27.66516,
+          "h": 27.6697,
+          "l": 27.66271,
+          "c": 27.66383,
+          "vol": 27855.19652
+        },
+        {
+          "time_unix": 1795647600,
+          "time_utc8": "2026-11-26 07:00:00 UTC+8",
+          "o": 27.66383,
+          "h": 27.66728,
+          "l": 27.62714,
+          "c": 27.62714,
+          "vol": 63024.86358
+        },
+        {
+          "time_unix": 1795651200,
+          "time_utc8": "2026-11-26 08:00:00 UTC+8",
+          "o": 27.62714,
+          "h": 27.66659,
+          "l": 27.62714,
+          "c": 27.66187,
+          "vol": 64013.93752
+        },
+        {
+          "time_unix": 1795654800,
+          "time_utc8": "2026-11-26 09:00:00 UTC+8",
+          "o": 27.66187,
+          "h": 27.66737,
+          "l": 27.65117,
+          "c": 27.66338,
+          "vol": 46206.43554
+        },
+        {
+          "time_unix": 1795658400,
+          "time_utc8": "2026-11-26 10:00:00 UTC+8",
+          "o": 27.66338,
+          "h": 27.67472,
+          "l": 27.64445,
+          "c": 27.67247,
+          "vol": 61391.62596
+        },
+        {
+          "time_unix": 1795662000,
+          "time_utc8": "2026-11-26 11:00:00 UTC+8",
+          "o": 27.67247,
+          "h": 27.68328,
+          "l": 27.6679,
+          "c": 27.68213,
+          "vol": 72911.39723
+        },
+        {
+          "time_unix": 1795665600,
+          "time_utc8": "2026-11-26 12:00:00 UTC+8",
+          "o": 27.68213,
+          "h": 27.70589,
+          "l": 27.68147,
+          "c": 27.69973,
+          "vol": 85539.43611
+        },
+        {
+          "time_unix": 1795669200,
+          "time_utc8": "2026-11-26 13:00:00 UTC+8",
+          "o": 27.69973,
+          "h": 27.70674,
+          "l": 27.69487,
+          "c": 27.70537,
+          "vol": 77412.18967
+        },
+        {
+          "time_unix": 1795672800,
+          "time_utc8": "2026-11-26 14:00:00 UTC+8",
+          "o": 27.70537,
+          "h": 27.71249,
+          "l": 27.7004,
+          "c": 27.7044,
+          "vol": 186361.87796
+        },
+        {
+          "time_unix": 1795676400,
+          "time_utc8": "2026-11-26 15:00:00 UTC+8",
+          "o": 27.7044,
+          "h": 27.71229,
+          "l": 27.67097,
+          "c": 27.6934,
+          "vol": 211247.42222
+        },
+        {
+          "time_unix": 1795680000,
+          "time_utc8": "2026-11-26 16:00:00 UTC+8",
+          "o": 27.6934,
+          "h": 27.71153,
+          "l": 27.68338,
+          "c": 27.69884,
+          "vol": 105962.31336
+        },
+        {
+          "time_unix": 1795683600,
+          "time_utc8": "2026-11-26 17:00:00 UTC+8",
+          "o": 27.69884,
+          "h": 27.70474,
+          "l": 27.68497,
+          "c": 27.70325,
+          "vol": 119832.58479
+        },
+        {
+          "time_unix": 1795687200,
+          "time_utc8": "2026-11-26 18:00:00 UTC+8",
+          "o": 27.70325,
+          "h": 27.71522,
+          "l": 27.69994,
+          "c": 27.71028,
+          "vol": 107576.00865
+        },
+        {
+          "time_unix": 1795690800,
+          "time_utc8": "2026-11-26 19:00:00 UTC+8",
+          "o": 27.71028,
+          "h": 27.7132,
+          "l": 27.69886,
+          "c": 27.70573,
+          "vol": 106725.53871
+        },
+        {
+          "time_unix": 1795694400,
+          "time_utc8": "2026-11-26 20:00:00 UTC+8",
+          "o": 27.70573,
+          "h": 27.71599,
+          "l": 27.70128,
+          "c": 27.71431,
+          "vol": 86524.63344
+        },
+        {
+          "time_unix": 1795698000,
+          "time_utc8": "2026-11-26 21:00:00 UTC+8",
+          "o": 27.71431,
+          "h": 27.73216,
+          "l": 27.7031,
+          "c": 27.72271,
+          "vol": 125137.42797
+        },
+        {
+          "time_unix": 1795701600,
+          "time_utc8": "2026-11-26 22:00:00 UTC+8",
+          "o": 27.72271,
+          "h": 27.7286,
+          "l": 27.71443,
+          "c": 27.72363,
+          "vol": 96779.55783
+        },
+        {
+          "time_unix": 1795705200,
+          "time_utc8": "2026-11-26 23:00:00 UTC+8",
+          "o": 27.72363,
+          "h": 27.72995,
+          "l": 27.71731,
+          "c": 27.72105,
+          "vol": 80084.55074
+        },
+        {
+          "time_unix": 1795708800,
+          "time_utc8": "2026-11-27 00:00:00 UTC+8",
+          "o": 27.72105,
+          "h": 27.72519,
+          "l": 27.71313,
+          "c": 27.72118,
+          "vol": 85818.41808
+        },
+        {
+          "time_unix": 1795712400,
+          "time_utc8": "2026-11-27 01:00:00 UTC+8",
+          "o": 27.72118,
+          "h": 27.72619,
+          "l": 27.71963,
+          "c": 27.72193,
+          "vol": 44264.1779
+        },
+        {
+          "time_unix": 1795716000,
+          "time_utc8": "2026-11-27 02:00:00 UTC+8",
+          "o": 27.72193,
+          "h": 27.73196,
+          "l": 27.71815,
+          "c": 27.72799,
+          "vol": 43051.1061
+        },
+        {
+          "time_unix": 1795719600,
+          "time_utc8": "2026-11-27 03:00:00 UTC+8",
+          "o": 27.72799,
+          "h": 27.73165,
+          "l": 27.72439,
+          "c": 27.73091,
+          "vol": 19560.73773
+        },
+        {
+          "time_unix": 1795723200,
+          "time_utc8": "2026-11-27 04:00:00 UTC+8",
+          "o": 27.73091,
+          "h": 27.73521,
+          "l": 27.7227,
+          "c": 27.73124,
+          "vol": 25604.76154
+        },
+        {
+          "time_unix": 1795726800,
+          "time_utc8": "2026-11-27 05:00:00 UTC+8",
+          "o": 27.73124,
+          "h": 27.73214,
+          "l": 27.72753,
+          "c": 27.72965,
+          "vol": 17288.74594
+        },
+        {
+          "time_unix": 1795730400,
+          "time_utc8": "2026-11-27 06:00:00 UTC+8",
+          "o": 27.72965,
+          "h": 27.73333,
+          "l": 27.72529,
+          "c": 27.73074,
+          "vol": 38150.5618
+        },
+        {
+          "time_unix": 1795734000,
+          "time_utc8": "2026-11-27 07:00:00 UTC+8",
+          "o": 27.73074,
+          "h": 27.73291,
+          "l": 27.70485,
+          "c": 27.70652,
+          "vol": 53214.46199
+        },
+        {
+          "time_unix": 1795737600,
+          "time_utc8": "2026-11-27 08:00:00 UTC+8",
+          "o": 27.70652,
+          "h": 27.7379,
+          "l": 27.70614,
+          "c": 27.73152,
+          "vol": 95341.75979
+        },
+        {
+          "time_unix": 1795741200,
+          "time_utc8": "2026-11-27 09:00:00 UTC+8",
+          "o": 27.73152,
+          "h": 27.73687,
+          "l": 27.72543,
+          "c": 27.73301,
+          "vol": 86781.25016
+        },
+        {
+          "time_unix": 1795744800,
+          "time_utc8": "2026-11-27 10:00:00 UTC+8",
+          "o": 27.73301,
+          "h": 27.73875,
+          "l": 27.72925,
+          "c": 27.73458,
+          "vol": 123865.55331
+        },
+        {
+          "time_unix": 1795748400,
+          "time_utc8": "2026-11-27 11:00:00 UTC+8",
+          "o": 27.73458,
+          "h": 27.7493,
+          "l": 27.73215,
+          "c": 27.73663,
+          "vol": 108144.28456
+        },
+        {
+          "time_unix": 1795752000,
+          "time_utc8": "2026-11-27 12:00:00 UTC+8",
+          "o": 27.73663,
+          "h": 27.74162,
+          "l": 27.72633,
+          "c": 27.73879,
+          "vol": 90894.22154
+        },
+        {
+          "time_unix": 1795755600,
+          "time_utc8": "2026-11-27 13:00:00 UTC+8",
+          "o": 27.73879,
+          "h": 27.76525,
+          "l": 27.738,
+          "c": 27.74631,
+          "vol": 113702.30296
+        },
+        {
+          "time_unix": 1795759200,
+          "time_utc8": "2026-11-27 14:00:00 UTC+8",
+          "o": 27.74631,
+          "h": 27.78251,
+          "l": 27.74507,
+          "c": 27.75826,
+          "vol": 218755.03101
+        },
+        {
+          "time_unix": 1795762800,
+          "time_utc8": "2026-11-27 15:00:00 UTC+8",
+          "o": 27.75826,
+          "h": 27.76424,
+          "l": 27.74453,
+          "c": 27.74503,
+          "vol": 236062.46068
+        },
+        {
+          "time_unix": 1795766400,
+          "time_utc8": "2026-11-27 16:00:00 UTC+8",
+          "o": 27.74503,
+          "h": 27.7545,
+          "l": 27.73535,
+          "c": 27.75233,
+          "vol": 255335.97656
+        },
+        {
+          "time_unix": 1795770000,
+          "time_utc8": "2026-11-27 17:00:00 UTC+8",
+          "o": 27.75233,
+          "h": 27.76154,
+          "l": 27.74158,
+          "c": 27.76092,
+          "vol": 182278.91747
+        },
+        {
+          "time_unix": 1795773600,
+          "time_utc8": "2026-11-27 18:00:00 UTC+8",
+          "o": 27.76092,
+          "h": 27.76099,
+          "l": 27.73921,
+          "c": 27.74739,
+          "vol": 140639.3873
+        },
+        {
+          "time_unix": 1795777200,
+          "time_utc8": "2026-11-27 19:00:00 UTC+8",
+          "o": 27.74739,
+          "h": 27.75875,
+          "l": 27.74161,
+          "c": 27.74679,
+          "vol": 179131.19194
+        },
+        {
+          "time_unix": 1795780800,
+          "time_utc8": "2026-11-27 20:00:00 UTC+8",
+          "o": 27.74679,
+          "h": 27.75207,
+          "l": 27.73685,
+          "c": 27.75099,
+          "vol": 145171.52946
+        },
+        {
+          "time_unix": 1795784400,
+          "time_utc8": "2026-11-27 21:00:00 UTC+8",
+          "o": 27.75099,
+          "h": 27.76102,
+          "l": 27.74473,
+          "c": 27.74628,
+          "vol": 136292.9403
+        },
+        {
+          "time_unix": 1795788000,
+          "time_utc8": "2026-11-27 22:00:00 UTC+8",
+          "o": 27.74628,
+          "h": 27.75242,
+          "l": 27.74322,
+          "c": 27.74813,
+          "vol": 200460.06207
+        },
+        {
+          "time_unix": 1795791600,
+          "time_utc8": "2026-11-27 23:00:00 UTC+8",
+          "o": 27.74813,
+          "h": 27.762,
+          "l": 27.74322,
+          "c": 27.75971,
+          "vol": 164212.81287
+        },
+        {
+          "time_unix": 1795795200,
+          "time_utc8": "2026-11-28 00:00:00 UTC+8",
+          "o": 27.75971,
+          "h": 27.76668,
+          "l": 27.74723,
+          "c": 27.75486,
+          "vol": 70765.39037
+        },
+        {
+          "time_unix": 1795798800,
+          "time_utc8": "2026-11-28 01:00:00 UTC+8",
+          "o": 27.75486,
+          "h": 27.75949,
+          "l": 27.75062,
+          "c": 27.75861,
+          "vol": 60661.82516
+        },
+        {
+          "time_unix": 1795802400,
+          "time_utc8": "2026-11-28 02:00:00 UTC+8",
+          "o": 27.75861,
+          "h": 27.76076,
+          "l": 27.7527,
+          "c": 27.75331,
+          "vol": 30231.14597
+        },
+        {
+          "time_unix": 1795806000,
+          "time_utc8": "2026-11-28 03:00:00 UTC+8",
+          "o": 27.75331,
+          "h": 27.75989,
+          "l": 27.74806,
+          "c": 27.75365,
+          "vol": 60660.37088
+        },
+        {
+          "time_unix": 1795809600,
+          "time_utc8": "2026-11-28 04:00:00 UTC+8",
+          "o": 27.75365,
+          "h": 27.75725,
+          "l": 27.75142,
+          "c": 27.75447,
+          "vol": 24818.13062
+        },
+        {
+          "time_unix": 1795813200,
+          "time_utc8": "2026-11-28 05:00:00 UTC+8",
+          "o": 27.75447,
+          "h": 27.75795,
+          "l": 27.75282,
+          "c": 27.7546,
+          "vol": 33840.48924
+        },
+        {
+          "time_unix": 1795816800,
+          "time_utc8": "2026-11-28 06:00:00 UTC+8",
+          "o": 27.7546,
+          "h": 27.75692,
+          "l": 27.75222,
+          "c": 27.75222,
+          "vol": 64611.49212
+        },
+        {
+          "time_unix": 1795820400,
+          "time_utc8": "2026-11-28 07:00:00 UTC+8",
+          "o": 27.75222,
+          "h": 27.75665,
+          "l": 27.73282,
+          "c": 27.73502,
+          "vol": 105722.57637
+        },
+        {
+          "time_unix": 1795824000,
+          "time_utc8": "2026-11-28 08:00:00 UTC+8",
+          "o": 27.73502,
+          "h": 27.75197,
+          "l": 27.73441,
+          "c": 27.74132,
+          "vol": 152467.67119
+        },
+        {
+          "time_unix": 1795827600,
+          "time_utc8": "2026-11-28 09:00:00 UTC+8",
+          "o": 27.74132,
+          "h": 27.78219,
+          "l": 27.73949,
+          "c": 27.76064,
+          "vol": 193618.84016
+        },
+        {
+          "time_unix": 1795831200,
+          "time_utc8": "2026-11-28 10:00:00 UTC+8",
+          "o": 27.76064,
+          "h": 27.76224,
+          "l": 27.73953,
+          "c": 27.75038,
+          "vol": 184640.14443
+        },
+        {
+          "time_unix": 1795834800,
+          "time_utc8": "2026-11-28 11:00:00 UTC+8",
+          "o": 27.75038,
+          "h": 27.75157,
+          "l": 27.73783,
+          "c": 27.74182,
+          "vol": 188453.70255
+        },
+        {
+          "time_unix": 1795838400,
+          "time_utc8": "2026-11-28 12:00:00 UTC+8",
+          "o": 27.74182,
+          "h": 27.75258,
+          "l": 27.73753,
+          "c": 27.73998,
+          "vol": 171801.72626
+        },
+        {
+          "time_unix": 1795842000,
+          "time_utc8": "2026-11-28 13:00:00 UTC+8",
+          "o": 27.73998,
+          "h": 27.74649,
+          "l": 27.73906,
+          "c": 27.74297,
+          "vol": 189015.83614
+        },
+        {
+          "time_unix": 1795845600,
+          "time_utc8": "2026-11-28 14:00:00 UTC+8",
+          "o": 27.74297,
+          "h": 27.75853,
+          "l": 27.73891,
+          "c": 27.75615,
+          "vol": 273915.49971
+        },
+        {
+          "time_unix": 1795849200,
+          "time_utc8": "2026-11-28 15:00:00 UTC+8",
+          "o": 27.75615,
+          "h": 27.76093,
+          "l": 27.72957,
+          "c": 27.74752,
+          "vol": 328830.92702
+        },
+        {
+          "time_unix": 1795852800,
+          "time_utc8": "2026-11-28 16:00:00 UTC+8",
+          "o": 27.74752,
+          "h": 27.7577,
+          "l": 27.72295,
+          "c": 27.74531,
+          "vol": 299376.34687
+        },
+        {
+          "time_unix": 1795856400,
+          "time_utc8": "2026-11-28 17:00:00 UTC+8",
+          "o": 27.74531,
+          "h": 27.74657,
+          "l": 27.73691,
+          "c": 27.73986,
+          "vol": 267810.8954
+        },
+        {
+          "time_unix": 1795860000,
+          "time_utc8": "2026-11-28 18:00:00 UTC+8",
+          "o": 27.73986,
+          "h": 27.75231,
+          "l": 27.72316,
+          "c": 27.74683,
+          "vol": 231426.34551
+        },
+        {
+          "time_unix": 1795863600,
+          "time_utc8": "2026-11-28 19:00:00 UTC+8",
+          "o": 27.74683,
+          "h": 27.75931,
+          "l": 27.7239,
+          "c": 27.74229,
+          "vol": 215266.51289
+        },
+        {
+          "time_unix": 1795867200,
+          "time_utc8": "2026-11-28 20:00:00 UTC+8",
+          "o": 27.74229,
+          "h": 27.75044,
+          "l": 27.73878,
+          "c": 27.74154,
+          "vol": 206028.57721
+        },
+        {
+          "time_unix": 1795870800,
+          "time_utc8": "2026-11-28 21:00:00 UTC+8",
+          "o": 27.74154,
+          "h": 27.7532,
+          "l": 27.738,
+          "c": 27.74664,
+          "vol": 214667.66293
+        },
+        {
+          "time_unix": 1795874400,
+          "time_utc8": "2026-11-28 22:00:00 UTC+8",
+          "o": 27.74664,
+          "h": 27.75316,
+          "l": 27.71743,
+          "c": 27.74057,
+          "vol": 343920.97577
+        },
+        {
+          "time_unix": 1795878000,
+          "time_utc8": "2026-11-28 23:00:00 UTC+8",
+          "o": 27.74057,
+          "h": 27.74547,
+          "l": 27.73583,
+          "c": 27.74179,
+          "vol": 103574.38217
+        },
+        {
+          "time_unix": 1795881600,
+          "time_utc8": "2026-11-29 00:00:00 UTC+8",
+          "o": 27.74179,
+          "h": 27.74466,
+          "l": 27.73934,
+          "c": 27.74068,
+          "vol": 94840.13749
+        },
+        {
+          "time_unix": 1795885200,
+          "time_utc8": "2026-11-29 01:00:00 UTC+8",
+          "o": 27.74068,
+          "h": 27.74476,
+          "l": 27.73906,
+          "c": 27.74172,
+          "vol": 41096.2319
+        },
+        {
+          "time_unix": 1795888800,
+          "time_utc8": "2026-11-29 02:00:00 UTC+8",
+          "o": 27.74172,
+          "h": 27.75327,
+          "l": 27.73913,
+          "c": 27.74484,
+          "vol": 37125.79406
+        },
+        {
+          "time_unix": 1795892400,
+          "time_utc8": "2026-11-29 03:00:00 UTC+8",
+          "o": 27.74484,
+          "h": 27.74629,
+          "l": 27.73699,
+          "c": 27.74124,
+          "vol": 59999.55436
+        },
+        {
+          "time_unix": 1795896000,
+          "time_utc8": "2026-11-29 04:00:00 UTC+8",
+          "o": 27.74124,
+          "h": 27.74389,
+          "l": 27.73926,
+          "c": 27.74103,
+          "vol": 32238.97721
+        },
+        {
+          "time_unix": 1795899600,
+          "time_utc8": "2026-11-29 05:00:00 UTC+8",
+          "o": 27.74103,
+          "h": 27.74366,
+          "l": 27.7328,
+          "c": 27.74038,
+          "vol": 26224.23783
+        },
+        {
+          "time_unix": 1795903200,
+          "time_utc8": "2026-11-29 06:00:00 UTC+8",
+          "o": 27.74038,
+          "h": 27.74345,
+          "l": 27.71887,
+          "c": 27.74181,
+          "vol": 33110.53482
+        },
+        {
+          "time_unix": 1795906800,
+          "time_utc8": "2026-11-29 07:00:00 UTC+8",
+          "o": 27.74181,
+          "h": 27.74532,
+          "l": 27.73858,
+          "c": 27.74432,
+          "vol": 53569.64872
+        },
+        {
+          "time_unix": 1795910400,
+          "time_utc8": "2026-11-29 08:00:00 UTC+8",
+          "o": 27.74432,
+          "h": 27.75389,
+          "l": 27.74372,
+          "c": 27.75157,
+          "vol": 39065.29707
+        },
+        {
+          "time_unix": 1795914000,
+          "time_utc8": "2026-11-29 09:00:00 UTC+8",
+          "o": 27.75157,
+          "h": 27.76318,
+          "l": 27.7484,
+          "c": 27.75772,
+          "vol": 96840.09375
+        },
+        {
+          "time_unix": 1795917600,
+          "time_utc8": "2026-11-29 10:00:00 UTC+8",
+          "o": 27.75772,
+          "h": 27.76182,
+          "l": 27.73697,
+          "c": 27.75084,
+          "vol": 109983.06776
+        },
+        {
+          "time_unix": 1795921200,
+          "time_utc8": "2026-11-29 11:00:00 UTC+8",
+          "o": 27.75084,
+          "h": 27.75663,
+          "l": 27.73827,
+          "c": 27.75121,
+          "vol": 80306.36823
+        },
+        {
+          "time_unix": 1795924800,
+          "time_utc8": "2026-11-29 12:00:00 UTC+8",
+          "o": 27.75121,
+          "h": 27.75832,
+          "l": 27.74203,
+          "c": 27.75295,
+          "vol": 84965.34087
+        },
+        {
+          "time_unix": 1795928400,
+          "time_utc8": "2026-11-29 13:00:00 UTC+8",
+          "o": 27.75295,
+          "h": 27.75706,
+          "l": 27.74731,
+          "c": 27.75102,
+          "vol": 91925.37876
+        },
+        {
+          "time_unix": 1795932000,
+          "time_utc8": "2026-11-29 14:00:00 UTC+8",
+          "o": 27.75102,
+          "h": 27.75393,
+          "l": 27.7396,
+          "c": 27.75081,
+          "vol": 121054.86628
+        },
+        {
+          "time_unix": 1795935600,
+          "time_utc8": "2026-11-29 15:00:00 UTC+8",
+          "o": 27.75081,
+          "h": 27.75544,
+          "l": 27.74558,
+          "c": 27.75027,
+          "vol": 133992.92837
+        },
+        {
+          "time_unix": 1795939200,
+          "time_utc8": "2026-11-29 16:00:00 UTC+8",
+          "o": 27.75027,
+          "h": 27.75852,
+          "l": 27.7491,
+          "c": 27.75125,
+          "vol": 143559.09853
+        },
+        {
+          "time_unix": 1795942800,
+          "time_utc8": "2026-11-29 17:00:00 UTC+8",
+          "o": 27.75125,
+          "h": 27.75332,
+          "l": 27.74965,
+          "c": 27.75036,
+          "vol": 18024.25171
+        }
+      ]
     }
   },
   "consensus": {
@@ -1428,5 +6839,689 @@
     "RM 供应：Ave Token Info 7.97M vs AUDIT/浏览器约 17.21M vs Phalanx 11-09 的 14.685M",
     "链 TVL：DefiLlama 今日约 $4.066 亿 vs Phalanx 11-09 $3.190 亿 vs 浏览器 null",
     "国库与回购基金：11-09 印刷数 vs 今日链上余额不一致"
-  ]
+  ],
+  "sparklines": {
+    "timezone": "Asia/Shanghai",
+    "observed_at": "2026-11-29T17:08:00+08:00",
+    "rm_price": {
+      "status": "ok",
+      "unit": "usd_close",
+      "interval": "1D",
+      "source": "Ave kline_v2 1 小时线，取每个 UTC+8 自然日最后一根收盘价",
+      "api_url": "https://ccwlsc.com/v2api/token_info/v1/token/kline_v2?pair=0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5&chain=anubis&interval=3600&from=1794758931&to=0&category=u&limit_count=500",
+      "note": "11-29 为当天 17:00 这根未走完的小时线收盘价，不是完整一日。",
+      "points": [
+        {
+          "t": "2026-11-23",
+          "as_of": "2026-11-23 23:00:00 UTC+8",
+          "v": 27.44545
+        },
+        {
+          "t": "2026-11-24",
+          "as_of": "2026-11-24 23:00:00 UTC+8",
+          "v": 27.57168
+        },
+        {
+          "t": "2026-11-25",
+          "as_of": "2026-11-25 23:00:00 UTC+8",
+          "v": 27.65916
+        },
+        {
+          "t": "2026-11-26",
+          "as_of": "2026-11-26 23:00:00 UTC+8",
+          "v": 27.72105
+        },
+        {
+          "t": "2026-11-27",
+          "as_of": "2026-11-27 23:00:00 UTC+8",
+          "v": 27.75971
+        },
+        {
+          "t": "2026-11-28",
+          "as_of": "2026-11-28 23:00:00 UTC+8",
+          "v": 27.74179
+        },
+        {
+          "t": "2026-11-29",
+          "as_of": "2026-11-29 17:00:00 UTC+8",
+          "v": 27.75036
+        }
+      ]
+    },
+    "tvl": {
+      "status": "ok",
+      "unit": "usd",
+      "interval": "1D",
+      "source": "https://api.llama.fi/v2/historicalChainTvl/Anubis",
+      "kind": "日切快照",
+      "points": [
+        {
+          "t": "2026-11-23",
+          "as_of": "2026-11-23T08:00:00+08:00",
+          "v": 396267490
+        },
+        {
+          "t": "2026-11-24",
+          "as_of": "2026-11-24T08:00:00+08:00",
+          "v": 397261643
+        },
+        {
+          "t": "2026-11-25",
+          "as_of": "2026-11-25T08:00:00+08:00",
+          "v": 398880744
+        },
+        {
+          "t": "2026-11-26",
+          "as_of": "2026-11-26T08:00:00+08:00",
+          "v": 402794819
+        },
+        {
+          "t": "2026-11-27",
+          "as_of": "2026-11-27T08:00:00+08:00",
+          "v": 406302364
+        },
+        {
+          "t": "2026-11-28",
+          "as_of": "2026-11-28T08:00:00+08:00",
+          "v": 408735202
+        },
+        {
+          "t": "2026-11-29",
+          "as_of": "2026-11-29T08:00:00+08:00",
+          "v": 407286140
+        }
+      ]
+    },
+    "bridge_volume": {
+      "status": "ok",
+      "unit": "usd",
+      "interval": "1D",
+      "source": "https://api.llama.fi/overview/bridges/Anubis",
+      "field": "totalDataChart",
+      "points": [
+        {
+          "t": "2026-11-23",
+          "as_of": "2026-11-23T08:00:00+08:00",
+          "v": 4667690
+        },
+        {
+          "t": "2026-11-24",
+          "as_of": "2026-11-24T08:00:00+08:00",
+          "v": 5053860
+        },
+        {
+          "t": "2026-11-25",
+          "as_of": "2026-11-25T08:00:00+08:00",
+          "v": 5194963
+        },
+        {
+          "t": "2026-11-26",
+          "as_of": "2026-11-26T08:00:00+08:00",
+          "v": 4909975
+        },
+        {
+          "t": "2026-11-27",
+          "as_of": "2026-11-27T08:00:00+08:00",
+          "v": 5076498
+        },
+        {
+          "t": "2026-11-28",
+          "as_of": "2026-11-28T08:00:00+08:00",
+          "v": 5032334
+        },
+        {
+          "t": "2026-11-29",
+          "as_of": "2026-11-29T08:00:00+08:00",
+          "v": 4817212
+        }
+      ]
+    },
+    "gas": {
+      "status": "未获取到",
+      "reason": "浏览器 /api/v2/stats 只有实时 Gas，/api/v2/stats/charts 与 gas 图接口返回 Unknown API v2 action，没有近七天序列。"
+    },
+    "tps": {
+      "status": "derived",
+      "official_status": "未获取到",
+      "unit": "tx_per_sec",
+      "interval": "1D",
+      "formula": "transactions_count / 86400",
+      "source": "https://browser.anubispace.org/api/v2/stats/charts/transactions",
+      "note": "官方 TPS 字段未获取到。此线由浏览器日交易数推算，最近一天为 2026-11-28 完整日。",
+      "points": [
+        {
+          "t": "2026-11-22",
+          "transactions_count": 1353813,
+          "v": 15.669132
+        },
+        {
+          "t": "2026-11-23",
+          "transactions_count": 1338152,
+          "v": 15.48787
+        },
+        {
+          "t": "2026-11-24",
+          "transactions_count": 1302444,
+          "v": 15.074583
+        },
+        {
+          "t": "2026-11-25",
+          "transactions_count": 1359827,
+          "v": 15.738738
+        },
+        {
+          "t": "2026-11-26",
+          "transactions_count": 1367737,
+          "v": 15.830289
+        },
+        {
+          "t": "2026-11-27",
+          "transactions_count": 1347651,
+          "v": 15.597812
+        },
+        {
+          "t": "2026-11-28",
+          "transactions_count": 1410996,
+          "v": 16.330972
+        }
+      ]
+    },
+    "height": {
+      "status": "未获取到",
+      "reason": "只有当前区块高度，没有近七天高度序列。"
+    },
+    "o2_tax": {
+      "status": "未获取到",
+      "reason": "没有当前税档的实时标签，也没有近七天档位序列。"
+    }
+  },
+  "cross_chain": {
+    "title": "跨链对比",
+    "observed_tvl_at": "2026-11-29T17:07:00+08:00",
+    "tvl_window_as_of": "2026-11-29T08:00:00+08:00",
+    "tvl_kind": "DefiLlama 日切快照，同一日期窗口",
+    "tps_observed_at": "2026-11-29T17:11:00+08:00",
+    "disclaimer": "TVL 用同一套 DefiLlama 日切；TPS 来源不同，不能直接当成同一口径。页面/API 原样，未校正。",
+    "chains": [
+      {
+        "name": "Anubis",
+        "tvl_usd": 407286140,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Anubis",
+        "tvl_change_1d_pct": -0.3545234158715794,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 396267490
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 397261643
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 398880744
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 402794819
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 406302364
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 408735202
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 407286140
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "未获取到",
+        "tps_official_reason": "浏览器与官方站点无 TPS 字段；Chainspect 页面也未用来作为 Anubis 数据源。",
+        "tps_derived": 16.330972,
+        "tps_derived_formula": "1410996 / 86400",
+        "tps_derived_as_of": "2026-11-28（浏览器日交易图最近完整日）",
+        "tps_derived_source": "https://browser.anubispace.org/api/v2/stats/charts/transactions"
+      },
+      {
+        "name": "Solana",
+        "tvl_usd": 4547973387,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Solana",
+        "tvl_change_1d_pct": -1.3782490083493466,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 4617460710
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 4634693799
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 4521957343
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 4581417778
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 4627855068
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 4611531778
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 4547973387
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 1068,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/solana",
+        "tps_as_of": "2026-11-29T17:11:00+08:00",
+        "tps_change_1h_pct": -6.89,
+        "tps_rpc_additional": {
+          "source": "https://api.mainnet-beta.solana.com",
+          "method": "getRecentPerformanceSamples",
+          "observed_at": "2026-11-29T17:09:00+08:00",
+          "latest_60s_tps": 1109.2333333333333,
+          "latest_slot": 475302212,
+          "avg_5_samples_tps": 1126.3566666666666,
+          "note": "官方 RPC 样本，口径与 Chainspect 1 小时值不同，不互相替代。"
+        }
+      },
+      {
+        "name": "Ethereum",
+        "tvl_usd": 36076872165,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Ethereum",
+        "tvl_change_1d_pct": -0.7751953027323132,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 36497910050
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 36270286116
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 35954857962
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 36457468160
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 36572730021
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 36358723280
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 36076872165
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 15.05,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/ethereum",
+        "tps_as_of": "2026-11-29T17:11:00+08:00",
+        "tps_change_1h_pct": -2.93,
+        "explorer_note": {
+          "source": "https://eth.blockscout.com/api/v2/stats",
+          "observed_at": "2026-11-29T17:09:00+08:00",
+          "transactions_today": 1923672,
+          "note": "有当日交易数字段，但不是官方 TPS；未把它当作对比 TPS。"
+        }
+      },
+      {
+        "name": "Base",
+        "tvl_usd": 4607164172,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Base",
+        "tvl_change_1d_pct": -0.21842389786396263,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 5133648444
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 5092499278
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 4988626815
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 5098328155
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 4649137973
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 4617249348
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 4607164172
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "第三方页面",
+        "tps": 73.51,
+        "tps_kind": "Chainspect 页面原样 TPS (1H)",
+        "tps_source": "https://chainspect.app/chain/base",
+        "tps_as_of": "2026-11-29T17:11:00+08:00",
+        "tps_change_1h_pct": 5.72
+      },
+      {
+        "name": "BSC",
+        "tvl_usd": 4210038121,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/BSC",
+        "tvl_change_1d_pct": -2.1305612640326954,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 4326492067
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 4318062505
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 4247504935
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 4313796272
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 4308826194
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 4301688224
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 4210038121
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "未获取到",
+        "tps": null,
+        "tps_kind": null,
+        "tps_source": null,
+        "tps_as_of": null,
+        "tps_change_1h_pct": null,
+        "tps_official_reason": "本次未从可验证的公开接口或页面读到该链 TPS。"
+      },
+      {
+        "name": "Arbitrum",
+        "tvl_usd": 1192159530,
+        "tvl_as_of": "2026-11-29T08:00:00+08:00",
+        "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Arbitrum",
+        "tvl_change_1d_pct": -1.3768996715927888,
+        "tvl_spark": [
+          {
+            "t": "2026-11-23",
+            "as_of": "2026-11-23T08:00:00+08:00",
+            "v": 1249155136
+          },
+          {
+            "t": "2026-11-24",
+            "as_of": "2026-11-24T08:00:00+08:00",
+            "v": 1249178202
+          },
+          {
+            "t": "2026-11-25",
+            "as_of": "2026-11-25T08:00:00+08:00",
+            "v": 1220327246
+          },
+          {
+            "t": "2026-11-26",
+            "as_of": "2026-11-26T08:00:00+08:00",
+            "v": 1215927929
+          },
+          {
+            "t": "2026-11-27",
+            "as_of": "2026-11-27T08:00:00+08:00",
+            "v": 1217852449
+          },
+          {
+            "t": "2026-11-28",
+            "as_of": "2026-11-28T08:00:00+08:00",
+            "v": 1208803542
+          },
+          {
+            "t": "2026-11-29",
+            "as_of": "2026-11-29T08:00:00+08:00",
+            "v": 1192159530
+          }
+        ],
+        "tps_official": null,
+        "tps_official_status": "未获取到",
+        "tps": null,
+        "tps_kind": null,
+        "tps_source": null,
+        "tps_as_of": null,
+        "tps_change_1h_pct": null,
+        "tps_official_reason": "本次未从可验证的公开接口或页面读到该链 TPS。"
+      }
+    ]
+  },
+  "community": {
+    "observed_at": "2026-11-29T17:11:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "x_accounts": [
+      {
+        "handle": "ANUBISCHAIN_",
+        "profile_url": "https://x.com/ANUBISCHAIN_",
+        "status": "已停用",
+        "followers": null,
+        "followers_growth": null,
+        "growth_status": "增长未获取到",
+        "note": "anubischain.ai 仍指向该账号，但 X 接口返回 User has been suspended，粉丝数未获取到。",
+        "source": "https://anubischain.ai 与 X get_users_by_usernames"
+      },
+      {
+        "handle": "AnubisChainL1",
+        "display_name": "AnubisEco",
+        "profile_url": "https://x.com/AnubisChainL1",
+        "verified_type": "business",
+        "followers": 4642,
+        "following": 82,
+        "posts": 94,
+        "created_at": "2022-06-11T04:55:16+08:00",
+        "description": "The Intelligent Privacy Layer 1 for the AGI Era.@AnubisLayer1",
+        "followers_growth": null,
+        "growth_status": "增长未获取到",
+        "growth_note": "只有本次一个快照，没有历史对照，不能计算增长。",
+        "listed_from": "Spartan Phalanx 资料库页面公开链接"
+      },
+      {
+        "handle": "AnubisLayer1",
+        "display_name": "AnubisChain",
+        "profile_url": "https://x.com/AnubisLayer1",
+        "verified_type": "business",
+        "followers": 3393,
+        "following": 18,
+        "posts": 151,
+        "created_at": "2026-09-30T14:06:58+08:00",
+        "description": "Anubis Chain is an EVM-compatible Layer 1 network built for the AGI era.",
+        "followers_growth": null,
+        "growth_status": "增长未获取到",
+        "listed_from": "Spartan Phalanx 资料库页面公开链接"
+      },
+      {
+        "handle": "Anubis_Labs",
+        "display_name": "Anubis Labs",
+        "profile_url": "https://x.com/Anubis_Labs",
+        "verified_type": "business",
+        "followers": 4625,
+        "following": 270,
+        "posts": 239,
+        "created_at": "2022-10-05T06:23:53+08:00",
+        "description": "A core ecosystem incubator and capital engine built on AnubisChain.@anubislayer1",
+        "followers_growth": null,
+        "growth_status": "增长未获取到",
+        "listed_from": "Spartan Phalanx 资料库页面公开链接"
+      },
+      {
+        "handle": "Spartan_Arena_",
+        "display_name": "Spartan OS",
+        "profile_url": "https://x.com/Spartan_Arena_",
+        "verified_type": "blue",
+        "followers": 2258,
+        "following": 54,
+        "posts": 233,
+        "created_at": "2021-01-27T23:34:16+08:00",
+        "description": "Spartan OS is a Web3 intelligent entertainment growth operating system built on @ANUBISCHAIN_.",
+        "followers_growth": null,
+        "growth_status": "增长未获取到",
+        "listed_from": "Spartan Phalanx 资料库页面公开链接"
+      }
+    ],
+    "x_observed_at": "2026-11-29T17:11:00+08:00",
+    "telegram": [
+      {
+        "handle": "AnubisGlobal",
+        "title": "Anubis Announcement",
+        "url": "https://t.me/AnubisGlobal",
+        "kind": "频道",
+        "members": 2141,
+        "members_label": "2 141 subscribers",
+        "observed_at": "2026-11-29T17:10:00+08:00",
+        "listed_from": "https://anubischain.ai"
+      },
+      {
+        "handle": "SpartanOSLibrary",
+        "title": "🇬🇧SpartanOS Resource Library",
+        "url": "https://t.me/SpartanOSLibrary",
+        "kind": "群组",
+        "members": 190,
+        "online": 18,
+        "members_label": "190 members, 18 online",
+        "observed_at": "2026-11-29T17:09:00+08:00",
+        "listed_from": "https://spartanphalanx.app"
+      },
+      {
+        "handle": "SpartanOSResourceLibraryCN",
+        "title": "🇨🇳SpartanOS华语资料库",
+        "url": "https://t.me/SpartanOSResourceLibraryCN",
+        "kind": "群组",
+        "members": 513,
+        "online": 53,
+        "members_label": "513 members, 53 online",
+        "observed_at": "2026-11-29T17:09:00+08:00",
+        "listed_from": "https://spartanphalanx.app"
+      },
+      {
+        "handle": "SpartanOSKoreanLibrary",
+        "title": "🇰🇷 SpartanOS 데이터베이스",
+        "url": "https://t.me/SpartanOSKoreanLibrary",
+        "kind": "群组",
+        "members": 155,
+        "online": 23,
+        "members_label": "155 members, 23 online",
+        "observed_at": "2026-11-29T17:09:00+08:00",
+        "listed_from": "https://spartanphalanx.app"
+      },
+      {
+        "handle": "SpartanOSJapaneseLibrary",
+        "title": "🇯🇵SpartanOSデータベース",
+        "url": "https://t.me/SpartanOSJapaneseLibrary",
+        "kind": "群组",
+        "members": 16,
+        "online": 3,
+        "members_label": "16 members, 3 online",
+        "observed_at": "2026-11-29T17:09:00+08:00",
+        "listed_from": "https://spartanphalanx.app"
+      },
+      {
+        "handle": "SpartanOSVietnameseLibrary",
+        "title": "🇻🇳Cơ sở dữ liệu SpartanOS",
+        "url": "https://t.me/SpartanOSVietnameseLibrary",
+        "kind": "群组",
+        "members": 26,
+        "online": 5,
+        "members_label": "26 members, 5 online",
+        "observed_at": "2026-11-29T17:09:00+08:00",
+        "listed_from": "https://spartanphalanx.app"
+      },
+      {
+        "handle": "spartanos_phalanx",
+        "title": "SpartanOS | Phalanx Team🛡️",
+        "url": "https://t.me/spartanos_phalanx",
+        "kind": "频道",
+        "members": 119,
+        "members_label": "119 subscribers",
+        "observed_at": "2026-11-29T17:09:00+08:00",
+        "listed_from": "https://spartanphalanx.app"
+      }
+    ],
+    "discord": {
+      "value": null,
+      "status": "未获取到",
+      "reason": "在 anubischain.ai、docs.anubispace.org、spartanphalanx.app 公开页面上没有找到官方 Discord 邀请或 widget 人数。"
+    }
+  }
 }

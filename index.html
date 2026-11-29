@@ -31,6 +31,7 @@
       margin: 0 auto;
     }
     h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .04em; }
+    h2 { margin: 0 0 4px; font-size: 16px; font-weight: 650; }
     .sub, .disclaimer, .err, footer { color: var(--muted); font-size: 13px; }
     main {
       max-width: 1160px;
@@ -53,6 +54,14 @@
     .hint { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
     .value { font-size: 26px; font-weight: 700; }
     .value.small { font-size: 20px; }
+    .value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .spark { flex: 0 0 auto; overflow: visible; }
+    .spark-miss { font-size: 11px; color: var(--muted); font-weight: 400; text-align: right; max-width: 46%; line-height: 1.3; }
     .row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
     .chip {
       background: var(--chip);
@@ -65,12 +74,16 @@
     .down { color: var(--down); }
     .note { margin-top: 8px; font-size: 12px; color: var(--muted); }
     canvas { width: 100%; height: 320px; display: block; }
+    .scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { color: var(--muted); font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .err { padding: 20px; color: var(--down); }
     footer { max-width: 1160px; margin: 0 auto; padding: 0 24px 32px; }
     a { color: var(--accent); }
+    .section-gap { margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -108,9 +121,54 @@
       }
       return obj;
     };
+    const shortAddr = (a) => {
+      if (!a || a.length < 12) return a || "—";
+      return a.slice(0, 6) + "…" + a.slice(-4);
+    };
+    const sparkPoints = (obj) => {
+      if (!obj || obj.status === "未获取到") return null;
+      const pts = (obj.points || []).map(p => Number(p.v)).filter(v => !Number.isNaN(v));
+      return pts.length >= 2 ? pts : null;
+    };
+    function sparkSvg(values) {
+      if (!values || values.length < 2) {
+        return `<div class="spark-miss">近七天走势未获取到</div>`;
+      }
+      const w = 96, h = 32, p = 2;
+      const min = Math.min(...values), max = Math.max(...values);
+      const span = max - min || 1;
+      const pts = values.map((v, i) => {
+        const x = p + i * (w - 2 * p) / (values.length - 1);
+        const y = p + (1 - (v - min) / span) * (h - 2 * p);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const up = values[values.length - 1] >= values[0];
+      const color = up ? "#3dd68c" : "#ff6b7a";
+      return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/></svg>`;
+    }
+    function sparkCell(values) {
+      if (!values || values.length < 2) return "—";
+      return sparkSvg(values);
+    }
 
-    function card(label, hint, valueHtml, extra = "") {
-      return `<section class="card"><div class="label">${label}</div><div class="hint">${hint}</div><div class="value">${valueHtml}</div>${extra}</section>`;
+    function card(label, hint, valueHtml, extra = "", sparkHtml = "") {
+      return `<section class="card">
+        <div class="label">${label}</div>
+        <div class="hint">${hint}</div>
+        <div class="value-row">
+          <div class="value">${valueHtml}</div>
+          ${sparkHtml}
+        </div>
+        ${extra}
+      </section>`;
+    }
+
+    function hourLabel(t) {
+      if (!t) return "";
+      const s = String(t).replace(" UTC+8", "");
+      // 2026-11-29 17:00:00 -> 11-29 17:00
+      const m = s.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+      return m ? `${m[2]}-${m[3]} ${m[4]}:${m[5]}` : s;
     }
 
     function drawCandles(canvas, candles) {
@@ -160,98 +218,239 @@
         ctx.stroke();
         const top = yOf(Math.max(o, cl));
         const bot = yOf(Math.min(o, cl));
-        const bw = Math.max(3, slot * 0.55);
+        const bw = Math.max(2, slot * 0.55);
         ctx.fillRect(x - bw / 2, top, bw, Math.max(1, bot - top));
       });
 
       ctx.fillStyle = "#9aa6c4";
-      const first = candles[0].date?.slice(5) || "";
-      const last = candles[candles.length - 1].date?.slice(5) || "";
-      ctx.fillText(first, pad.l, cssH - 12);
-      ctx.fillText(last, cssW - pad.r - 36, cssH - 12);
+      const labels = [];
+      const lastIdx = candles.length - 1;
+      const mid = Math.floor(lastIdx / 2);
+      const q1 = Math.floor(lastIdx / 4);
+      const q3 = Math.floor(lastIdx * 3 / 4);
+      [0, q1, mid, q3, lastIdx].forEach(i => {
+        const text = hourLabel(candles[i].time_utc8 || candles[i].date);
+        const x = pad.l + slot * i + slot / 2;
+        labels.push({ x, text });
+      });
+      labels.forEach((lb, i) => {
+        const tw = ctx.measureText(lb.text).width;
+        let x = lb.x - tw / 2;
+        if (i === 0) x = pad.l;
+        if (i === labels.length - 1) x = cssW - pad.r - tw;
+        ctx.fillText(lb.text, x, cssH - 12);
+      });
     }
 
     function render(data) {
       const meta = data.meta || {};
       const rm = data.ave_rm || {};
+      const hourly = ((data.klines || {}).hourly) || {};
+      const hourPrice = hourly.price_latest || {};
       const tvl = data.anubis_tvl || {};
       const bridge = (data.bridge && data.bridge.defillama_overview) || {};
       const net = data.network || {};
-      const gas = net.gas || {};
+      const latest = net.latest_stats || {};
+      const gas = (latest.gas) || net.gas || {};
+      const heightVal = latest.height != null ? latest.height : (net.height && net.height.rpc);
       const tax = data.o2_tax || {};
+      const sparks = data.sparklines || {};
       const daily = (((data.klines || {}).daily || {}).candles) || [];
+      const hourAll = hourly.candles || [];
+      const hourWin = hourAll.slice(-(hourly.chart_window_bars || 72));
+      const cross = data.cross_chain || {};
+      const community = data.community || {};
+      const top50 = ((data.whales || {}).top50) || {};
 
-      const apiFrom = (meta.api_window || {}).from || "—";
-      const apiTo = (meta.api_window || {}).to || "—";
+      const update = meta.page_update || {};
+      const apiFrom = update.observed_from || (meta.api_window || {}).from || "—";
+      const apiTo = update.observed_to || (meta.api_window || {}).to || "—";
       $("#metaLine").textContent =
-        `数据时区 ${meta.timezone || "Asia/Shanghai"} ｜ 抓取窗口 ${apiFrom} 至 ${apiTo} ｜ 第 ${meta.grab_round || "—"} 轮`;
+        `数据时区 ${meta.timezone || "Asia/Shanghai"} ｜ 本页更新抓取 ${apiFrom} 至 ${apiTo}`;
 
       const tvlUsd = tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.value_usd;
       const tvlPrior = tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.prior_day_usd;
       const tvlChg = (tvlUsd != null && tvlPrior) ? ((tvlUsd - tvlPrior) / tvlPrior) * 100 : null;
 
       const officialTps = pick(net.official_tps);
-      const derived = Array.isArray(net.tps_derived) ? net.tps_derived : [];
+      const derivedNow = (sparks.tps && sparks.tps.points && sparks.tps.points.length)
+        ? sparks.tps.points[sparks.tps.points.length - 1].v
+        : null;
       const tpsText = officialTps !== "未获取到" && officialTps != null
         ? fmtNum(officialTps, 2)
-        : (derived.length ? derived.map(x => `${x.label} ${fmtNum(x.tps, 2)}`).join(" ／ ") : "未获取到");
+        : (derivedNow != null ? `<span class="value small">${fmtNum(derivedNow, 2)}</span>` : "未获取到");
 
       const headerTax = tax.ave_header_tax || {};
       const liveTier = pick(tax.current_tier);
+      const price = hourPrice.close_usd != null ? hourPrice.close_usd : rm.price_usd;
+      const chg24 = hourPrice.change_24h_pct_derived != null ? hourPrice.change_24h_pct_derived : rm.change_24h_pct;
+      const chg7 = hourPrice.change_7d_pct_derived != null ? hourPrice.change_7d_pct_derived : rm.change_7d_pct_derived;
+
+      const xRows = (community.x_accounts || []).map(acc => {
+        const fol = acc.followers == null ? (acc.status || "未获取到") : fmtNum(acc.followers, 0);
+        const growth = acc.growth_status || "增长未获取到";
+        return `<tr>
+          <td><a href="${acc.profile_url}" target="_blank" rel="noopener">@${acc.handle}</a><div class="note" style="margin:0">${acc.display_name || acc.status || ""}</div></td>
+          <td class="num">${fol}</td>
+          <td>${growth}</td>
+          <td>${acc.note || acc.description || "—"}</td>
+        </tr>`;
+      }).join("");
+
+      const tgRows = (community.telegram || []).map(g => `<tr>
+        <td><a href="${g.url}" target="_blank" rel="noopener">${g.title || g.handle}</a></td>
+        <td>${g.kind || "—"}</td>
+        <td class="num">${g.members != null ? fmtNum(g.members, 0) : "未获取到"}</td>
+        <td>${g.members_label || "—"}</td>
+      </tr>`).join("");
+
+      const chainRows = (cross.chains || []).map(c => {
+        const tps = c.name === "Anubis"
+          ? (c.tps_official_status === "未获取到"
+            ? `官方未获取到<div class="note" style="margin:0">推算 ${fmtNum(c.tps_derived, 2)}（日交易数/86400）</div>`
+            : fmtNum(c.tps, 2))
+          : (c.tps != null
+            ? `${fmtNum(c.tps, c.tps >= 100 ? 0 : 2)}<div class="note" style="margin:0">${c.tps_kind || ""}${c.tps_change_1h_pct != null ? " ｜ " + `<span class="${clsPct(c.tps_change_1h_pct)}">${fmtPct(c.tps_change_1h_pct)}</span>` : ""}</div>`
+            : "未获取到");
+        const extra = c.tps_rpc_additional
+          ? `<div class="note" style="margin:0">官方 RPC 最近 60 秒 ${fmtNum(c.tps_rpc_additional.latest_60s_tps, 2)}，5 样本均值 ${fmtNum(c.tps_rpc_additional.avg_5_samples_tps, 2)}</div>`
+          : "";
+        return `<tr>
+          <td>${c.name}</td>
+          <td class="num">${fmtMoney(c.tvl_usd)}</td>
+          <td class="num ${clsPct(c.tvl_change_1d_pct)}">${fmtPct(c.tvl_change_1d_pct)}</td>
+          <td>${sparkCell((c.tvl_spark || []).map(p => Number(p.v)))}</td>
+          <td>${tps}${extra}</td>
+        </tr>`;
+      }).join("");
+
+      const whaleRows = (top50.items || []).map(w => {
+        const impl = (w.implementations || []).map(im => im.name).filter(Boolean).join("、");
+        const name = [w.name, impl].filter(Boolean).join(" · ");
+        let chg = "未获取到";
+        let chgCls = "";
+        if (w.change_rm != null) {
+          const n = Number(w.change_rm);
+          chgCls = clsPct(n);
+          chg = (n > 0 ? "+" : "") + fmtNum(n, 6);
+        }
+        return `<tr>
+          <td class="num">${w.rank}</td>
+          <td>${w.kind}${name ? `<div class="note" style="margin:0">${name}</div>` : ""}</td>
+          <td class="mono"><a href="${w.explorer}" target="_blank" rel="noopener" title="${w.address}">${shortAddr(w.address)}</a></td>
+          <td class="num">${fmtNum(w.rm, 6)}</td>
+          <td class="num">${fmtNum(w.share_pct, 4)}%</td>
+          <td class="num ${chgCls}">${chg}</td>
+        </tr>`;
+      }).join("");
 
       $("#app").innerHTML = `
-        ${card("RM 价格", "一个 RM 值多少钱", rm.price_usd != null ? "$" + fmtNum(rm.price_usd, 3) : "未获取到",
+        <div class="grid">
+        ${card("RM 价格", "一个 RM 值多少钱", price != null ? "$" + fmtNum(price, 3) : "未获取到",
           `<div class="row">
-            <span class="chip ${clsPct(rm.change_24h_pct)}">24小时 ${fmtPct(rm.change_24h_pct)}</span>
-            <span class="chip ${clsPct(rm.change_7d_pct_derived)}">7日（推算） ${fmtPct(rm.change_7d_pct_derived)}</span>
-            <span class="chip ${clsPct(rm.change_30d_pct_derived)}">30日（推算） ${fmtPct(rm.change_30d_pct_derived)}</span>
+            <span class="chip ${clsPct(chg24)}">24小时（小时线推算） ${fmtPct(chg24)}</span>
+            <span class="chip ${clsPct(chg7)}">7日（小时线推算） ${fmtPct(chg7)}</span>
           </div>
-          <div class="note">市值 ${rm.mcap_usd_display || "—"} ｜ 流动性 ${rm.liquidity_usd_display || "—"} ｜ 快照 ${rm.main_snapshot || "—"}</div>`)}
+          <div class="note">取 Ave 1 小时 K 线最新收盘，当前小时未走完，时间 ${hourPrice.time_utc8 || "—"}。市值 ${rm.mcap_usd_display || "—"} ｜ 流动性 ${rm.liquidity_usd_display || "—"}</div>`,
+          sparkSvg(sparkPoints(sparks.rm_price)))}
         ${card("链上 TVL", "全网锁了多少钱", fmtMoney(tvlUsd),
           `<div class="row"><span class="chip ${clsPct(tvlChg)}">较前日 ${fmtPct(tvlChg)}</span></div>
-           <div class="note">来源 DefiLlama 日切快照 ${ (tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.as_of) || "—" }。浏览器 TVL 未获取到。</div>`)}
+           <div class="note">来源 DefiLlama 日切快照 ${(tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.as_of) || "—"}。浏览器 TVL 未获取到。</div>`,
+          sparkSvg(sparkPoints(sparks.tvl)))}
         ${card("桥流量（24小时）", "跨链转出转进的金额", fmtMoney(bridge.total24h_usd),
-          `<div class="note">7日 ${fmtMoney(bridge.total7d_usd)} ｜ 30日 ${fmtMoney(bridge.total30d_usd)} ｜ 1日变化 ${fmtPct(bridge.change_1d_pct_aggregate)}</div>`)}
+          `<div class="note">7日 ${fmtMoney(bridge.total7d_usd)} ｜ 30日 ${fmtMoney(bridge.total30d_usd)} ｜ 1日变化 ${fmtPct(bridge.change_1d_pct_aggregate)}</div>`,
+          sparkSvg(sparkPoints(sparks.bridge_volume)))}
         ${card("Gas", "转账要花多少手续费", gas.average_gwei != null ? fmtNum(gas.average_gwei, 2) + " gwei" : "未获取到",
-          `<div class="note">慢 ${fmtNum(gas.slow_gwei, 2)} ／ 快 ${fmtNum(gas.fast_gwei, 2)} ｜ 利用率 ${fmtNum(gas.utilization_pct, 2)}%</div>`)}
-        ${card("TPS", "每秒处理多少笔交易", `<span class="value small">${tpsText}</span>`,
-          `<div class="note">官方字段未获取到。A 为由当日交易数推算，B 为由连续 50 个区块推算。</div>`)}
-        ${card("区块高度", "链已经走到第几块了", net.height && net.height.rpc != null ? fmtNum(net.height.rpc, 0) : "未获取到",
-          `<div class="note">平均出块 ${net.average_block_time_ms ? (net.average_block_time_ms/1000).toFixed(2) + " 秒" : "未获取到"} ｜ Chain ID ${(net.height && net.height.chain_id) || "—"}</div>`)}
+          `<div class="note">慢 ${fmtNum(gas.slow_gwei, 2)} ／ 快 ${fmtNum(gas.fast_gwei, 2)} ｜ 利用率 ${fmtNum(gas.utilization_pct, 2)}%${latest.observed_at ? " ｜ " + latest.observed_at : ""}</div>`,
+          sparkSvg(sparkPoints(sparks.gas)))}
+        ${card("TPS", "每秒处理多少笔交易", tpsText,
+          `<div class="note">官方字段未获取到。图中为浏览器日交易数÷86400 的推算，最近完整日是 11-28。</div>`,
+          sparkSvg(sparkPoints(sparks.tps)))}
+        ${card("区块高度", "链已经走到第几块了", heightVal != null ? fmtNum(heightVal, 0) : "未获取到",
+          `<div class="note">平均出块 ${latest.average_block_time_ms ? (latest.average_block_time_ms/1000).toFixed(2) + " 秒" : (net.average_block_time_ms ? (net.average_block_time_ms/1000).toFixed(2) + " 秒" : "未获取到")} ｜ Chain ID ${(net.height && net.height.chain_id) || "—"}</div>`,
+          sparkSvg(sparkPoints(sparks.height)))}
         ${card("O2 税档", "买卖时要额外抽多少税", liveTier,
-          `<div class="note">Ave 页眉税：买入 ${headerTax.buy_pct ?? "—"}% ／ 卖出 ${headerTax.sell_pct ?? "—"}%。当前档位实时标签未获取到。</div>`)}
+          `<div class="note">Ave 页眉税：买入 ${headerTax.buy_pct ?? "—"}% ／ 卖出 ${headerTax.sell_pct ?? "—"}%。当前档位实时标签未获取到。</div>`,
+          sparkSvg(sparkPoints(sparks.o2_tax)))}
+        </div>
 
-        <section class="card wide">
-          <div class="label">RM 日线 K 线（UTC+8）</div>
-          <div class="hint">最近每天的价格走势</div>
+        <section class="card wide section-gap">
+          <div class="label">RM 小时 K 线（UTC+8）</div>
+          <div class="hint">最近每小时的价格走势</div>
           <canvas id="kline" width="1100" height="320"></canvas>
-          <div class="note">共 ${daily.length} 根日线，数据来自 Ave.ai 图表读数，原样展示，未校正。</div>
+          <div class="note">图中展示最近 ${hourWin.length} 根小时线（${hourLabel(hourWin[0] && hourWin[0].time_utc8)} 至 ${hourLabel(hourWin[hourWin.length-1] && hourWin[hourWin.length-1].time_utc8)}，最后一根是当前未走完的小时）。接口共 ${hourly.candle_count || hourAll.length} 根，缺 2026-11-17 20:00 一根（未补点），该缺口不在当前图窗内。来源 Ave.ai kline_v2，抓取于 ${hourly.fetched_at || "—"}。</div>
         </section>
 
-        <section class="card wide">
-          <div class="label">最近日线</div>
-          <div class="hint">最近几天每天的开盘、最高、最低和收盘价</div>
+        <section class="card wide section-gap">
+          <div class="label">最近小时线</div>
+          <div class="hint">最近几个小时的开盘、最高、最低和收盘价</div>
+          <div class="scroll">
           <table>
-            <thead><tr><th>日期</th><th>开</th><th>高</th><th>低</th><th>收</th><th>涨跌</th><th>成交量</th></tr></thead>
+            <thead><tr><th>时间（UTC+8）</th><th class="num">开</th><th class="num">高</th><th class="num">低</th><th class="num">收</th><th class="num">成交量</th></tr></thead>
             <tbody>
-              ${daily.slice(-8).reverse().map(c => {
-                const chg = c.chg || "";
-                const cls = String(chg).startsWith("-") ? "down" : "up";
-                return `<tr><td>${c.date || "—"}</td><td>${c.o}</td><td>${c.h}</td><td>${c.l}</td><td>${c.c}</td><td class="${cls}">${chg}</td><td>${c.vol || "—"}</td></tr>`;
+              ${hourWin.slice(-12).reverse().map(c => {
+                return `<tr><td>${(c.time_utc8 || "").replace(" UTC+8","")}</td><td class="num">${c.o}</td><td class="num">${c.h}</td><td class="num">${c.l}</td><td class="num">${c.c}</td><td class="num">${c.vol != null ? fmtNum(c.vol, 2) : "—"}</td></tr>`;
               }).join("")}
             </tbody>
           </table>
+          </div>
+        </section>
+
+        <section class="card wide section-gap">
+          <h2>跨链对比</h2>
+          <div class="hint">把 Anubis 和几条主流链锁了多少钱、每秒能处理多少笔放在一起看。TVL 是同一天的 DefiLlama 日切；TPS 来源不同，不能直接当成同一口径。</div>
+          <div class="scroll">
+          <table>
+            <thead><tr><th>链</th><th class="num">TVL</th><th class="num">较前日</th><th>近七日 TVL</th><th>TPS</th></tr></thead>
+            <tbody>${chainRows}</tbody>
+          </table>
+          </div>
+          <div class="note">TVL 日切时点 ${cross.tvl_window_as_of || "—"}。Solana / Ethereum / Base 的 TPS 读自 Chainspect 页面「TPS (1H)」，观察时间 ${cross.tps_observed_at || "—"}。BSC、Arbitrum 的 TPS 未获取到。</div>
+        </section>
+
+        <section class="card wide section-gap">
+          <h2>社区热度</h2>
+          <div class="hint">目前只能看到公开主页上的人数快照。只有一个时间点，不能算出粉丝增长。</div>
+          <div class="label">X 账号</div>
+          <div class="scroll">
+          <table>
+            <thead><tr><th>账号</th><th class="num">粉丝</th><th>增长</th><th>说明</th></tr></thead>
+            <tbody>${xRows}</tbody>
+          </table>
+          </div>
+          <div class="note">X 粉丝观察时间 ${community.x_observed_at || "—"}。增长未获取到。</div>
+          <div class="label" style="margin-top:14px">Telegram</div>
+          <div class="scroll">
+          <table>
+            <thead><tr><th>名称</th><th>类型</th><th class="num">人数</th><th>页面原样</th></tr></thead>
+            <tbody>${tgRows}</tbody>
+          </table>
+          </div>
+          <div class="label" style="margin-top:14px">Discord</div>
+          <div class="note" style="margin-top:0">${(community.discord && (community.discord.status || "未获取到")) || "未获取到"}。${(community.discord && community.discord.reason) || ""}</div>
+        </section>
+
+        <section class="card wide section-gap">
+          <h2>大户动向（前五十）</h2>
+          <div class="hint">持仓最多的前五十个地址；合约和普通地址分开标明。累计持仓变化只在有历史快照时计算，没有的就写未获取到。</div>
+          <div class="scroll">
+          <table>
+            <thead><tr><th class="num">#</th><th>类型</th><th>地址</th><th class="num">持仓 RM</th><th class="num">占比</th><th class="num">持仓变化</th></tr></thead>
+            <tbody>${whaleRows}</tbody>
+          </table>
+          </div>
+          <div class="note">共返回 ${top50.returned || 0} 条（申请 50 条），观察时间 ${top50.observed_at || "—"}。持有人数 ${top50.holders_count != null ? fmtNum(top50.holders_count, 0) : "—"}，总供应量 ${top50.total_supply_rm != null ? fmtNum(top50.total_supply_rm, 6) : "—"} RM。前 7 名为协议合约。第 8 名 EOA 相较 ${"2026-11-29 13:14 +08"} 的单点快照有变化，其余地址累计持仓变化未获取到。</div>
         </section>
       `;
 
       const canvas = $("#kline");
       if (canvas) {
-        const paint = () => drawCandles(canvas, daily);
+        const paint = () => drawCandles(canvas, hourWin);
         paint();
         window.addEventListener("resize", paint);
       }
 
-      $("#foot").innerHTML = `<p class="disclaimer">${meta.disclaimer || "数据原样展示，仅供审核，不构成投资建议。"} 源文件：<a href="./02-anubis-data.json">02-anubis-data.json</a> ｜ <a href="./01-anubis-data.json">01-anubis-data.json</a> ｜ <a href="./data.json">data.json</a></p>`;
+      $("#foot").innerHTML = `<p class="disclaimer">${meta.disclaimer || "页面/API 原样，未校正。"} 源文件：<a href="./data.json">data.json</a> ｜ <a href="./02-anubis-data.json">02-anubis-data.json</a> ｜ <a href="./01-anubis-data.json">01-anubis-data.json</a></p>`;
     }
 
     fetch("./data.json", { cache: "no-store" })
