@@ -272,7 +272,7 @@
       const apiFrom = update.observed_from || (meta.api_window || {}).from || "—";
       const apiTo = update.observed_to || (meta.api_window || {}).to || "—";
       $("#metaLine").textContent =
-        `数据时区 ${meta.timezone || "Asia/Shanghai"} ｜ 本页更新抓取 ${apiFrom} 至 ${apiTo}`;
+        `数据时区 ${meta.timezone || "Asia/Shanghai"} ｜ ${meta.run_label ? meta.run_label + " ｜ " : ""}${meta.makeup_note ? meta.makeup_note + " ｜ " : ""}本页更新抓取 ${apiFrom} 至 ${apiTo}`;
 
       const tvlUsd = tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.value_usd;
       const tvlPrior = tvl.defillama_chain_anubis && tvl.defillama_chain_anubis.prior_day_usd;
