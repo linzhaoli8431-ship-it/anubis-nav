@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>极简留白 · 设计预览</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-bottom: 88px; background: #fafafa; color: #1a1a1a; font-family: "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; font-weight: 400; line-height: 1.6; }
+    header { background: #fafafa; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 28px 28px 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+    .brand { margin-right: auto; font-weight: 560; letter-spacing: -.01em; }
+    .brand span { color: #8d8d8d; font-weight: 400; margin-left: 8px; font-size: 13px; }
+    nav a { color: #4b4b4b; text-decoration: none; font-size: 14px; }
+    main { max-width: 880px; margin: 0 auto; padding: 36px 28px 12px; }
+    h1 { font-weight: 520; font-size: 1.7rem; letter-spacing: -.03em; margin: 18px 0 8px; }
+    .quiet { color: #8a8a8a; font-size: 14px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 36px; }
+    .card { background: #fff; border: 1px solid #ececec; border-radius: 12px; padding: 22px 20px 18px; }
+    .k { color: #8a8a8a; font-size: 13px; }
+    .v { margin-top: 14px; font-size: 1.35rem; letter-spacing: -.02em; }
+    label { display: block; margin-top: 18px; color: #6b6b6b; font-size: 13px; }
+    input { width: 100%; margin-top: 6px; border: 1px solid #e6e6e6; border-radius: 10px; background: #fafafa; padding: 12px 12px; font: inherit; }
+    output { display: block; margin-top: 8px; color: #1a1a1a; }
+    .consult { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(250,250,250,.94); border-top: 1px solid #ececec; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 28px; }
+    .consult span { color: #6b6b6b; font-size: 14px; }
+    button { background: #1a1a1a; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; }
+    @media (max-width: 640px) { .wrap, main, .consult { padding-left: 16px; padding-right: 16px; } h1 { font-size: 1.4rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">ANUBIS <span>Spartan OS</span></div>
+        <a href="index.html">预览目录</a>
+        <a href="#data">数据</a>
+        <a href="#convert">换算</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="quiet">示例数据 · 非正式站点 · 不是抓取结果</p>
+    <h1>极简留白</h1>
+    <p class="quiet">大片空白、细边框、安静的字。数字只是占位。</p>
+    <section class="grid" id="data">
+      <article class="card"><div class="k">RM 示例价</div><div class="v">28.00</div></article>
+      <article class="card"><div class="k">24 小时示例</div><div class="v">+1.20%</div></article>
+      <article class="card"><div class="k">TVL 示例</div><div class="v">1.00 亿</div></article>
+      <article class="card"><div class="k">桥流量示例</div><div class="v">500 万</div></article>
+    </section>
+    <section class="card" id="convert" style="margin-top:16px">
+      <div class="k">U ↔ RM · 示例汇率 28.00</div>
+      <label>USDT 数量<input id="u" value="100" inputmode="decimal" /><output id="to-rm"></output></label>
+      <label>RM 数量<input id="r" value="1" inputmode="decimal" /><output id="to-u"></output></label>
+    </section>
+  </main>
+  <aside class="consult"><span>咨询 · 预览入口，没有真实联系方式</span><button type="button">咨询</button></aside>
+  <script>
+    const rate = 28;
+    const paint = () => {
+      document.getElementById("to-rm").textContent = (Number(document.getElementById("u").value) / rate || 0).toFixed(4) + " RM（示例）";
+      document.getElementById("to-u").textContent = (Number(document.getElementById("r").value) * rate || 0).toFixed(2) + " U（示例）";
+    };
+    document.getElementById("u").oninput = document.getElementById("r").oninput = paint;
+    paint();
+  </script>
+</body>
+</html>
