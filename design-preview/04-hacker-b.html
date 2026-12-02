@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>黑客终端 B · 设计预览</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-bottom: 70px; background: #1a1208; color: #ffb000; font-family: "Courier New", Courier, monospace; }
+    .shell { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 180px 1fr; min-height: 100vh; }
+    aside.rail { border-right: 1px solid #ffb000; padding: 16px 12px; }
+    aside.rail a { display: block; color: #ffb000; margin: 8px 0; }
+    main { padding: 16px; }
+    h1 { font-size: 1.05rem; margin: 0 0 8px; background: #ffb000; color: #1a1208; display: inline-block; padding: 2px 8px; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card { border: 1px solid #c4840a; padding: 8px; background: #24180b; }
+    .v { font-size: 1.4rem; }
+    input { width: 100%; background: #120d07; color: #ffb000; border: 1px solid #ffb000; font: inherit; padding: 8px; }
+    .consult { position: fixed; left: 0; right: 0; bottom: 0; background: #ffb000; color: #1a1208; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+    button { background: #1a1208; color: #ffb000; border: 0; font: inherit; padding: 8px 12px; }
+    @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } aside.rail { border-right: 0; border-bottom: 1px solid #ffb000; display: flex; gap: 12px; flex-wrap: wrap; } .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <strong>ANUBIS</strong>
+      <div>SPARTAN OS</div>
+      <a href="index.html">目录</a>
+      <a href="#data">数据</a>
+      <a href="#convert">换算</a>
+    </aside>
+    <main>
+      <h1>示例数据 · 非正式站点</h1>
+      <p>琥珀主机屏。数字是占位，不是抓取结果。</p>
+      <section class="cards" id="data">
+        <article class="card"><div>RM 示例价</div><div class="v">28.00</div></article>
+        <article class="card"><div>24 小时示例</div><div class="v">+1.20%</div></article>
+        <article class="card"><div>TVL 示例</div><div class="v">1.00 亿</div></article>
+        <article class="card"><div>桥流量示例</div><div class="v">500 万</div></article>
+      </section>
+      <section class="card" id="convert" style="margin-top:8px">
+        <div>换算 · 示例汇率 28.00</div>
+        <p>USDT <input id="u" value="100" inputmode="decimal" /></p>
+        <p id="to-rm"></p>
+        <p>RM <input id="r" value="1" inputmode="decimal" /></p>
+        <p id="to-u"></p>
+      </section>
+    </main>
+  </div>
+  <aside class="consult"><span>咨询通道 · 预览</span><button type="button">进入</button></aside>
+  <script>
+    const rate = 28;
+    const paint = () => {
+      document.getElementById("to-rm").textContent = (Number(document.getElementById("u").value) / rate || 0).toFixed(4) + " RM 示例";
+      document.getElementById("to-u").textContent = (Number(document.getElementById("r").value) * rate || 0).toFixed(2) + " U 示例";
+    };
+    document.getElementById("u").oninput = document.getElementById("r").oninput = paint; paint();
+  </script>
+</body>
+</html>

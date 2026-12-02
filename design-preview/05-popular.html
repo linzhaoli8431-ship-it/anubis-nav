@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>流行行情布局 · 设计预览</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-bottom: 78px; font-family: "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; background: #f6f7f9; color: #111827; }
+    header { background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; }
+    .bar, main { max-width: 1040px; margin: 0 auto; padding: 12px 16px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand { font-weight: 750; margin-right: auto; }
+    .brand em { font-style: normal; color: #6b7280; font-weight: 500; font-size: 12px; margin-left: 6px; }
+    nav a { color: #374151; text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+    nav a:hover { background: #f3f4f6; }
+    h1 { font-size: 1.25rem; margin: 8px 0; }
+    .flag { background: #fff7ed; color: #9a3412; border-radius: 999px; display: inline-block; padding: 4px 10px; font-size: 12px; }
+    .hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 1px 2px rgba(17,24,39,.06); margin-top: 12px; }
+    .px { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 750; letter-spacing: -.03em; }
+    .up { color: #059669; } .down { color: #dc2626; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .card { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(17,24,39,.06); }
+    .k { color: #6b7280; font-size: 13px; }
+    .v { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    label { display: block; font-size: 13px; color: #6b7280; margin-top: 8px; }
+    input { width: 100%; margin-top: 4px; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; font: inherit; }
+    output { display: block; margin-top: 6px; font-weight: 650; }
+    .consult { position: fixed; left: 0; right: 0; bottom: 0; background: #111827; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; }
+    button { background: #fff; color: #111827; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">ANUBIS <em>SPARTAN OS</em></div>
+      <nav>
+        <a href="index.html">预览目录</a>
+        <a href="#data">行情</a>
+        <a href="#convert">换算</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="flag">示例数据 · 非正式站点 · 不是抓取结果</p>
+    <section class="hero" id="data">
+      <div>
+        <div class="k">RM 示例价</div>
+        <div class="px">28.00 <span style="font-size:.4em;color:#6b7280">USDT</span></div>
+      </div>
+      <div class="up" style="font-size:1.3rem;font-weight:700">+1.20% 示例</div>
+    </section>
+    <section class="grid">
+      <article class="card"><div class="k">TVL 示例</div><div class="v">$100,000,000</div></article>
+      <article class="card"><div class="k">桥流量示例</div><div class="v">$5,000,000</div></article>
+      <article class="card"><div class="k">Gas 示例</div><div class="v">12 gwei</div></article>
+    </section>
+    <section class="card" id="convert" style="margin-top:12px">
+      <strong>U ↔ RM</strong>
+      <p class="k">示例汇率 1 RM = 28.00 U，不是线上抓取价。</p>
+      <label>USDT 数量<input id="u" value="100" inputmode="decimal" /><output id="to-rm"></output></label>
+      <label>RM 数量<input id="r" value="1" inputmode="decimal" /><output id="to-u"></output></label>
+    </section>
+  </main>
+  <aside class="consult"><span>咨询 · 这是预览条，没有真实联系方式</span><button type="button">立即咨询</button></aside>
+  <script>
+    const rate = 28;
+    const paint = () => {
+      document.getElementById("to-rm").textContent = (Number(document.getElementById("u").value) / rate || 0).toFixed(4) + " RM（示例）";
+      document.getElementById("to-u").textContent = (Number(document.getElementById("r").value) * rate || 0).toFixed(2) + " U（示例）";
+    };
+    document.getElementById("u").oninput = document.getElementById("r").oninput = paint; paint();
+  </script>
+</body>
+</html>

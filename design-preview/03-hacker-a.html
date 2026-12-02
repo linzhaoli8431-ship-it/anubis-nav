@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>黑客终端 A · 设计预览</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-bottom: 64px; background: #050805; color: #7dff9a; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 14px; line-height: 1.45; }
+    header, main { max-width: 860px; margin: 0 auto; padding: 12px; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1f6b32; padding-bottom: 8px; }
+    a { color: #b6ffc4; }
+    h1 { font-size: 1rem; font-weight: 500; }
+    .box { border: 1px solid #1f6b32; padding: 8px 10px; margin-top: 10px; }
+    .row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #145226; padding: 4px 0; }
+    input { background: #050805; color: #7dff9a; border: 1px solid #1f6b32; font: inherit; padding: 6px; width: 100%; }
+    .consult { position: fixed; left: 0; right: 0; bottom: 0; background: #07140b; border-top: 1px solid #7dff9a; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+    button { background: transparent; color: #7dff9a; border: 1px solid #7dff9a; font: inherit; padding: 6px 10px; }
+    @media (max-width: 640px) { .row { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span>ANUBIS@spartan-os:~</span>
+      <a href="index.html">目录</a>
+      <a href="#data">数据</a>
+      <a href="#convert">换算</a>
+    </nav>
+  </header>
+  <main>
+    <h1>&gt; 示例数据 · 非正式站点 · 不是抓取结果</h1>
+    <section class="box" id="data">
+      <div class="row"><span>rm.price</span><span>28.00 USDT</span></div>
+      <div class="row"><span>chg.24h</span><span>+1.20%</span></div>
+      <div class="row"><span>tvl.usd</span><span>100000000</span></div>
+      <div class="row"><span>bridge.24h</span><span>5000000</span></div>
+    </section>
+    <section class="box" id="convert">
+      <div>&gt; convert --rate 28.00 --label 示例</div>
+      <p>USDT <input id="u" value="100" inputmode="decimal" /></p>
+      <p id="to-rm"></p>
+      <p>RM <input id="r" value="1" inputmode="decimal" /></p>
+      <p id="to-u"></p>
+    </section>
+  </main>
+  <aside class="consult"><span>&gt; consult --preview</span><button type="button">[ 咨询 ]</button></aside>
+  <script>
+    const rate = 28;
+    const paint = () => {
+      document.getElementById("to-rm").textContent = "-> " + (Number(document.getElementById("u").value) / rate || 0).toFixed(4) + " RM 示例";
+      document.getElementById("to-u").textContent = "-> " + (Number(document.getElementById("r").value) * rate || 0).toFixed(2) + " U 示例";
+    };
+    document.getElementById("u").oninput = document.getElementById("r").oninput = paint; paint();
+  </script>
+</body>
+</html>

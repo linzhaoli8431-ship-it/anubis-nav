@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>科技风 B · 设计预览</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-bottom: 76px; font-family: "PingFang SC", "Noto Sans SC", sans-serif; color: #e8f1ff; background: radial-gradient(800px 400px at 100% 0%, rgba(90,140,255,.35), transparent 50%), #0e1424; }
+    header, main { max-width: 980px; margin: 0 auto; padding: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .brand { margin-right: auto; font-size: 1.3rem; font-weight: 700; }
+    .brand span { color: #8eb6ff; font-weight: 500; font-size: 12px; margin-left: 8px; letter-spacing: .14em; }
+    nav a { color: #d5e4ff; text-decoration: none; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.06); }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; margin: 18px 0 6px; max-width: 14ch; }
+    .tag { color: #9eb6de; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 18px; }
+    .stack { display: grid; gap: 12px; }
+    .card { background: rgba(18, 28, 52, .72); border: 1px solid rgba(142,182,255,.35); border-radius: 22px; padding: 16px 18px; backdrop-filter: blur(8px); }
+    .k { font-size: 12px; letter-spacing: .08em; color: #9eb6de; }
+    .v { font-size: 2rem; font-weight: 700; margin-top: 6px; }
+    label { display: block; margin-top: 10px; font-size: 13px; color: #c5d5f5; }
+    input { width: 100%; margin-top: 4px; border-radius: 12px; border: 1px solid rgba(142,182,255,.4); background: rgba(8,12,24,.55); color: #fff; padding: 10px; font: inherit; }
+    output { display: block; margin-top: 6px; font-size: 1.1rem; }
+    .consult { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 18px; background: #8eb6ff; color: #0e1424; }
+    .consult button { border: 0; background: #0e1424; color: #fff; border-radius: 999px; padding: 8px 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .v { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">ANUBIS <span>SPARTAN OS</span></div>
+      <a href="index.html">预览目录</a>
+      <a href="#data">数据</a>
+      <a href="#convert">换算</a>
+    </nav>
+  </header>
+  <main>
+    <p class="tag">示例数据 · 非正式站点 · 不是抓取结果</p>
+    <h1>科技风 B，玻璃面板。</h1>
+    <section class="grid" id="data">
+      <article class="card"><div class="k">RM 示例价</div><div class="v">28.00 USDT</div><p class="tag">圆角深色块，和科技风 A 的方格图纸不同。</p></article>
+      <div class="stack">
+        <article class="card"><div class="k">24 小时示例</div><div class="v">+1.20%</div></article>
+        <article class="card"><div class="k">TVL 示例 / 桥示例</div><div class="v">1 亿 · 500 万</div></article>
+      </div>
+    </section>
+    <section class="card" id="convert" style="margin-top:12px">
+      <div class="k">U ↔ RM · 示例汇率 28.00</div>
+      <label>USDT 数量<input id="u" inputmode="decimal" value="100" /><output id="to-rm"></output></label>
+      <label>RM 数量<input id="r" inputmode="decimal" value="1" /><output id="to-u"></output></label>
+    </section>
+  </main>
+  <aside class="consult"><span>咨询 · 预览入口</span><button type="button">联系</button></aside>
+  <script>
+    const rate = 28;
+    const paint = () => {
+      document.getElementById("to-rm").textContent = (Number(document.getElementById("u").value) / rate || 0).toFixed(4) + " RM（示例）";
+      document.getElementById("to-u").textContent = (Number(document.getElementById("r").value) * rate || 0).toFixed(2) + " U（示例）";
+    };
+    document.getElementById("u").oninput = document.getElementById("r").oninput = paint; paint();
+  </script>
+</body>
+</html>
