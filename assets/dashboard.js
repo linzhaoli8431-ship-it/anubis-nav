@@ -107,8 +107,8 @@
     const span = max - min || 1;
     const yOf = (v) => pad.t + (1 - (v - min) / span) * h;
     const slot = w / candles.length;
-    ctx.strokeStyle = "rgba(214,178,94,0.2)";
-    ctx.fillStyle = "#b3aa98";
+    ctx.strokeStyle = "rgba(122,85,32,0.18)";
+    ctx.fillStyle = "#5c564c";
     ctx.font = "11px sans-serif";
     for (let i = 0; i <= 4; i++) {
       const val = min + (span * i) / 4;
@@ -123,7 +123,7 @@
       const o = Number(c.o), hgt = Number(c.h), l = Number(c.l), cl = Number(c.c);
       const x = pad.l + slot * i + slot / 2;
       const up = cl >= o;
-      ctx.strokeStyle = ctx.fillStyle = up ? "#8fd0a4" : "#e58b7a";
+      ctx.strokeStyle = ctx.fillStyle = up ? "#1b6b3d" : "#b42318";
       ctx.beginPath();
       ctx.moveTo(x, yOf(hgt));
       ctx.lineTo(x, yOf(l));
@@ -133,7 +133,7 @@
       const bw = Math.max(2, slot * 0.55);
       ctx.fillRect(x - bw / 2, top, bw, Math.max(1, bot - top));
     });
-    ctx.fillStyle = "#b3aa98";
+    ctx.fillStyle = "#5c564c";
     const lastIdx = candles.length - 1;
     [0, Math.floor(lastIdx / 2), lastIdx].forEach((i, idx, arr) => {
       const text = hourLabel(candles[i].time_utc8 || candles[i].date);

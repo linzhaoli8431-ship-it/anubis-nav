@@ -135,7 +135,7 @@
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(" ");
     const up = values[values.length - 1] >= values[0];
-    const color = up ? "#8fd0a4" : "#e58b7a";
+    const color = up ? "#1b6b3d" : "#b42318";
     return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/></svg>`;
   }
 
