@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://linzhaoli8431-ship-it.github.io/anubis-nav/sitemap.xml

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>嵌入 RM 价格组件</title>
+  <meta name="description" content="把 Anubis RM 池内隐含价嵌到别的网页。组件代码在本仓库，价格读取 data.json。" />
+  <link rel="canonical" href="https://linzhaoli8431-ship-it.github.io/anubis-nav/widget/" />
+  <meta name="theme-color" content="#0b0c09" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body data-page="static" data-nav="widget">
+  <header id="site-header"></header>
+  <main id="content">
+    <h1>把 RM 价格嵌出去</h1>
+    <p>组件读取本站 <a href="../data.json">data.json</a> 的池内隐含价，不写死汇率。源码在 <a href="../assets/rm-widget.js">assets/rm-widget.js</a>，嵌入页是 <a href="../embed/rm-price.html">embed/rm-price.html</a>。</p>
+    <div id="anubis-rm-price"></div>
+    <h2>iframe</h2>
+    <pre class="card"><code>&lt;iframe
+  src="https://linzhaoli8431-ship-it.github.io/anubis-nav/embed/rm-price.html"
+  title="RM 价格"
+  width="320"
+  height="180"
+  style="border:0;background:#0b0c09"
+  loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+    <h2>脚本</h2>
+    <pre class="card"><code>&lt;div id="anubis-rm-price"&gt;&lt;/div&gt;
+&lt;script src="https://linzhaoli8431-ship-it.github.io/anubis-nav/assets/rm-widget.js" async&gt;&lt;/script&gt;</code></pre>
+    <p class="note">iframe 在组件自己的页面里取数。脚本版从 rm-widget.js 所在的站点读取 data.json，需要浏览器允许这条跨站读取。</p>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../assets/anomaly.js"></script>
+  <script src="../assets/site.js"></script>
+  <script src="../assets/pages.js"></script>
+  <script>AnubisSite.boot()</script>
+  <script src="../assets/rm-widget.js"></script>
+</body>
+</html>

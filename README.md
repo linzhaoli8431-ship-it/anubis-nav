@@ -4,11 +4,15 @@
 
 线上：https://linzhaoli8431-ship-it.github.io/anubis-nav/
 
+公开页从仓库根目录发布。首页是行情和换算，`shuju.html` 是明细，`members/` 在本地标记后展开池子和前五十，`fenxi/` 是解读，`wenda/` 是问答标题页，`shequn/`、`duanshipin/`、`widget/`、`embed/rm-price.html`、`zixun/` 分别是社群、短视频、价格组件和咨询占位。问答墙读 `qa/questions.json`。
+
 ## 跨链对比的异常标记
 
 「跨链对比」里的数字会自动对照已发布历史。只有越过阈值的指标才显示红色「！异常」。正常指标不加标记。
 
-标记只帮助看数，不改写、不校正页面或 API 上的原数字，也不构成投资建议。阈值都在 `index.html` 里脚本开头的 `ANOMALY_CONFIG`。模块里的规则说明用同一组数字生成，改配置即可，不必改判断过程。
+标记只帮助看数，不改写、不校正页面或 API 上的原数字，也不构成投资建议。阈值都在 `assets/anomaly.js` 开头的 `ANOMALY_CONFIG`。首页 `index.html` 里有同样的注释，方便对照。规则说明用这一组数字生成，改配置即可，不必改判断过程。
+
+每日 06:00 / 14:00 / 22:00（上海时间）继续写 `data.json`、`短视频/` 下的大纲和 `短视频/index.md`。页面从这些文件读取，不再把某一次抓取的句子写死在 `index.html` 里。`01-anubis-data.json` 和 `02-anubis-data.json` 仍留在仓库根目录。
 
 ### 默认规则
 
