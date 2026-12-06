@@ -1,15 +1,15 @@
 {
   "meta": {
-    "grab_round": 17,
+    "grab_round": 18,
     "timezone": "Asia/Shanghai",
     "run_type": "scheduled",
     "is_makeup": false,
-    "run_label": "14:00 例行抓取",
+    "run_label": "22:00 例行抓取",
     "makeup_of": null,
     "makeup_note": null,
     "api_window": {
-      "from": "2026-12-06T14:21:23+08:00",
-      "to": "2026-12-06T14:22:29+08:00"
+      "from": "2026-12-06T21:58:17+08:00",
+      "to": "2026-12-06T21:59:22+08:00"
     },
     "ave_window": {
       "status": "本轮尝试重抓 Ave 页面失败（HTTP 404）；kline 接口 HTTP 403",
@@ -22,13 +22,13 @@
     },
     "disclaimer": "页面/API 原样，未校正。推算项另附公式。抓不到的字段 status 为未获取到。数据仅供展示，不替代用户判断，不构成投资建议。",
     "page_update": {
-      "observed_from": "2026-12-06T14:21:23+08:00",
-      "observed_to": "2026-12-06T14:22:29+08:00",
+      "observed_from": "2026-12-06T21:58:17+08:00",
+      "observed_to": "2026-12-06T21:59:22+08:00",
       "timezone": "Asia/Shanghai",
       "run_type": "scheduled",
       "is_makeup": false,
-      "run_label": "14:00 例行抓取",
-      "note": "每日 14:00 例行抓取（Asia/Shanghai）。本轮为全新抓取。Ave 页面本轮 404、kline 403，税率沿用 2026-11-29 13:32 成功快照并标明；小时 K 线改用本轮 GeckoTerminal。O2 官方当前档位未获取到，机制说明与链上只读方法已分别标注。"
+      "run_label": "22:00 例行抓取",
+      "note": "每日 22:00 例行抓取（Asia/Shanghai）。本轮为全新抓取。Ave 页面本轮 404、kline 403，税率沿用 2026-11-29 13:32 成功快照并标明；小时 K 线改用本轮 GeckoTerminal。O2 官方当前档位未获取到，机制说明与链上只读方法已分别标注。"
     },
     "fallbacks": [
       {
@@ -58,36 +58,36 @@
       "value": null,
       "status": "未获取到",
       "source": "https://browser.anubispace.org/api/v2/stats",
-      "observed_at": "2026-12-06T14:21:23+08:00",
+      "observed_at": "2026-12-06T21:58:17+08:00",
       "reason": "API 字段 tvl=null"
     },
     "defillama_chain_anubis": {
-      "value_usd": 423190085,
+      "value_usd": 423888579,
       "prior_day_usd": 419665877,
       "as_of": "2026-12-06T08:00:00+08:00",
       "kind": "日切快照",
       "source": "https://api.llama.fi/v2/historicalChainTvl/Anubis",
-      "fetched_at": "2026-12-06T14:21:23+08:00",
-      "v2_chains_tvl": 423190085.35147566,
+      "fetched_at": "2026-12-06T21:58:17+08:00",
+      "v2_chains_tvl": 423888578.58320886,
       "v2_chains_source": "https://api.llama.fi/v2/chains",
-      "v2_chains_fetched_at": "2026-12-06T14:21:23+08:00"
+      "v2_chains_fetched_at": "2026-12-06T21:58:17+08:00"
     },
     "rocketswap_v2": {
-      "value_usd": 421916000.30198,
+      "value_usd": 422689898.0555,
       "source": "https://api.llama.fi/protocol/rocketswap-anubis-v2",
-      "fetched_at": "2026-12-06T14:21:24+08:00",
+      "fetched_at": "2026-12-06T21:58:17+08:00",
       "name": "RocketSwap Anubis V2",
       "symbol_tvl": {
-        "Anubis": 421916000.30198
+        "Anubis": 422689898.0555
       }
     },
     "rocketswap_v3": {
-      "value_usd": 1189453.00699,
+      "value_usd": 1197991.86813,
       "source": "https://api.llama.fi/protocol/rocketswap-anubis-v3",
-      "fetched_at": "2026-12-06T14:21:24+08:00",
+      "fetched_at": "2026-12-06T21:58:17+08:00",
       "name": "Rocketswap Anubis V3",
       "symbol_tvl": {
-        "Anubis": 1189453.00699
+        "Anubis": 1197991.86813
       }
     },
     "other_protocols_usd": {
@@ -97,7 +97,7 @@
     "phalanx_printed_tvl_usd": {
       "value": 319001132,
       "as_of": "2026-11-09",
-      "note": "资料库印刷数字，截止日期 2026-11-09，不要当成 12-06 14:00 实时。"
+      "note": "资料库印刷数字，截止日期 2026-11-09，不要当成 12-06 22:00 实时。"
     },
     "spartan_dashboard_daily": {
       "value_usd": 282543053.82533413,
@@ -105,7 +105,7 @@
       "as_of_date": "2026-12-06",
       "kind": "官方仪表盘日序列最后一点，与资料库印刷数字、DefiLlama 数字并列，未调和",
       "source": "https://api.spartanar.io/api/metrics/dashboard?days=15",
-      "fetched_at": "2026-12-06T14:21:25+08:00",
+      "fetched_at": "2026-12-06T21:58:18+08:00",
       "staked_pct": 55.72422069844861,
       "pol_usd": 74653366.43089788,
       "treasury_mvt_usd": 74653366.43089788,
@@ -120,7 +120,7 @@
     },
     "defillama_overview": {
       "source": "https://api.llama.fi/overview/bridges/Anubis",
-      "fetched_at": "2026-12-06T14:21:24+08:00",
+      "fetched_at": "2026-12-06T21:58:17+08:00",
       "total24h_usd": 5337969,
       "total_last_full_day_usd": 5337969,
       "total48hto24h_usd": 4651989,
@@ -130,17 +130,17 @@
       "change_7d_pct": 6.07,
       "protocol_anubis_bridge": {
         "name": "Anubis Bridge",
-        "total24h_usd": 5198294,
+        "total24h_usd": 4093967,
         "total7d_usd": 34449494,
         "total30d_usd": 151828137,
-        "change_1d_pct": 11.74
+        "change_1d_pct": -12
       },
       "note": "汇总口径与协议「Anubis Bridge」口径可能不一致，原样并列，未调和。"
     }
   },
   "tokens": {
     "explorer_source": "https://browser.anubispace.org/api/v2/tokens/{address}",
-    "explorer_observed_at": "2026-12-06T14:21:23+08:00",
+    "explorer_observed_at": "2026-12-06T21:58:17+08:00",
     "note": "浏览器接口无 24h 涨跌字段。冲突原样保留。本轮已用浏览器 /api/v2/tokens 重抓各代币现价、持有人数、供应量与 24h 量；CoinGecko 仅更新有对应 id 的 LGNS。浏览器 USDT exchange_rate 可能明显偏离 $1，原样并列，未校正。",
     "items": [
       {
@@ -356,8 +356,8 @@
   },
   "top10_pools": {
     "kind": "实时快照",
-    "observed_from": "2026-12-06T14:22:16+08:00",
-    "observed_to": "2026-12-06T14:22:19+08:00",
+    "observed_from": "2026-12-06T21:58:48+08:00",
+    "observed_to": "2026-12-06T21:58:51+08:00",
     "factory": "0xaf6F4e641C86A25518509BC840051A8652Af598A",
     "allPairsLength": 982,
     "factory_note": "本轮未重扫 factory 全部交易对，只刷新下午已确认的前 10 个池子储备。",
@@ -375,28 +375,28 @@
             "symbol": "USDT",
             "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
             "decimals": 6,
-            "amount": 37520198.287484,
-            "exchange_rate": "0.999191"
+            "amount": 37534878.428851,
+            "exchange_rate": "0.999224"
           },
           {
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
             "amount": 0.2121,
-            "exchange_rate": "0.999952"
+            "exchange_rate": "0.999897"
           },
           {
             "symbol": "RM",
             "address": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
             "decimals": 9,
-            "amount": 1349138.398684846,
+            "amount": 1348654.217120567,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:16+08:00",
+        "fetched_at": "2026-12-06T21:58:49+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5/token-balances",
-        "implied_tvl_usd_usdt_peg1": 75040396.574968,
-        "implied_price_usdt_per_rm": 27.810488771247687,
+        "implied_tvl_usd_usdt_peg1": 75069756.857702,
+        "implied_price_usdt_per_rm": 27.83135806966854,
         "usd_note": "USDT 按数量视为 $1 锚定价，不乘浏览器 USDT 报价。"
       },
       {
@@ -407,18 +407,18 @@
         "lp_holders_status": "未在本轮重抓持有人数，沿用上次值",
         "reserves": [
           {
-            "symbol": "DAI",
-            "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
-            "decimals": 18,
-            "amount": 22813487.82628115,
-            "exchange_rate": "0.999952"
-          },
-          {
             "symbol": "LGNS",
             "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8",
             "decimals": 9,
-            "amount": 180858190.11046895,
-            "exchange_rate": "0.125924"
+            "amount": 180106852.23300675,
+            "exchange_rate": "0.126629"
+          },
+          {
+            "symbol": "DAI",
+            "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
+            "decimals": 18,
+            "amount": 22751206.004831452,
+            "exchange_rate": "0.999897"
           },
           {
             "symbol": "AiLGNS",
@@ -435,10 +435,10 @@
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:16+08:00",
+        "fetched_at": "2026-12-06T21:58:49+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x32A4586797E3f561F41C0F47CA57eD08D64f3dC0/token-balances",
-        "implied_tvl_usd": 45587874.55775184,
-        "lgns_rate_used": 0.125924,
+        "implied_tvl_usd": 45557956.59624486,
+        "lgns_rate_used": 0.126629,
         "note": "DAI 按 $1；LGNS 用浏览器 exchange_rate。同地址未报价 AiLGNS 未计入。"
       },
       {
@@ -452,20 +452,20 @@
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
-            "amount": 36201806.616018966,
-            "exchange_rate": "0.999952"
+            "amount": 36204501.14951581,
+            "exchange_rate": "0.999897"
           },
           {
             "symbol": "AiLGNS",
             "address": "0x256EdB652db43E721EC6A12B6b51b6967D3bb8cB",
             "decimals": 18,
-            "amount": 40060.18146677147,
+            "amount": 40057.85441623162,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:17+08:00",
+        "fetched_at": "2026-12-06T21:58:49+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x0a1Cce65d995C6C5100e6F5bA3c388Ef34CEcaf0/token-balances",
-        "dai_side_usd": 36201806.616018966,
+        "dai_side_usd": 36204501.14951581,
         "full_usd": {
           "value": null,
           "status": "未获取到"
@@ -482,27 +482,27 @@
             "symbol": "USDT",
             "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
             "decimals": 6,
-            "amount": 29939990.81752,
-            "exchange_rate": "0.999191"
+            "amount": 29980860.829436,
+            "exchange_rate": "0.999224"
           },
           {
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
             "amount": 0.1,
-            "exchange_rate": "0.999952"
+            "exchange_rate": "0.999897"
           },
           {
             "symbol": "ADAO2",
             "address": "0x7a242e5815c9B406dAb597388F33C83BB0caa79e",
             "decimals": 9,
-            "amount": 1068818.414325217,
+            "amount": 1068254.362976791,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:17+08:00",
+        "fetched_at": "2026-12-06T21:58:49+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0xb49E0c3685D9c0a4E4FdF1f56CF567de77b73a0f/token-balances",
-        "usdt_side_if_peg1": 29939990.81752,
+        "usdt_side_if_peg1": 29980860.829436,
         "full_usd": {
           "value": null,
           "status": "未获取到"
@@ -519,20 +519,20 @@
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
-            "amount": 16810066.457187984,
-            "exchange_rate": "0.999952"
+            "amount": 16820936.05261677,
+            "exchange_rate": "0.999897"
           },
           {
             "symbol": "gLGNS",
             "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c",
             "decimals": 18,
-            "amount": 201.190108107483,
+            "amount": 201.07003790899873,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:17+08:00",
+        "fetched_at": "2026-12-06T21:58:50+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x8c4Ea5dAC01E2E8Fb67F50201Aa2e10A6949C58D/token-balances",
-        "dai_side_usd": 16810066.457187984,
+        "dai_side_usd": 16820936.05261677,
         "full_usd": {
           "value": null,
           "status": "未获取到"
@@ -549,20 +549,20 @@
             "symbol": "USDT",
             "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
             "decimals": 6,
-            "amount": 6163146.875864,
-            "exchange_rate": "0.999191"
+            "amount": 6154259.279749,
+            "exchange_rate": "0.999224"
           },
           {
             "symbol": "GOT",
             "address": "0x90Bc71d80923f85C1d73F60bD462fBf512A3558F",
             "decimals": 9,
-            "amount": 7662307.337484911,
+            "amount": 7673722.812437456,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:18+08:00",
+        "fetched_at": "2026-12-06T21:58:50+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x813A08E26c33e72268968e4550c28990FAA2d823/token-balances",
-        "usdt_side_if_peg1": 6163146.875864,
+        "usdt_side_if_peg1": 6154259.279749,
         "full_usd": {
           "value": null,
           "status": "未获取到"
@@ -576,28 +576,28 @@
         "lp_holders_status": "未在本轮重抓持有人数，沿用上次值",
         "reserves": [
           {
-            "symbol": "USDT",
-            "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
-            "decimals": 6,
-            "amount": 3281955.866201,
-            "exchange_rate": "0.999191"
-          },
-          {
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
-            "amount": 3275584.6796300425,
-            "exchange_rate": "0.999952"
+            "amount": 3278031.096506582,
+            "exchange_rate": "0.999897"
+          },
+          {
+            "symbol": "USDT",
+            "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
+            "decimals": 6,
+            "amount": 3279690.655346,
+            "exchange_rate": "0.999224"
           }
         ],
-        "fetched_at": "2026-12-06T14:22:18+08:00",
+        "fetched_at": "2026-12-06T21:58:50+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0xF14C0e3Da42Fc36A416E6036dC4c7cA0375B734f/token-balances",
-        "dai_side_usd": 3275584.6796300425,
+        "dai_side_usd": 3278031.096506582,
         "full_usd": {
           "value": null,
           "status": "未获取到"
         },
-        "implied_tvl_usd_usdt_peg1": 6557540.545831042
+        "implied_tvl_usd_usdt_peg1": 6557721.751852582
       },
       {
         "rank": 8,
@@ -610,20 +610,20 @@
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
-            "amount": 4472223.321537587,
-            "exchange_rate": "0.999952"
+            "amount": 4458789.933241702,
+            "exchange_rate": "0.999897"
           },
           {
             "symbol": "A",
             "address": "0xA921267c56B3a57696d6Fd7949c9FaD0A8E0c177",
             "decimals": 18,
-            "amount": 8212611.459182469,
+            "amount": 8237435.964920156,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:18+08:00",
+        "fetched_at": "2026-12-06T21:58:51+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0xDA24D74aa53C68911648B90A23517f8a92D3e730/token-balances",
-        "dai_side_usd": 4472223.321537587,
+        "dai_side_usd": 4458789.933241702,
         "full_usd": {
           "value": null,
           "status": "未获取到"
@@ -640,20 +640,20 @@
             "symbol": "USDT",
             "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
             "decimals": 6,
-            "amount": 3265523.859111,
-            "exchange_rate": "0.999191"
+            "amount": 3261924.370597,
+            "exchange_rate": "0.999224"
           },
           {
             "symbol": "GD",
             "address": "0x21b6B0b3FaB224921d3054d187E324a673411B4c",
             "decimals": 18,
-            "amount": 37.47705182716005,
+            "amount": 37.518944076977434,
             "exchange_rate": null
           }
         ],
-        "fetched_at": "2026-12-06T14:22:19+08:00",
+        "fetched_at": "2026-12-06T21:58:51+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x5C4e917A8877a752bDf54b81a6CbD2C6E61da2aA/token-balances",
-        "usdt_side_if_peg1": 3265523.859111,
+        "usdt_side_if_peg1": 3261924.370597,
         "full_usd": {
           "value": null,
           "status": "未获取到"
@@ -670,25 +670,25 @@
             "symbol": "USDC",
             "address": "0x7DD9c7cBC32dF500Fa3C06fD60Cd62C4E97B2eEF",
             "decimals": 6,
-            "amount": 1130425.07665,
-            "exchange_rate": "0.999565"
+            "amount": 1130358.024024,
+            "exchange_rate": "0.999683"
           },
           {
             "symbol": "DAI",
             "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
             "decimals": 18,
-            "amount": 1123853.156340556,
-            "exchange_rate": "0.999952"
+            "amount": 1123921.114846467,
+            "exchange_rate": "0.999897"
           }
         ],
-        "fetched_at": "2026-12-06T14:22:19+08:00",
+        "fetched_at": "2026-12-06T21:58:51+08:00",
         "source": "https://browser.anubispace.org/api/v2/addresses/0x02FEce8875B5f00561d883289794b46DC94dfE92/token-balances",
-        "dai_side_usd": 1123853.156340556,
+        "dai_side_usd": 1123921.114846467,
         "full_usd": {
           "value": null,
           "status": "未获取到"
         },
-        "implied_tvl_usd": 2254278.232990556
+        "implied_tvl_usd": 2254279.138870467
       }
     ],
     "excluded": [
@@ -699,7 +699,7 @@
     ],
     "dex_volume_defillama": {
       "source": "https://api.llama.fi/overview/dexs/Anubis",
-      "fetched_at": "2026-12-06T14:21:24+08:00",
+      "fetched_at": "2026-12-06T21:58:17+08:00",
       "total24h": 11616158,
       "total7d": 91124550,
       "change_1d": -4.31
@@ -713,565 +713,565 @@
     },
     "explorer_rm_transfers": {
       "source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D/transfers",
-      "observed_at": "2026-12-06T14:22:30+08:00",
+      "observed_at": "2026-12-06T21:59:02+08:00",
       "returned": 50,
       "largest_in_latest_50": {
-        "rm": 16.872316694,
-        "tx": "0xeafdd15b95b69035ae95a911f36be827d4f2ba62e34c861eb98bda16f0311b27",
-        "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-        "to": "0xe6B21470FE74828B0EF6414463457E618a037774",
-        "timestamp": "2026-12-06T14:22:06+08:00"
+        "rm": 9.250644039,
+        "tx": "0x2572db71623b91ff197830ae8036f1d2dcb52c8ad97058271aaf7a041c88a67a",
+        "from": "0xf387835EafcD21277e1678a8248928e8EB6ABf54",
+        "to": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+        "timestamp": "2026-12-06T21:58:09+08:00"
       },
       "items": [
         {
-          "tx": "0xfbf7b9b657bca20410183abd48f9d1d61ad38ce155e18f1d2d158f15d62a051b",
-          "block": 20946811,
-          "timestamp": "2026-12-06T14:22:28+08:00",
-          "from": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.034893169,
-          "method": "0xdb7cee10",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xfbf7b9b657bca20410183abd48f9d1d61ad38ce155e18f1d2d158f15d62a051b"
-        },
-        {
-          "tx": "0x41638c4ce629f270a4b24fbc194e27bd39e6d2d8d3628839ff99f731b5efe126",
-          "block": 20946811,
-          "timestamp": "2026-12-06T14:22:28+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.136222987,
-          "method": "0xdb7cee10",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x41638c4ce629f270a4b24fbc194e27bd39e6d2d8d3628839ff99f731b5efe126"
-        },
-        {
-          "tx": "0xbf1e704e776f84cc09da8ab955e19fde02056459d66251b97d4907d7642265e8",
-          "block": 20946810,
-          "timestamp": "2026-12-06T14:22:27+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.006923675,
-          "method": "0xdb7cee10",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xbf1e704e776f84cc09da8ab955e19fde02056459d66251b97d4907d7642265e8"
-        },
-        {
-          "tx": "0x4b57edec653e8587a881d17773bec38507ef017434a8dc4b258966077a0973ff",
-          "block": 20946809,
-          "timestamp": "2026-12-06T14:22:26+08:00",
-          "from": "0xd55a52cC5FE41252FFc532ef54bdfbBbd3E4A694",
-          "to": "0x0144773D23Bdbd6d96c8Ea657C84Ead2f33B7fD7",
-          "rm": 0.057573747,
-          "method": "0x6028eb2f",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x4b57edec653e8587a881d17773bec38507ef017434a8dc4b258966077a0973ff"
-        },
-        {
-          "tx": "0x4b57edec653e8587a881d17773bec38507ef017434a8dc4b258966077a0973ff",
-          "block": 20946809,
-          "timestamp": "2026-12-06T14:22:26+08:00",
+          "tx": "0x12a5da4ca862b5595e88115dc51ca8254638c606cceeeabe5ecbb3fec59036f6",
+          "block": 20973788,
+          "timestamp": "2026-12-06T21:58:55+08:00",
           "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0xd55a52cC5FE41252FFc532ef54bdfbBbd3E4A694",
-          "rm": 0.057573747,
-          "method": "0x6028eb2f",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x4b57edec653e8587a881d17773bec38507ef017434a8dc4b258966077a0973ff"
-        },
-        {
-          "tx": "0xb3c1e848ae80829c0891d7228c5aaf00f6cd4c2927d45f85ba0510bfda928ecc",
-          "block": 20946809,
-          "timestamp": "2026-12-06T14:22:26+08:00",
-          "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0x37207e5041D637ECA9d880214FEc03046CFcB61a",
-          "rm": 0.02629301,
+          "to": "0x59EB8ADcFd4539D3f8430266d86040dcce5b7eb3",
+          "rm": 0.265778034,
           "method": "0x42b071e3",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xb3c1e848ae80829c0891d7228c5aaf00f6cd4c2927d45f85ba0510bfda928ecc"
+          "explorer": "https://browser.anubispace.org/tx/0x12a5da4ca862b5595e88115dc51ca8254638c606cceeeabe5ecbb3fec59036f6"
         },
         {
-          "tx": "0x17ca92a4130a0428b16afc509673f979134befeb4d8e5743a9ab1722df7ba147",
-          "block": 20946807,
-          "timestamp": "2026-12-06T14:22:24+08:00",
-          "from": "0xB2e97AC63d4ee96C68d4d769282e1fF10950Bc11",
+          "tx": "0x529d78915aea6d8c2f23f9cc4b512163b7f280536518309b1654a343462c3bd0",
+          "block": 20973786,
+          "timestamp": "2026-12-06T21:58:53+08:00",
+          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
           "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.202259737,
-          "method": "0x2eb375ea",
+          "rm": 0.052651833,
+          "method": "0xdb7cee10",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x17ca92a4130a0428b16afc509673f979134befeb4d8e5743a9ab1722df7ba147"
+          "explorer": "https://browser.anubispace.org/tx/0x529d78915aea6d8c2f23f9cc4b512163b7f280536518309b1654a343462c3bd0"
         },
         {
-          "tx": "0x17ca92a4130a0428b16afc509673f979134befeb4d8e5743a9ab1722df7ba147",
-          "block": 20946807,
-          "timestamp": "2026-12-06T14:22:24+08:00",
+          "tx": "0xf9c2a002efa41601e38a291abe1e273189c100c939be8a4a3ae16c3beaab6dd7",
+          "block": 20973784,
+          "timestamp": "2026-12-06T21:58:51+08:00",
+          "from": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "to": "0x19FAE3C06F88deF94454Dd1D6e4B3E5074E91f8c",
+          "rm": 0.01566216,
+          "method": "0xd9f0f7f5",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0xf9c2a002efa41601e38a291abe1e273189c100c939be8a4a3ae16c3beaab6dd7"
+        },
+        {
+          "tx": "0xf9c2a002efa41601e38a291abe1e273189c100c939be8a4a3ae16c3beaab6dd7",
+          "block": 20973784,
+          "timestamp": "2026-12-06T21:58:51+08:00",
+          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
+          "to": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "rm": 0.01566216,
+          "method": "0xd9f0f7f5",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0xf9c2a002efa41601e38a291abe1e273189c100c939be8a4a3ae16c3beaab6dd7"
+        },
+        {
+          "tx": "0x8b0df73fc3e50fc165e3b1366daf9608f50e3e4f958a9fdff6688d42a9d9af53",
+          "block": 20973783,
+          "timestamp": "2026-12-06T21:58:50+08:00",
+          "from": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
+          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "rm": 0.813183301,
+          "method": "0xdb7cee10",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x8b0df73fc3e50fc165e3b1366daf9608f50e3e4f958a9fdff6688d42a9d9af53"
+        },
+        {
+          "tx": "0xb30ab6ec8d77e50c68b488cb22d946abb3e9ab01e222cb553d874b38dd622666",
+          "block": 20973778,
+          "timestamp": "2026-12-06T21:58:45+08:00",
+          "from": "0x6E4a324A2FD0caB53c6b82CeF597dFf9707A2049",
+          "to": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+          "rm": 1.61492902,
+          "method": "0xa694fc3a",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0xb30ab6ec8d77e50c68b488cb22d946abb3e9ab01e222cb553d874b38dd622666"
+        },
+        {
+          "tx": "0x3c5e009a1af3dddaa799ae204b93fb3ce4e4b2f3e03463014124ef07deed2825",
+          "block": 20973776,
+          "timestamp": "2026-12-06T21:58:43+08:00",
+          "from": "0xF474BEF599c9FF3aaD45494BA856ce2AD4e07643",
+          "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+          "rm": 2.540795921,
+          "method": "0x5c11d795",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x3c5e009a1af3dddaa799ae204b93fb3ce4e4b2f3e03463014124ef07deed2825"
+        },
+        {
+          "tx": "0x3c5e009a1af3dddaa799ae204b93fb3ce4e4b2f3e03463014124ef07deed2825",
+          "block": 20973776,
+          "timestamp": "2026-12-06T21:58:43+08:00",
+          "from": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
+          "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+          "rm": 0.186823229,
+          "method": "0x5c11d795",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x3c5e009a1af3dddaa799ae204b93fb3ce4e4b2f3e03463014124ef07deed2825"
+        },
+        {
+          "tx": "0x3c5e009a1af3dddaa799ae204b93fb3ce4e4b2f3e03463014124ef07deed2825",
+          "block": 20973776,
+          "timestamp": "2026-12-06T21:58:43+08:00",
+          "from": "0xF474BEF599c9FF3aaD45494BA856ce2AD4e07643",
+          "to": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
+          "rm": 1.195668668,
+          "method": "0x5c11d795",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x3c5e009a1af3dddaa799ae204b93fb3ce4e4b2f3e03463014124ef07deed2825"
+        },
+        {
+          "tx": "0x51f1b5f1ae7fe3735b89c29010d1095981ab4dafbfa586e445a93c53bfc088c2",
+          "block": 20973776,
+          "timestamp": "2026-12-06T21:58:43+08:00",
+          "from": "0xfDCB10D45E857eC0690E2d97d9fEe6b8010E527D",
+          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "rm": 0.911238283,
+          "method": "0x4e71d92d",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x51f1b5f1ae7fe3735b89c29010d1095981ab4dafbfa586e445a93c53bfc088c2"
+        },
+        {
+          "tx": "0x51f1b5f1ae7fe3735b89c29010d1095981ab4dafbfa586e445a93c53bfc088c2",
+          "block": 20973776,
+          "timestamp": "2026-12-06T21:58:43+08:00",
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0xfDCB10D45E857eC0690E2d97d9fEe6b8010E527D",
+          "rm": 0.911238283,
+          "method": "0x4e71d92d",
+          "type": "token_minting",
+          "explorer": "https://browser.anubispace.org/tx/0x51f1b5f1ae7fe3735b89c29010d1095981ab4dafbfa586e445a93c53bfc088c2"
+        },
+        {
+          "tx": "0x6b9e533c72a925d70c3f4e9d3ab3297b5e9ad78e4760b68476014cf16f1798f1",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
+          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "rm": 0.058928082,
+          "method": "0xd286f3cf",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x6b9e533c72a925d70c3f4e9d3ab3297b5e9ad78e4760b68476014cf16f1798f1"
+        },
+        {
+          "tx": "0x6b9e533c72a925d70c3f4e9d3ab3297b5e9ad78e4760b68476014cf16f1798f1",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
+          "to": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
+          "rm": 0.058928082,
+          "method": "0xd286f3cf",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x6b9e533c72a925d70c3f4e9d3ab3297b5e9ad78e4760b68476014cf16f1798f1"
+        },
+        {
+          "tx": "0x6492c1192056a16ac660e8189934bff41867c7dbb09f8cc933bf70e2528ccce0",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0x0483c499FC76b71e7A1a5C74dCC4731eA58C6f48",
+          "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+          "rm": 1.508085797,
+          "method": "0x5c11d795",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x6492c1192056a16ac660e8189934bff41867c7dbb09f8cc933bf70e2528ccce0"
+        },
+        {
+          "tx": "0x6492c1192056a16ac660e8189934bff41867c7dbb09f8cc933bf70e2528ccce0",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
+          "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
+          "rm": 0.110888661,
+          "method": "0x5c11d795",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x6492c1192056a16ac660e8189934bff41867c7dbb09f8cc933bf70e2528ccce0"
+        },
+        {
+          "tx": "0x6492c1192056a16ac660e8189934bff41867c7dbb09f8cc933bf70e2528ccce0",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0x0483c499FC76b71e7A1a5C74dCC4731eA58C6f48",
+          "to": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
+          "rm": 0.709687433,
+          "method": "0x5c11d795",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x6492c1192056a16ac660e8189934bff41867c7dbb09f8cc933bf70e2528ccce0"
+        },
+        {
+          "tx": "0x1a89b7aabc3757ac3ab1a15eff9054ab590bc72aed9720fbf5831bff52e4c27d",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "rm": 0.028611627,
+          "method": "0xd286f3cf",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x1a89b7aabc3757ac3ab1a15eff9054ab590bc72aed9720fbf5831bff52e4c27d"
+        },
+        {
+          "tx": "0x1a89b7aabc3757ac3ab1a15eff9054ab590bc72aed9720fbf5831bff52e4c27d",
+          "block": 20973775,
+          "timestamp": "2026-12-06T21:58:41+08:00",
+          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
+          "to": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "rm": 0.028611627,
+          "method": "0xd286f3cf",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x1a89b7aabc3757ac3ab1a15eff9054ab590bc72aed9720fbf5831bff52e4c27d"
+        },
+        {
+          "tx": "0xe53b3107f093da0ca15e448deaae989bbfbb9480e91d52f2ced51a5c982328e9",
+          "block": 20973773,
+          "timestamp": "2026-12-06T21:58:39+08:00",
+          "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "to": "0x59EB8ADcFd4539D3f8430266d86040dcce5b7eb3",
+          "rm": 0.410833548,
+          "method": "0x42b071e3",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0xe53b3107f093da0ca15e448deaae989bbfbb9480e91d52f2ced51a5c982328e9"
+        },
+        {
+          "tx": "0x18ca06263a9117087b50976c639f647b2d1eff6b7fd1aca0b019f8a570eba582",
+          "block": 20973771,
+          "timestamp": "2026-12-06T21:58:37+08:00",
+          "from": "0xB2e97AC63d4ee96C68d4d769282e1fF10950Bc11",
+          "to": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+          "rm": 0.003264028,
+          "method": "0x6a0b4189",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x18ca06263a9117087b50976c639f647b2d1eff6b7fd1aca0b019f8a570eba582"
+        },
+        {
+          "tx": "0x18ca06263a9117087b50976c639f647b2d1eff6b7fd1aca0b019f8a570eba582",
+          "block": 20973771,
+          "timestamp": "2026-12-06T21:58:37+08:00",
           "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
           "to": "0xB2e97AC63d4ee96C68d4d769282e1fF10950Bc11",
-          "rm": 0.202259737,
-          "method": "0x2eb375ea",
+          "rm": 0.003264028,
+          "method": "0x6a0b4189",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x17ca92a4130a0428b16afc509673f979134befeb4d8e5743a9ab1722df7ba147"
+          "explorer": "https://browser.anubispace.org/tx/0x18ca06263a9117087b50976c639f647b2d1eff6b7fd1aca0b019f8a570eba582"
         },
         {
-          "tx": "0x7aa7978afbe92a682b470f0516c92d6db315c5427d76b61d10b4b6dd16243a20",
-          "block": 20946806,
-          "timestamp": "2026-12-06T14:22:23+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
+          "tx": "0xc7acd272a32a3a3a368f399ed0ac4b1df006641c87bdf6b9d9976e8ddf2280bd",
+          "block": 20973770,
+          "timestamp": "2026-12-06T21:58:36+08:00",
+          "from": "0x99a4A93A19f036b6F570313a6039d7d0B9CC44B3",
+          "to": "0x0000000000000000000000000000000000000000",
+          "rm": 2.383967429,
+          "method": "0x42966c68",
+          "type": "token_burning",
+          "explorer": "https://browser.anubispace.org/tx/0xc7acd272a32a3a3a368f399ed0ac4b1df006641c87bdf6b9d9976e8ddf2280bd"
+        },
+        {
+          "tx": "0xaa2fa34d45945f4f0b514855136d0fed0df272a7eb3d4e28029cb0f61d83b1fb",
+          "block": 20973769,
+          "timestamp": "2026-12-06T21:58:35+08:00",
+          "from": "0xfDCB10D45E857eC0690E2d97d9fEe6b8010E527D",
           "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.40431635,
-          "method": "0xdb7cee10",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x7aa7978afbe92a682b470f0516c92d6db315c5427d76b61d10b4b6dd16243a20"
-        },
-        {
-          "tx": "0xccc89429d8958eaee947cfdc5bd03f6796087f87a57d505f27e4fb985560bcb9",
-          "block": 20946805,
-          "timestamp": "2026-12-06T14:22:22+08:00",
-          "from": "0xFD3cB8567D92E20f44F6Eb56C5846807C958fd8a",
-          "to": "0xaA93473c9c6D86DB236A8c4EF059F012370f8D19",
-          "rm": 0.02133059,
-          "method": "0x5dca791a",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xccc89429d8958eaee947cfdc5bd03f6796087f87a57d505f27e4fb985560bcb9"
-        },
-        {
-          "tx": "0xccc89429d8958eaee947cfdc5bd03f6796087f87a57d505f27e4fb985560bcb9",
-          "block": 20946805,
-          "timestamp": "2026-12-06T14:22:22+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xFD3cB8567D92E20f44F6Eb56C5846807C958fd8a",
-          "rm": 0.02133059,
-          "method": "0x5dca791a",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xccc89429d8958eaee947cfdc5bd03f6796087f87a57d505f27e4fb985560bcb9"
-        },
-        {
-          "tx": "0xccc89429d8958eaee947cfdc5bd03f6796087f87a57d505f27e4fb985560bcb9",
-          "block": 20946805,
-          "timestamp": "2026-12-06T14:22:22+08:00",
-          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "rm": 0.02133059,
-          "method": "0x5dca791a",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xccc89429d8958eaee947cfdc5bd03f6796087f87a57d505f27e4fb985560bcb9"
-        },
-        {
-          "tx": "0x87b0af4851a6e59cbd1c2c587c28614884b5212c1b5fa861574ae22fdaf915c4",
-          "block": 20946804,
-          "timestamp": "2026-12-06T14:22:21+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.151873735,
-          "method": "0xd286f3cf",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x87b0af4851a6e59cbd1c2c587c28614884b5212c1b5fa861574ae22fdaf915c4"
-        },
-        {
-          "tx": "0x87b0af4851a6e59cbd1c2c587c28614884b5212c1b5fa861574ae22fdaf915c4",
-          "block": 20946804,
-          "timestamp": "2026-12-06T14:22:21+08:00",
-          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "rm": 0.151873735,
-          "method": "0xd286f3cf",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x87b0af4851a6e59cbd1c2c587c28614884b5212c1b5fa861574ae22fdaf915c4"
-        },
-        {
-          "tx": "0x655214c45c7b79b778ebda88165726b79144f0a0c1d89c096c04edef72f351b5",
-          "block": 20946803,
-          "timestamp": "2026-12-06T14:22:20+08:00",
-          "from": "0x0D94570E5cf7262608CC5d143c723469b1008280",
-          "to": "0x3858De307f74888ADaCA0F6836255AA67044c60B",
-          "rm": 10.150235543,
-          "method": "0xa9059cbb",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x655214c45c7b79b778ebda88165726b79144f0a0c1d89c096c04edef72f351b5"
-        },
-        {
-          "tx": "0x89b446847932acdf046d9a62db6ef35460f27f3c55cbbe58c05db3630358dfeb",
-          "block": 20946802,
-          "timestamp": "2026-12-06T14:22:19+08:00",
-          "from": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.005028524,
-          "method": "0xd286f3cf",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x89b446847932acdf046d9a62db6ef35460f27f3c55cbbe58c05db3630358dfeb"
-        },
-        {
-          "tx": "0x89b446847932acdf046d9a62db6ef35460f27f3c55cbbe58c05db3630358dfeb",
-          "block": 20946802,
-          "timestamp": "2026-12-06T14:22:19+08:00",
-          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
-          "rm": 0.005028524,
-          "method": "0xd286f3cf",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x89b446847932acdf046d9a62db6ef35460f27f3c55cbbe58c05db3630358dfeb"
-        },
-        {
-          "tx": "0x033606fa493ffd494f52f86d7f32605a1c93dacfaddb1c0f30c3223a66d1c88c",
-          "block": 20946801,
-          "timestamp": "2026-12-06T14:22:18+08:00",
-          "from": "0xE691522f79Cf30C82DAbDadebE04F2348690f351",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 1.201495629,
+          "rm": 1.14139434,
           "method": "0x4e71d92d",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x033606fa493ffd494f52f86d7f32605a1c93dacfaddb1c0f30c3223a66d1c88c"
+          "explorer": "https://browser.anubispace.org/tx/0xaa2fa34d45945f4f0b514855136d0fed0df272a7eb3d4e28029cb0f61d83b1fb"
         },
         {
-          "tx": "0x033606fa493ffd494f52f86d7f32605a1c93dacfaddb1c0f30c3223a66d1c88c",
-          "block": 20946801,
-          "timestamp": "2026-12-06T14:22:18+08:00",
+          "tx": "0xaa2fa34d45945f4f0b514855136d0fed0df272a7eb3d4e28029cb0f61d83b1fb",
+          "block": 20973769,
+          "timestamp": "2026-12-06T21:58:35+08:00",
           "from": "0x0000000000000000000000000000000000000000",
-          "to": "0xE691522f79Cf30C82DAbDadebE04F2348690f351",
-          "rm": 1.201495629,
+          "to": "0xfDCB10D45E857eC0690E2d97d9fEe6b8010E527D",
+          "rm": 1.14139434,
           "method": "0x4e71d92d",
           "type": "token_minting",
-          "explorer": "https://browser.anubispace.org/tx/0x033606fa493ffd494f52f86d7f32605a1c93dacfaddb1c0f30c3223a66d1c88c"
+          "explorer": "https://browser.anubispace.org/tx/0xaa2fa34d45945f4f0b514855136d0fed0df272a7eb3d4e28029cb0f61d83b1fb"
         },
         {
-          "tx": "0x1efbcd6a69d8c878bc5f50ac8e503ff8059b7ffa4e6e2ed4df9bb0ef263aa883",
-          "block": 20946801,
-          "timestamp": "2026-12-06T14:22:18+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.334143571,
-          "method": "0xdb7cee10",
+          "tx": "0x61a9be1dca035f6148bcbae73db68c2d86f7a0e2676e8a469f0cef6c1aece0f7",
+          "block": 20973766,
+          "timestamp": "2026-12-06T21:58:32+08:00",
+          "from": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
+          "to": "0x8348623aD56387F7b2242d1dde169dC16F40F7f4",
+          "rm": 1.857410327,
+          "method": "0xd9f0f7f5",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x1efbcd6a69d8c878bc5f50ac8e503ff8059b7ffa4e6e2ed4df9bb0ef263aa883"
+          "explorer": "https://browser.anubispace.org/tx/0x61a9be1dca035f6148bcbae73db68c2d86f7a0e2676e8a469f0cef6c1aece0f7"
         },
         {
-          "tx": "0xec921536a0282f6351d7e51ca58bfbeb01d71745946afcc73a81ca2165242289",
-          "block": 20946800,
-          "timestamp": "2026-12-06T14:22:17+08:00",
+          "tx": "0x61a9be1dca035f6148bcbae73db68c2d86f7a0e2676e8a469f0cef6c1aece0f7",
+          "block": 20973766,
+          "timestamp": "2026-12-06T21:58:32+08:00",
+          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
+          "to": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
+          "rm": 1.857410327,
+          "method": "0xd9f0f7f5",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x61a9be1dca035f6148bcbae73db68c2d86f7a0e2676e8a469f0cef6c1aece0f7"
+        },
+        {
+          "tx": "0x1df88e9477cabb4bb3573890ab9490487f301eb335ae4a3eb0507b56c4903019",
+          "block": 20973765,
+          "timestamp": "2026-12-06T21:58:31+08:00",
           "from": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
           "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.743334304,
+          "rm": 0.107859555,
           "method": "0xdb7cee10",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xec921536a0282f6351d7e51ca58bfbeb01d71745946afcc73a81ca2165242289"
+          "explorer": "https://browser.anubispace.org/tx/0x1df88e9477cabb4bb3573890ab9490487f301eb335ae4a3eb0507b56c4903019"
         },
         {
-          "tx": "0x190f5e2eba524aeaeec58af9a14574d6610b5ec3ba3d14729e93a65fbfd753a0",
-          "block": 20946799,
-          "timestamp": "2026-12-06T14:22:16+08:00",
-          "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0x03BE7d9731e3573413840Ab1e9b98267310F9e03",
-          "rm": 1.752487246,
-          "method": "0x42b071e3",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x190f5e2eba524aeaeec58af9a14574d6610b5ec3ba3d14729e93a65fbfd753a0"
-        },
-        {
-          "tx": "0xd1367e10b4ee5d48a1bdec6b910fa22a35e0a4c4a0dec8d336a5f7b88c2b61ae",
-          "block": 20946797,
-          "timestamp": "2026-12-06T14:22:14+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xA655A7d7291a856C6d00269a73b408f6EBFa0ac1",
-          "rm": 0.066201292,
-          "method": "0xd9f0f7f5",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd1367e10b4ee5d48a1bdec6b910fa22a35e0a4c4a0dec8d336a5f7b88c2b61ae"
-        },
-        {
-          "tx": "0xd1367e10b4ee5d48a1bdec6b910fa22a35e0a4c4a0dec8d336a5f7b88c2b61ae",
-          "block": 20946797,
-          "timestamp": "2026-12-06T14:22:14+08:00",
-          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "rm": 0.066201292,
-          "method": "0xd9f0f7f5",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd1367e10b4ee5d48a1bdec6b910fa22a35e0a4c4a0dec8d336a5f7b88c2b61ae"
-        },
-        {
-          "tx": "0xbbc86e99e1ac2eb38d81ea706eba18b8cd0e4736a8991d0e38f19b51a454d344",
-          "block": 20946793,
-          "timestamp": "2026-12-06T14:22:10+08:00",
-          "from": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "to": "0x4D901c60477d003997DEa36327051d7Fa4D5c726",
-          "rm": 0.973262097,
-          "method": "0x5c11d795",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xbbc86e99e1ac2eb38d81ea706eba18b8cd0e4736a8991d0e38f19b51a454d344"
-        },
-        {
-          "tx": "0x7294f29e5b788072f7f39bb3cc2059abf657c11023dd6d15f761f10f87f7cc14",
-          "block": 20946793,
-          "timestamp": "2026-12-06T14:22:10+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.007706193,
-          "method": "0xd286f3cf",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x7294f29e5b788072f7f39bb3cc2059abf657c11023dd6d15f761f10f87f7cc14"
-        },
-        {
-          "tx": "0x7294f29e5b788072f7f39bb3cc2059abf657c11023dd6d15f761f10f87f7cc14",
-          "block": 20946793,
-          "timestamp": "2026-12-06T14:22:10+08:00",
-          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "rm": 0.007706193,
-          "method": "0xd286f3cf",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x7294f29e5b788072f7f39bb3cc2059abf657c11023dd6d15f761f10f87f7cc14"
-        },
-        {
-          "tx": "0x6db851d6d5fd3442f9084e29128b1b3c6eba120d1ecb730eeadcb2e0a397f5f0",
-          "block": 20946791,
-          "timestamp": "2026-12-06T14:22:07+08:00",
-          "from": "0x84BAfF07E17E8d8563585beE533A92a193E1AfC5",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.055395968,
-          "method": "0xdb7cee10",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x6db851d6d5fd3442f9084e29128b1b3c6eba120d1ecb730eeadcb2e0a397f5f0"
-        },
-        {
-          "tx": "0xc0d2cd051f790c3e4d8fdaaa6dd51007e5d63ab86d6aae15dfab388ca7758c17",
-          "block": 20946791,
-          "timestamp": "2026-12-06T14:22:07+08:00",
+          "tx": "0x9595826333bb3c6021d8cc1538043b48e1d6c6e75a35fe3339aa67571106e83a",
+          "block": 20973764,
+          "timestamp": "2026-12-06T21:58:30+08:00",
           "from": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
-          "to": "0xBC2bD3BA48AcF9BFa028BD36fE9e3b3c706414a1",
-          "rm": 0.071644147,
+          "to": "0x19FAE3C06F88deF94454Dd1D6e4B3E5074E91f8c",
+          "rm": 0.011952439,
           "method": "0xd9f0f7f5",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xc0d2cd051f790c3e4d8fdaaa6dd51007e5d63ab86d6aae15dfab388ca7758c17"
+          "explorer": "https://browser.anubispace.org/tx/0x9595826333bb3c6021d8cc1538043b48e1d6c6e75a35fe3339aa67571106e83a"
         },
         {
-          "tx": "0xc0d2cd051f790c3e4d8fdaaa6dd51007e5d63ab86d6aae15dfab388ca7758c17",
-          "block": 20946791,
-          "timestamp": "2026-12-06T14:22:07+08:00",
+          "tx": "0x9595826333bb3c6021d8cc1538043b48e1d6c6e75a35fe3339aa67571106e83a",
+          "block": 20973764,
+          "timestamp": "2026-12-06T21:58:30+08:00",
           "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
           "to": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
-          "rm": 0.071644147,
+          "rm": 0.011952439,
           "method": "0xd9f0f7f5",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xc0d2cd051f790c3e4d8fdaaa6dd51007e5d63ab86d6aae15dfab388ca7758c17"
+          "explorer": "https://browser.anubispace.org/tx/0x9595826333bb3c6021d8cc1538043b48e1d6c6e75a35fe3339aa67571106e83a"
         },
         {
-          "tx": "0xfc3063a8de25a1fc3ed90319c5b6149f73b2491517cbb419aef358ec909919ab",
-          "block": 20946791,
-          "timestamp": "2026-12-06T14:22:07+08:00",
+          "tx": "0xf2706e985adbbd1943b2bd369258fca075b2b02b0fd362c3eea01bedbc5c953a",
+          "block": 20973760,
+          "timestamp": "2026-12-06T21:58:26+08:00",
+          "from": "0x485B6e908251eB35714991bc551f32b688099bEA",
+          "to": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+          "rm": 0.045992643,
+          "method": "0xa694fc3a",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0xf2706e985adbbd1943b2bd369258fca075b2b02b0fd362c3eea01bedbc5c953a"
+        },
+        {
+          "tx": "0x67b1d07b1b8ad21c1dad7d3901b4d64ccc3ecfee4ffcb729465ba3c4b85cafbe",
+          "block": 20973758,
+          "timestamp": "2026-12-06T21:58:24+08:00",
+          "from": "0x79FD8b4Ba26De755c3509D73cDFd31e38E8657b7",
+          "to": "0x11c35B4B7ed7Bf8111Ec144e453B7f993a70E8DA",
+          "rm": 3.764779552,
+          "method": "0xa9059cbb",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x67b1d07b1b8ad21c1dad7d3901b4d64ccc3ecfee4ffcb729465ba3c4b85cafbe"
+        },
+        {
+          "tx": "0x6d1888a9c0e32d513b891a1e10ba9da3f22f69e8114fc40705cf70223c8e7bdb",
+          "block": 20973757,
+          "timestamp": "2026-12-06T21:58:23+08:00",
           "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0x37207e5041D637ECA9d880214FEc03046CFcB61a",
-          "rm": 0.03782764,
+          "to": "0x664E6671dCEFe551BA601307745A3432823DA9F4",
+          "rm": 0.545949078,
           "method": "0x42b071e3",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xfc3063a8de25a1fc3ed90319c5b6149f73b2491517cbb419aef358ec909919ab"
+          "explorer": "https://browser.anubispace.org/tx/0x6d1888a9c0e32d513b891a1e10ba9da3f22f69e8114fc40705cf70223c8e7bdb"
         },
         {
-          "tx": "0xd4bb2e034b159d347e7cd617801af403d69a0325429148d06c21a3f5faf7bf7d",
-          "block": 20946790,
-          "timestamp": "2026-12-06T14:22:06+08:00",
+          "tx": "0xc056ec6528ffe7e75f3c62f98a22acea63fb3bb8aea8dac57b445277fa217dc6",
+          "block": 20973757,
+          "timestamp": "2026-12-06T21:58:23+08:00",
           "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0xa0176890B772fd8f485e25Ca359855EF26C1aE03",
-          "rm": 0.07286073,
-          "method": "0x0ad0b4d4",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd4bb2e034b159d347e7cd617801af403d69a0325429148d06c21a3f5faf7bf7d"
-        },
-        {
-          "tx": "0xd4bb2e034b159d347e7cd617801af403d69a0325429148d06c21a3f5faf7bf7d",
-          "block": 20946790,
-          "timestamp": "2026-12-06T14:22:06+08:00",
-          "from": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.072861173,
-          "method": "0x0ad0b4d4",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd4bb2e034b159d347e7cd617801af403d69a0325429148d06c21a3f5faf7bf7d"
-        },
-        {
-          "tx": "0x180c93e4a450dd94f4a3df68609290692c628d3dd53252d0af14513885742e19",
-          "block": 20946790,
-          "timestamp": "2026-12-06T14:22:06+08:00",
-          "from": "0xd55a52cC5FE41252FFc532ef54bdfbBbd3E4A694",
-          "to": "0x0144773D23Bdbd6d96c8Ea657C84Ead2f33B7fD7",
-          "rm": 0.057573872,
-          "method": "0x6028eb2f",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x180c93e4a450dd94f4a3df68609290692c628d3dd53252d0af14513885742e19"
-        },
-        {
-          "tx": "0x180c93e4a450dd94f4a3df68609290692c628d3dd53252d0af14513885742e19",
-          "block": 20946790,
-          "timestamp": "2026-12-06T14:22:06+08:00",
-          "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0xd55a52cC5FE41252FFc532ef54bdfbBbd3E4A694",
-          "rm": 0.057573872,
-          "method": "0x6028eb2f",
-          "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x180c93e4a450dd94f4a3df68609290692c628d3dd53252d0af14513885742e19"
-        },
-        {
-          "tx": "0xeafdd15b95b69035ae95a911f36be827d4f2ba62e34c861eb98bda16f0311b27",
-          "block": 20946790,
-          "timestamp": "2026-12-06T14:22:06+08:00",
-          "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0xe6B21470FE74828B0EF6414463457E618a037774",
-          "rm": 16.872316694,
+          "to": "0x59EB8ADcFd4539D3f8430266d86040dcce5b7eb3",
+          "rm": 0.635079852,
           "method": "0x42b071e3",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xeafdd15b95b69035ae95a911f36be827d4f2ba62e34c861eb98bda16f0311b27"
+          "explorer": "https://browser.anubispace.org/tx/0xc056ec6528ffe7e75f3c62f98a22acea63fb3bb8aea8dac57b445277fa217dc6"
         },
         {
-          "tx": "0xc7a631c3044afe51cbdf0bb26de1e8a240f5ada77e96de41dfea034eea1d0bfb",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
-          "from": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "tx": "0xa620798cc611a6918be0ba5b6e02829a4c5561ef850c4c69679984f340af77b9",
+          "block": 20973755,
+          "timestamp": "2026-12-06T21:58:21+08:00",
+          "from": "0xB2e97AC63d4ee96C68d4d769282e1fF10950Bc11",
           "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 4.577e-06,
-          "method": "0xd286f3cf",
+          "rm": 0.009460242,
+          "method": "0x2eb375ea",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xc7a631c3044afe51cbdf0bb26de1e8a240f5ada77e96de41dfea034eea1d0bfb"
+          "explorer": "https://browser.anubispace.org/tx/0xa620798cc611a6918be0ba5b6e02829a4c5561ef850c4c69679984f340af77b9"
         },
         {
-          "tx": "0xc7a631c3044afe51cbdf0bb26de1e8a240f5ada77e96de41dfea034eea1d0bfb",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
+          "tx": "0xa620798cc611a6918be0ba5b6e02829a4c5561ef850c4c69679984f340af77b9",
+          "block": 20973755,
+          "timestamp": "2026-12-06T21:58:21+08:00",
           "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
-          "rm": 4.577e-06,
-          "method": "0xd286f3cf",
+          "to": "0xB2e97AC63d4ee96C68d4d769282e1fF10950Bc11",
+          "rm": 0.009460242,
+          "method": "0x2eb375ea",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xc7a631c3044afe51cbdf0bb26de1e8a240f5ada77e96de41dfea034eea1d0bfb"
+          "explorer": "https://browser.anubispace.org/tx/0xa620798cc611a6918be0ba5b6e02829a4c5561ef850c4c69679984f340af77b9"
         },
         {
-          "tx": "0xd5029829a23cf9d39bd45e7d63b45649e195e4af2c2868291c8e230703b304fa",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
-          "from": "0x5d1D497B05c7FccA16372d902170b2c175b9e78B",
+          "tx": "0x73c82f3f28af67a1b13d5cc04fc617bf000bd7dc47d4c0208ce52ca2f1c9834b",
+          "block": 20973754,
+          "timestamp": "2026-12-06T21:58:20+08:00",
+          "from": "0x70825E54Cc479c929c85EE0E5F558f830fa169B6",
           "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "rm": 3.156785018,
+          "rm": 5.496362837,
           "method": "0x5c11d795",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd5029829a23cf9d39bd45e7d63b45649e195e4af2c2868291c8e230703b304fa"
+          "explorer": "https://browser.anubispace.org/tx/0x73c82f3f28af67a1b13d5cc04fc617bf000bd7dc47d4c0208ce52ca2f1c9834b"
         },
         {
-          "tx": "0xd5029829a23cf9d39bd45e7d63b45649e195e4af2c2868291c8e230703b304fa",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
+          "tx": "0x73c82f3f28af67a1b13d5cc04fc617bf000bd7dc47d4c0208ce52ca2f1c9834b",
+          "block": 20973754,
+          "timestamp": "2026-12-06T21:58:20+08:00",
           "from": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
           "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "rm": 0.235580971,
+          "rm": 0.404144326,
           "method": "0x5c11d795",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd5029829a23cf9d39bd45e7d63b45649e195e4af2c2868291c8e230703b304fa"
+          "explorer": "https://browser.anubispace.org/tx/0x73c82f3f28af67a1b13d5cc04fc617bf000bd7dc47d4c0208ce52ca2f1c9834b"
         },
         {
-          "tx": "0xd5029829a23cf9d39bd45e7d63b45649e195e4af2c2868291c8e230703b304fa",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
-          "from": "0x5d1D497B05c7FccA16372d902170b2c175b9e78B",
+          "tx": "0x73c82f3f28af67a1b13d5cc04fc617bf000bd7dc47d4c0208ce52ca2f1c9834b",
+          "block": 20973754,
+          "timestamp": "2026-12-06T21:58:20+08:00",
+          "from": "0x70825E54Cc479c929c85EE0E5F558f830fa169B6",
           "to": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
-          "rm": 1.554834411,
+          "rm": 2.586523687,
           "method": "0x5c11d795",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xd5029829a23cf9d39bd45e7d63b45649e195e4af2c2868291c8e230703b304fa"
+          "explorer": "https://browser.anubispace.org/tx/0x73c82f3f28af67a1b13d5cc04fc617bf000bd7dc47d4c0208ce52ca2f1c9834b"
         },
         {
-          "tx": "0xc7295ca9aaf500228fc7fa7fa400cd1fb304671200227a309220ecbb452d994c",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
-          "from": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
+          "tx": "0x358702b4f18bd7d12601c80eec9d06ceb1ebddf3f880d02b472e16732d60febe",
+          "block": 20973753,
+          "timestamp": "2026-12-06T21:58:19+08:00",
+          "from": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
           "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.450583887,
+          "rm": 1.008720239,
           "method": "0xd286f3cf",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xc7295ca9aaf500228fc7fa7fa400cd1fb304671200227a309220ecbb452d994c"
+          "explorer": "https://browser.anubispace.org/tx/0x358702b4f18bd7d12601c80eec9d06ceb1ebddf3f880d02b472e16732d60febe"
         },
         {
-          "tx": "0xc7295ca9aaf500228fc7fa7fa400cd1fb304671200227a309220ecbb452d994c",
-          "block": 20946788,
-          "timestamp": "2026-12-06T14:22:04+08:00",
+          "tx": "0x358702b4f18bd7d12601c80eec9d06ceb1ebddf3f880d02b472e16732d60febe",
+          "block": 20973753,
+          "timestamp": "2026-12-06T21:58:19+08:00",
           "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
-          "to": "0x99F715628b35E5b4FECEB26420543e3E704ad98b",
-          "rm": 0.450583887,
+          "to": "0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197",
+          "rm": 1.008720239,
           "method": "0xd286f3cf",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xc7295ca9aaf500228fc7fa7fa400cd1fb304671200227a309220ecbb452d994c"
+          "explorer": "https://browser.anubispace.org/tx/0x358702b4f18bd7d12601c80eec9d06ceb1ebddf3f880d02b472e16732d60febe"
         },
         {
-          "tx": "0x32c4f2bc971d2071facff8a6f6dac2517d08bdbed14accb07e9a6609598b3d97",
-          "block": 20946787,
-          "timestamp": "2026-12-06T14:22:03+08:00",
+          "tx": "0xf94a3daa2879ceac57fa7242484ed0b8acd1c76df8e91c1d36285fd9c31df3f0",
+          "block": 20973751,
+          "timestamp": "2026-12-06T21:58:17+08:00",
+          "from": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+          "to": "0xf9e1a3333d6E100F00C4423531D6f15B3D385b4C",
+          "rm": 2.0,
+          "method": "0x2e17de78",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0xf94a3daa2879ceac57fa7242484ed0b8acd1c76df8e91c1d36285fd9c31df3f0"
+        },
+        {
+          "tx": "0x8fa5fbc9136edb2a537ef02b7c95d61080d50b7d802f065b52627c0f5c74b76d",
+          "block": 20973751,
+          "timestamp": "2026-12-06T21:58:17+08:00",
+          "from": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
+          "rm": 0.021437717,
+          "method": "0xd286f3cf",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x8fa5fbc9136edb2a537ef02b7c95d61080d50b7d802f065b52627c0f5c74b76d"
+        },
+        {
+          "tx": "0x8fa5fbc9136edb2a537ef02b7c95d61080d50b7d802f065b52627c0f5c74b76d",
+          "block": 20973751,
+          "timestamp": "2026-12-06T21:58:17+08:00",
+          "from": "0xC63ec5fC5837cd93A08B040d7072772396E2DDdD",
+          "to": "0x734bE70B18D1785fdEBd71B58cEe68e328861C4e",
+          "rm": 0.021437717,
+          "method": "0xd286f3cf",
+          "type": "token_transfer",
+          "explorer": "https://browser.anubispace.org/tx/0x8fa5fbc9136edb2a537ef02b7c95d61080d50b7d802f065b52627c0f5c74b76d"
+        },
+        {
+          "tx": "0x345d6be7126a605eb51b1ef0dbb5adbf3217ada004d7303da7ac0919c508ea96",
+          "block": 20973751,
+          "timestamp": "2026-12-06T21:58:17+08:00",
           "from": "0xE691522f79Cf30C82DAbDadebE04F2348690f351",
           "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 2.009617507,
+          "rm": 2.545359125,
           "method": "0x4e71d92d",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x32c4f2bc971d2071facff8a6f6dac2517d08bdbed14accb07e9a6609598b3d97"
+          "explorer": "https://browser.anubispace.org/tx/0x345d6be7126a605eb51b1ef0dbb5adbf3217ada004d7303da7ac0919c508ea96"
         },
         {
-          "tx": "0x32c4f2bc971d2071facff8a6f6dac2517d08bdbed14accb07e9a6609598b3d97",
-          "block": 20946787,
-          "timestamp": "2026-12-06T14:22:03+08:00",
+          "tx": "0x345d6be7126a605eb51b1ef0dbb5adbf3217ada004d7303da7ac0919c508ea96",
+          "block": 20973751,
+          "timestamp": "2026-12-06T21:58:17+08:00",
           "from": "0x0000000000000000000000000000000000000000",
           "to": "0xE691522f79Cf30C82DAbDadebE04F2348690f351",
-          "rm": 2.009617507,
+          "rm": 2.545359125,
           "method": "0x4e71d92d",
           "type": "token_minting",
-          "explorer": "https://browser.anubispace.org/tx/0x32c4f2bc971d2071facff8a6f6dac2517d08bdbed14accb07e9a6609598b3d97"
+          "explorer": "https://browser.anubispace.org/tx/0x345d6be7126a605eb51b1ef0dbb5adbf3217ada004d7303da7ac0919c508ea96"
         },
         {
-          "tx": "0xfc15a201726528f45faa5f033d18943f26ab1c7b4587445aa4db5d391dc543c5",
-          "block": 20946786,
-          "timestamp": "2026-12-06T14:22:02+08:00",
+          "tx": "0x52824dbc95152ec188f27a6f288c296b1b20fed3f05f5f9285d737ac730aa52f",
+          "block": 20973746,
+          "timestamp": "2026-12-06T21:58:11+08:00",
           "from": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "to": "0x6D304a9Ea6ea749fABb8d5E118696A04df5d27A1",
-          "rm": 0.078415788,
-          "method": "0x0ad0b4d4",
+          "to": "0x59EB8ADcFd4539D3f8430266d86040dcce5b7eb3",
+          "rm": 0.981791881,
+          "method": "0x42b071e3",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xfc15a201726528f45faa5f033d18943f26ab1c7b4587445aa4db5d391dc543c5"
+          "explorer": "https://browser.anubispace.org/tx/0x52824dbc95152ec188f27a6f288c296b1b20fed3f05f5f9285d737ac730aa52f"
         },
         {
-          "tx": "0xfc15a201726528f45faa5f033d18943f26ab1c7b4587445aa4db5d391dc543c5",
-          "block": 20946786,
-          "timestamp": "2026-12-06T14:22:02+08:00",
-          "from": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "to": "0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd",
-          "rm": 0.078415863,
-          "method": "0x0ad0b4d4",
+          "tx": "0x2572db71623b91ff197830ae8036f1d2dcb52c8ad97058271aaf7a041c88a67a",
+          "block": 20973744,
+          "timestamp": "2026-12-06T21:58:09+08:00",
+          "from": "0xf387835EafcD21277e1678a8248928e8EB6ABf54",
+          "to": "0x52eAF5237522cd96cDa342C640571c34A7aA3740",
+          "rm": 9.250644039,
+          "method": "0xa694fc3a",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0xfc15a201726528f45faa5f033d18943f26ab1c7b4587445aa4db5d391dc543c5"
+          "explorer": "https://browser.anubispace.org/tx/0x2572db71623b91ff197830ae8036f1d2dcb52c8ad97058271aaf7a041c88a67a"
         },
         {
-          "tx": "0x4bd5b360cb5f4fd8e17179a0117df9c3a80fcc5d2f86253cffcc2d564640b71b",
-          "block": 20946786,
-          "timestamp": "2026-12-06T14:22:02+08:00",
-          "from": "0x2f127E7D47f23E83a4A2642975625eDB49aF9a22",
+          "tx": "0xd91457e3a13a76ee6583fe1d6807cacd431af5127664d079f7d5fe110c436486",
+          "block": 20973742,
+          "timestamp": "2026-12-06T21:58:07+08:00",
+          "from": "0xcD9939333DD87ED040b4F3e3C2b3dBE72EB48FAd",
           "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "rm": 0.128092645,
+          "rm": 2.198679171,
           "method": "0x5c11d795",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x4bd5b360cb5f4fd8e17179a0117df9c3a80fcc5d2f86253cffcc2d564640b71b"
+          "explorer": "https://browser.anubispace.org/tx/0xd91457e3a13a76ee6583fe1d6807cacd431af5127664d079f7d5fe110c436486"
         },
         {
-          "tx": "0x4bd5b360cb5f4fd8e17179a0117df9c3a80fcc5d2f86253cffcc2d564640b71b",
-          "block": 20946786,
-          "timestamp": "2026-12-06T14:22:02+08:00",
+          "tx": "0xd91457e3a13a76ee6583fe1d6807cacd431af5127664d079f7d5fe110c436486",
+          "block": 20973742,
+          "timestamp": "2026-12-06T21:58:07+08:00",
           "from": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
           "to": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-          "rm": 0.009559152,
+          "rm": 0.161667585,
           "method": "0x5c11d795",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x4bd5b360cb5f4fd8e17179a0117df9c3a80fcc5d2f86253cffcc2d564640b71b"
+          "explorer": "https://browser.anubispace.org/tx/0xd91457e3a13a76ee6583fe1d6807cacd431af5127664d079f7d5fe110c436486"
         },
         {
-          "tx": "0x4bd5b360cb5f4fd8e17179a0117df9c3a80fcc5d2f86253cffcc2d564640b71b",
-          "block": 20946786,
-          "timestamp": "2026-12-06T14:22:02+08:00",
-          "from": "0x2f127E7D47f23E83a4A2642975625eDB49aF9a22",
+          "tx": "0xd91457e3a13a76ee6583fe1d6807cacd431af5127664d079f7d5fe110c436486",
+          "block": 20973742,
+          "timestamp": "2026-12-06T21:58:07+08:00",
+          "from": "0xcD9939333DD87ED040b4F3e3C2b3dBE72EB48FAd",
           "to": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
-          "rm": 0.063090407,
+          "rm": 1.03467255,
           "method": "0x5c11d795",
           "type": "token_transfer",
-          "explorer": "https://browser.anubispace.org/tx/0x4bd5b360cb5f4fd8e17179a0117df9c3a80fcc5d2f86253cffcc2d564640b71b"
+          "explorer": "https://browser.anubispace.org/tx/0xd91457e3a13a76ee6583fe1d6807cacd431af5127664d079f7d5fe110c436486"
         }
       ],
       "note": "浏览器最近一页 50 笔 RM 转账，按本页金额排序；不是全网历史最大单。"
@@ -1280,21 +1280,21 @@
       "address": "0x0c52A0ac4c59b5144DB1E92755137138995d53Fd",
       "rank": 8,
       "rm": "212183.545133759",
-      "share_pct": 1.163698,
-      "observed_at": "2026-12-06T14:22:29+08:00",
+      "share_pct": 1.163416,
+      "observed_at": "2026-12-06T21:59:00+08:00",
       "source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D/holders"
     },
     "top50": {
       "source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D/holders",
       "token_source": "https://browser.anubispace.org/api/v2/tokens/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
-      "observed_at": "2026-12-06T14:22:29+08:00",
+      "observed_at": "2026-12-06T21:59:00+08:00",
       "token_symbol": "RM",
       "decimals": 9,
-      "holders_count": 703287,
-      "total_supply_rm": "18233560.87235374",
+      "holders_count": 703435,
+      "total_supply_rm": "18237978.123157196",
       "returned": 50,
       "requested": 50,
-      "note": "接口第一页返回 50 条。前若干名为协议/合约地址。持仓变化对照2026-12-06 06:00 上海时间快照。",
+      "note": "接口第一页返回 50 条。前若干名为协议/合约地址。持仓变化对照2026-12-06 14:00 上海时间快照。",
       "items": [
         {
           "rank": 1,
@@ -1310,10 +1310,10 @@
               "address": "0x73875cFeD67C7A5740770768FA310088fb733736"
             }
           ],
-          "rm": "10186065.924160436",
-          "share_pct": 55.864381,
-          "change_rm": "27499.759876383",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "10190439.294748813",
+          "share_pct": 55.87483,
+          "change_rm": "4373.370588377",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0xC63ec5fC5837cd93A08B040d7072772396E2DDdD"
         },
         {
@@ -1330,10 +1330,10 @@
               "address": "0x43FF7017A900E11D5680A57F4A1BF5Ffca737e1f"
             }
           ],
-          "rm": "2290501.217837695",
-          "share_pct": 12.562007,
-          "change_rm": "18008.303245001",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "2290269.801892015",
+          "share_pct": 12.557696,
+          "change_rm": "-231.41594568",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x7Dde640342b5A871a777AD726E74505D712D73f4"
         },
         {
@@ -1350,10 +1350,10 @@
               "address": "0x1dFd8084Cc20B3Bb06A8853800A6F9b556bD66Cc"
             }
           ],
-          "rm": "1433320.929692794",
-          "share_pct": 7.860894,
-          "change_rm": "6380.141243979",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "1432081.282753207",
+          "share_pct": 7.852193,
+          "change_rm": "-1239.646939587",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x52eAF5237522cd96cDa342C640571c34A7aA3740"
         },
         {
@@ -1365,10 +1365,10 @@
           "is_verified": false,
           "proxy_type": null,
           "implementations": [],
-          "rm": "1349138.398684846",
-          "share_pct": 7.399204,
-          "change_rm": "-263.267787623",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "1348654.217120567",
+          "share_pct": 7.394757,
+          "change_rm": "-484.181564279",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5"
         },
         {
@@ -1385,10 +1385,10 @@
               "address": "0x4a8440A089cD7B6407103bA012c69D1D78d235a7"
             }
           ],
-          "rm": "1309058.835465833",
-          "share_pct": 7.179392,
-          "change_rm": "-4423.157764385",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "1309993.743396819",
+          "share_pct": 7.182779,
+          "change_rm": "934.907930986",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0xf9A76fF9AAcA29deA56B57c21de0C0E31f36C4Cd"
         },
         {
@@ -1406,9 +1406,9 @@
             }
           ],
           "rm": "312093.213671405",
-          "share_pct": 1.711642,
+          "share_pct": 1.711227,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xB2a6a2f339d6bEA5B61f52471b171FAf64582b79"
         },
         {
@@ -1425,10 +1425,10 @@
               "address": "0x48C1B40f6e26DF93A04418086c2dDF70e2cE6B90"
             }
           ],
-          "rm": "251325.769146835",
-          "share_pct": 1.378369,
-          "change_rm": "7712.64398296",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "249839.98542051",
+          "share_pct": 1.369889,
+          "change_rm": "-1485.783726325",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x99F715628b35E5b4FECEB26420543e3E704ad98b"
         },
         {
@@ -1441,9 +1441,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "212183.545133759",
-          "share_pct": 1.163698,
-          "change_rm": "765.891817907",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "share_pct": 1.163416,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x0c52A0ac4c59b5144DB1E92755137138995d53Fd"
         },
         {
@@ -1460,10 +1460,10 @@
               "address": "0xDbB47e1C6772602C259b5538C9f0419332b282A1"
             }
           ],
-          "rm": "119577.89746015",
-          "share_pct": 0.655812,
-          "change_rm": "531.012459049",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "117796.424924329",
+          "share_pct": 0.645885,
+          "change_rm": "-1781.472535821",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0xD17a46FfCC08E430874a059626e15fe4D02e15bb"
         },
         {
@@ -1480,10 +1480,10 @@
               "address": "0x48C1B40f6e26DF93A04418086c2dDF70e2cE6B90"
             }
           ],
-          "rm": "83755.008100043",
-          "share_pct": 0.459345,
-          "change_rm": "2268.263213029",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "83156.594040024",
+          "share_pct": 0.455953,
+          "change_rm": "-598.414060019",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x726CD25cd37fCD2D0dcf9Fa56059CCb542f80197"
         },
         {
@@ -1500,10 +1500,10 @@
               "address": "0x50762440E7afb4F586c1ff94BeFbb485f651e4Dc"
             }
           ],
-          "rm": "11512.194286219",
-          "share_pct": 0.063137,
-          "change_rm": "127.216257502",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "11506.85184012",
+          "share_pct": 0.063093,
+          "change_rm": "-5.342446099",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0xabFe1C8b66D64Bc96645b5811aD1d2636b4473E7"
         },
         {
@@ -1516,9 +1516,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "8320",
-          "share_pct": 0.04563,
+          "share_pct": 0.045619,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x497fAa62aa7fe797BF7bcCa54dc364e1105EA679"
         },
         {
@@ -1535,10 +1535,10 @@
               "address": "0x48C1B40f6e26DF93A04418086c2dDF70e2cE6B90"
             }
           ],
-          "rm": "7340.070037212",
-          "share_pct": 0.040256,
-          "change_rm": "423.078967224",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "7201.928156806",
+          "share_pct": 0.039489,
+          "change_rm": "-138.141880406",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x84BAfF07E17E8d8563585beE533A92a193E1AfC5"
         },
         {
@@ -1551,9 +1551,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "6920",
-          "share_pct": 0.037952,
+          "share_pct": 0.037943,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x63e3d7A08A6B50f7c3A072807cE645ea6F04b268"
         },
         {
@@ -1571,9 +1571,9 @@
             }
           ],
           "rm": "6025.161522216",
-          "share_pct": 0.033044,
+          "share_pct": 0.033036,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x41Cf51d62fe08D1Df227c6E5a741025c46906fd7"
         },
         {
@@ -1586,9 +1586,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "4737.17820739",
-          "share_pct": 0.025981,
+          "share_pct": 0.025974,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x8eBD2EC7b9540554269Bb146F8A35082DAdf7C7f"
         },
         {
@@ -1601,9 +1601,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "4024.548",
-          "share_pct": 0.022072,
+          "share_pct": 0.022067,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x4a8bb165a3f760fcAA9540100e52aC6Efa80EB66"
         },
         {
@@ -1616,9 +1616,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "3908.001104939",
-          "share_pct": 0.021433,
+          "share_pct": 0.021428,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xFddF9063f7c36D6F1585AFf458FbF60273F9da60"
         },
         {
@@ -1631,9 +1631,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "3659.9",
-          "share_pct": 0.020072,
+          "share_pct": 0.020067,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xfe4428f3d58B7206E6609bEC111633FFcF0C6f14"
         },
         {
@@ -1646,9 +1646,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "3600.077882524",
-          "share_pct": 0.019744,
-          "change_rm": "1100",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "share_pct": 0.019739,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x5ACd1bd600593808da7a8e1eF56F26988B7788bD"
         },
         {
@@ -1661,9 +1661,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "3261.156314201",
-          "share_pct": 0.017885,
+          "share_pct": 0.017881,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x2EbaD6Df88cb1Ee560d9751Fd3E60ED8b57e7A0A"
         },
         {
@@ -1676,9 +1676,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "3258.16877804",
-          "share_pct": 0.017869,
-          "change_rm": "-0.1",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "share_pct": 0.017865,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xCccf4e2d35F45741B2A815ea5A619Fdc4c78FAf3"
         },
         {
@@ -1691,28 +1691,13 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "2988.7965",
-          "share_pct": 0.016392,
+          "share_pct": 0.016388,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x58bc06AA3De155E9eE7d4DD73C6d3Dd37E7F9Ebd"
         },
         {
           "rank": 24,
-          "address": "0x4ceEC8Ac0b39C105Bb72014C372c024dC295Fc01",
-          "is_contract": false,
-          "kind": "普通地址",
-          "name": null,
-          "is_verified": false,
-          "proxy_type": null,
-          "implementations": [],
-          "rm": "2937.072091339",
-          "share_pct": 0.016108,
-          "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
-          "explorer": "https://browser.anubispace.org/address/0x4ceEC8Ac0b39C105Bb72014C372c024dC295Fc01"
-        },
-        {
-          "rank": 25,
           "address": "0x996a7bF377269008bf2955e96cC7aB8C92c21F45",
           "is_contract": false,
           "kind": "普通地址",
@@ -1721,13 +1706,13 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "2852",
-          "share_pct": 0.015641,
+          "share_pct": 0.015638,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x996a7bF377269008bf2955e96cC7aB8C92c21F45"
         },
         {
-          "rank": 26,
+          "rank": 25,
           "address": "0xAacb12360c3798060D567FB1aa94BB696e7AB301",
           "is_contract": false,
           "kind": "普通地址",
@@ -1736,13 +1721,13 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "2653.605250691",
-          "share_pct": 0.014553,
+          "share_pct": 0.01455,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xAacb12360c3798060D567FB1aa94BB696e7AB301"
         },
         {
-          "rank": 27,
+          "rank": 26,
           "address": "0x314B9a90804ec9AE6CC010c6b8E5d2FFd01487aA",
           "is_contract": false,
           "kind": "普通地址",
@@ -1750,14 +1735,14 @@
           "is_verified": false,
           "proxy_type": null,
           "implementations": [],
-          "rm": "2177.307078711",
-          "share_pct": 0.011941,
-          "change_rm": "34.119295959",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "rm": "2412.672197244",
+          "share_pct": 0.013229,
+          "change_rm": "235.365118533",
+          "change_status": "较 2026-12-06 14:00 快照",
           "explorer": "https://browser.anubispace.org/address/0x314B9a90804ec9AE6CC010c6b8E5d2FFd01487aA"
         },
         {
-          "rank": 28,
+          "rank": 27,
           "address": "0xDE6eEa873330007be6b209b6B39328227964a4e5",
           "is_contract": false,
           "kind": "普通地址",
@@ -1766,13 +1751,13 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "2003.260782807",
-          "share_pct": 0.010987,
+          "share_pct": 0.010984,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xDE6eEa873330007be6b209b6B39328227964a4e5"
         },
         {
-          "rank": 29,
+          "rank": 28,
           "address": "0xc3cB96d61a63834f37281150b1cd0A60142DB3E0",
           "is_contract": false,
           "kind": "普通地址",
@@ -1781,10 +1766,30 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "2000",
-          "share_pct": 0.010969,
+          "share_pct": 0.010966,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xc3cB96d61a63834f37281150b1cd0A60142DB3E0"
+        },
+        {
+          "rank": 29,
+          "address": "0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26",
+          "is_contract": true,
+          "kind": "合约",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": "eip1967",
+          "implementations": [
+            {
+              "name": null,
+              "address": "0xF1EF3A062Af42C63fB1b56cF65C18863759C208b"
+            }
+          ],
+          "rm": "1890.105059312",
+          "share_pct": 0.010364,
+          "change_rm": null,
+          "change_status": "累计持仓变化未获取到",
+          "explorer": "https://browser.anubispace.org/address/0xBb68fC8ebdE52CB339eF035755a94c1693Da4B26"
         },
         {
           "rank": 30,
@@ -1796,9 +1801,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1843.789660622",
-          "share_pct": 0.010112,
+          "share_pct": 0.01011,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xBE41aB4419B79324A83A7B3aCe210E069a17c54A"
         },
         {
@@ -1811,9 +1816,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1810.000011861",
-          "share_pct": 0.009927,
+          "share_pct": 0.009924,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x147365B591d741D5E08ffF21EF509f0EFA042d24"
         },
         {
@@ -1826,9 +1831,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1510.9",
-          "share_pct": 0.008286,
+          "share_pct": 0.008284,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x6bF835d3635Fc9a747991a8c9CF1be316e47B0b7"
         },
         {
@@ -1841,9 +1846,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1436.447095378",
-          "share_pct": 0.007878,
+          "share_pct": 0.007876,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x3DCA5d6B47322B0587CC08fCD7BddCDAB09d616D"
         },
         {
@@ -1856,9 +1861,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1408.629221156",
-          "share_pct": 0.007725,
+          "share_pct": 0.007724,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xfa25761C7f4E7fA4C2f30f2aa405c93bdf48C88d"
         },
         {
@@ -1871,9 +1876,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1388.533290787",
-          "share_pct": 0.007615,
+          "share_pct": 0.007613,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xe4600C7b39A79eC8ad6f042555d442dF56b57133"
         },
         {
@@ -1886,9 +1891,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1375",
-          "share_pct": 0.007541,
+          "share_pct": 0.007539,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x7aFA26b952Ca6392A9381081568d75E42fc36945"
         },
         {
@@ -1901,9 +1906,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1344.2649",
-          "share_pct": 0.007372,
+          "share_pct": 0.007371,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x799731ed3c49A1ff71aB1225b93C6a3422dc8fFA"
         },
         {
@@ -1916,9 +1921,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1322.188943457",
-          "share_pct": 0.007251,
-          "change_rm": "-299.14",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "share_pct": 0.00725,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x5cCFADA84A7c45Adc68cA13C533282C97136871b"
         },
         {
@@ -1931,9 +1936,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1225.372882042",
-          "share_pct": 0.00672,
+          "share_pct": 0.006719,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x62F72B1Ff27Ac2E69F37c5033D12193C744741c0"
         },
         {
@@ -1951,9 +1956,9 @@
             }
           ],
           "rm": "1188.880839207",
-          "share_pct": 0.00652,
+          "share_pct": 0.006519,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x2e045E1380f5F5b6E7550328910A7377c9FcE59D"
         },
         {
@@ -1966,28 +1971,13 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1176.94",
-          "share_pct": 0.006455,
+          "share_pct": 0.006453,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x4FcD6776CFE697C99AfC91725C84964bc7F6C726"
         },
         {
           "rank": 42,
-          "address": "0x6e514546B2db4913d10908805C20A7C0E4576450",
-          "is_contract": false,
-          "kind": "普通地址",
-          "name": null,
-          "is_verified": false,
-          "proxy_type": null,
-          "implementations": [],
-          "rm": "1169.977489181",
-          "share_pct": 0.006417,
-          "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
-          "explorer": "https://browser.anubispace.org/address/0x6e514546B2db4913d10908805C20A7C0E4576450"
-        },
-        {
-          "rank": 43,
           "address": "0x6f4F3A21AB83194396807B8D65B76D079B11B150",
           "is_contract": false,
           "kind": "普通地址",
@@ -1996,13 +1986,13 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1165.957525954",
-          "share_pct": 0.006395,
+          "share_pct": 0.006393,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x6f4F3A21AB83194396807B8D65B76D079B11B150"
         },
         {
-          "rank": 44,
+          "rank": 43,
           "address": "0x8B8Be6117D4173d0C6bE653F7Ef03bF5934c513C",
           "is_contract": true,
           "kind": "合约",
@@ -2016,13 +2006,13 @@
             }
           ],
           "rm": "1110.477559482",
-          "share_pct": 0.00609,
+          "share_pct": 0.006089,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x8B8Be6117D4173d0C6bE653F7Ef03bF5934c513C"
         },
         {
-          "rank": 45,
+          "rank": 44,
           "address": "0x6aC31AA4B5E5B17eefd1Cf8d2558072a11223c4d",
           "is_contract": false,
           "kind": "普通地址",
@@ -2031,10 +2021,25 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1072.144496721",
-          "share_pct": 0.00588,
+          "share_pct": 0.005879,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x6aC31AA4B5E5B17eefd1Cf8d2558072a11223c4d"
+        },
+        {
+          "rank": 45,
+          "address": "0x6e514546B2db4913d10908805C20A7C0E4576450",
+          "is_contract": false,
+          "kind": "普通地址",
+          "name": null,
+          "is_verified": false,
+          "proxy_type": null,
+          "implementations": [],
+          "rm": "1043.977489181",
+          "share_pct": 0.005724,
+          "change_rm": "-126",
+          "change_status": "较 2026-12-06 14:00 快照",
+          "explorer": "https://browser.anubispace.org/address/0x6e514546B2db4913d10908805C20A7C0E4576450"
         },
         {
           "rank": 46,
@@ -2046,9 +2051,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1007.407927769",
-          "share_pct": 0.005525,
-          "change_rm": "-300",
-          "change_status": "较 2026-12-06 06:00 快照",
+          "share_pct": 0.005524,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xb6Fea04226cE3b0738Da474F5E94CFfDF8114035"
         },
         {
@@ -2061,9 +2066,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "1001.995336269",
-          "share_pct": 0.005495,
+          "share_pct": 0.005494,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x131da310Bfee57B22496658320f999fC88002571"
         },
         {
@@ -2076,9 +2081,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "976.909948858",
-          "share_pct": 0.005358,
+          "share_pct": 0.005356,
           "change_rm": "0",
-          "change_status": "较 2026-12-06 06:00 快照无变化",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0x44dcE7e33faD57A880CC07BCe0B8CEfe21EBaDEE"
         },
         {
@@ -2091,9 +2096,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "937.314493176",
-          "share_pct": 0.005141,
-          "change_rm": null,
-          "change_status": "累计持仓变化未获取到",
+          "share_pct": 0.005139,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xB582E3e663334e5a70322B23FB8972F5dB0105b2"
         },
         {
@@ -2106,9 +2111,9 @@
           "proxy_type": null,
           "implementations": [],
           "rm": "908.671527109",
-          "share_pct": 0.004984,
-          "change_rm": null,
-          "change_status": "累计持仓变化未获取到",
+          "share_pct": 0.004982,
+          "change_rm": "0",
+          "change_status": "较 2026-12-06 14:00 快照无变化",
           "explorer": "https://browser.anubispace.org/address/0xfa7EA707f8e8676BA2309e400E7F5E541549AAd9"
         }
       ]
@@ -2117,11 +2122,11 @@
   "network": {
     "gas": {
       "kind": "实时快照",
-      "observed_at": "2026-12-06T14:21:23+08:00",
-      "slow_gwei": 12.07,
-      "average_gwei": 12.29,
-      "fast_gwei": 15.33,
-      "utilization_pct": 4.81983858,
+      "observed_at": "2026-12-06T21:58:17+08:00",
+      "slow_gwei": 12.34,
+      "average_gwei": 13.97,
+      "fast_gwei": 16.1,
+      "utilization_pct": 3.19890478,
       "gas_used_today": 476590949822,
       "source": "https://browser.anubispace.org/api/v2/stats",
       "usd_fee_label": {
@@ -2130,15 +2135,15 @@
       }
     },
     "height": {
-      "rpc": 20946757,
-      "observed_at": "2026-12-06T14:21:34+08:00",
+      "rpc": 20973757,
+      "observed_at": "2026-12-06T21:58:23+08:00",
       "rpc_url": "https://rpc.anubispace.org",
       "chain_id": 6714,
-      "block_timestamp": "2026-12-06T14:21:33+08:00",
-      "api_height": 20941061,
-      "api_height_at": "2026-12-06T14:21:23+08:00"
+      "block_timestamp": "2026-12-06T21:58:23+08:00",
+      "api_height": 20969406,
+      "api_height_at": "2026-12-06T21:58:17+08:00"
     },
-    "average_block_time_ms": 1010.0,
+    "average_block_time_ms": 1020.0,
     "official_tps": {
       "value": null,
       "status": "未获取到",
@@ -2152,25 +2157,25 @@
         "note": "transactions_today 可能对应上一完整日，见浏览器日线图。"
       }
     ],
-    "total_addresses": 31734089,
-    "total_transactions": 254593534,
+    "total_addresses": 31737976,
+    "total_transactions": 254921864,
     "net_peer_count": 50,
     "peer_count_note": "只是该 RPC 对等连接数，不是验证者数",
     "latest_stats": {
       "source": "https://browser.anubispace.org/api/v2/stats",
-      "observed_at": "2026-12-06T14:21:23+08:00",
-      "gas_price_updated_at_api": "2026-12-06T06:21:22.198918Z",
+      "observed_at": "2026-12-06T21:58:17+08:00",
+      "gas_price_updated_at_api": "2026-12-06T13:58:03.187002Z",
       "gas": {
-        "slow_gwei": 12.07,
-        "average_gwei": 12.29,
-        "fast_gwei": 15.33,
-        "utilization_pct": 4.81983858
+        "slow_gwei": 12.34,
+        "average_gwei": 13.97,
+        "fast_gwei": 16.1,
+        "utilization_pct": 3.19890478
       },
-      "height": 20941061,
-      "average_block_time_ms": 1010.0,
+      "height": 20969406,
+      "average_block_time_ms": 1020.0,
       "transactions_today": 1372649,
-      "total_transactions": 254593534,
-      "total_addresses": 31734089,
+      "total_transactions": 254921864,
+      "total_addresses": 31737976,
       "tvl_field": null
     }
   },
@@ -2178,38 +2183,38 @@
     "source": "本轮主价来自链上 getReserves 与 GeckoTerminal；Ave.ai 页面本轮未重抓。",
     "kind": "实时快照",
     "main_snapshot": {
-      "onchain_implied_usdt_per_rm": 27.810603170063008,
-      "onchain_at": "2026-12-06T14:21:36+08:00",
+      "onchain_implied_usdt_per_rm": 27.831537197463955,
+      "onchain_at": "2026-12-06T21:58:20+08:00",
       "onchain_source": "https://rpc.anubispace.org getReserves 交易对 0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
-      "geckoterminal_usdt_per_rm": 27.8104424245,
-      "geckoterminal_usd_per_rm": 27.7527640567851,
-      "geckoterminal_usdt_usd": 0.994953402416321,
-      "geckoterminal_at": "2026-12-06T14:21:24+08:00",
+      "geckoterminal_usdt_per_rm": 27.8327711718,
+      "geckoterminal_usd_per_rm": 27.8150639820305,
+      "geckoterminal_usdt_usd": 1.00240467097274,
+      "geckoterminal_at": "2026-12-06T21:58:17+08:00",
       "geckoterminal_source": "https://api.geckoterminal.com/api/v2/networks/anubis/pools/0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5?include=base_token,quote_token,dex"
     },
-    "price_usd": 27.810603170063008,
-    "change_24h_pct": -0.0014,
-    "change_24h_note": "2026-12-05 14:00:00 收盘 27.893868830684795 → 2026-12-06 14:00:00 收盘 27.893464876160998，公式 (C今-C对照)/C对照",
+    "price_usd": 27.831537197463955,
+    "change_24h_pct": -0.4531,
+    "change_24h_note": "2026-12-05 21:00:00 收盘 27.874625524461397 → 2026-12-06 21:00:00 收盘 27.7483383582386，公式 (C今-C对照)/C对照",
     "change_7d_pct_page": {
       "value": null,
       "status": "未获取到",
       "reason": "Ave 页面本轮未重抓"
     },
-    "change_7d_pct_derived": 0.2126,
-    "change_7d_basis": "2026-11-29 14:00:00 收盘 27.834301121741298 → 2026-12-06 14:00:00 收盘 27.893464876160998，公式 (C今-C对照)/C对照",
+    "change_7d_pct_derived": -0.3185,
+    "change_7d_basis": "2026-11-29 21:00:00 收盘 27.8369866064327 → 2026-12-06 21:00:00 收盘 27.7483383582386，公式 (C今-C对照)/C对照",
     "change_30d_pct_page": {
       "value": null,
       "status": "未获取到",
       "reason": "Ave 页面本轮未重抓"
     },
-    "change_30d_pct_derived": -11.049,
-    "change_30d_basis": "GeckoTerminal 日线 2026-11-06 收盘 31.358228299793897 → 2026-12-06 收盘 27.893464876160998",
-    "pool_implied_price_usdt_per_rm": 27.810603170063008,
-    "pool_implied_at": "2026-12-06T14:21:36+08:00",
+    "change_30d_pct_derived": -11.5118,
+    "change_30d_basis": "GeckoTerminal 日线 2026-11-06 收盘 31.358228299793897 → 2026-12-06 收盘 27.7483383582386",
+    "pool_implied_price_usdt_per_rm": 27.831537197463955,
+    "pool_implied_at": "2026-12-06T21:58:20+08:00",
     "pool_implied_note": "公式=USDT储备/RM储备（getReserves）。",
     "mcap_usd_display": null,
     "fdv_usd_display": null,
-    "holders_display": "703287",
+    "holders_display": "703435",
     "audit_holders_display": {
       "value": {
         "value": {
@@ -2218,7 +2223,12 @@
               "value": {
                 "value": {
                   "value": {
-                    "value": "688.5K",
+                    "value": {
+                      "value": "688.5K",
+                      "status": "沿用",
+                      "fallback": true,
+                      "note": "Ave AUDIT 本轮未重抓"
+                    },
                     "status": "沿用",
                     "fallback": true,
                     "note": "Ave AUDIT 本轮未重抓"
@@ -2251,16 +2261,16 @@
       "fallback": true,
       "note": "Ave AUDIT 本轮未重抓"
     },
-    "liquidity_usd_display": 74660830.6099,
-    "volume_24h_usd": 1169843.87445251,
+    "liquidity_usd_display": 75256078.5606,
+    "volume_24h_usd": 937496.538167909,
     "buy_24h": null,
     "sell_24h": null,
     "net_vol_usd_end": 5930,
     "net_vol_note": "过程中见过 +3110、-6930，该值在跳动",
     "ath_usd_1d_chart": 32.835,
-    "token_info_total_supply_display": "18233560.87235374",
+    "token_info_total_supply_display": "18237978.123157196",
     "audit_total_supply_display": "17.21M",
-    "explorer_total_supply": "18233560.87235374",
+    "explorer_total_supply": "18237978.123157196",
     "supply_note": "三处不一致，原样保留",
     "created_at": "2026-06-16 01:45:12",
     "turnover_pct": 1.53,
@@ -2302,7 +2312,7 @@
       "timezone": "UTC+8",
       "source": "https://api.geckoterminal.com/api/v2/networks/anubis/pools/0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5/ohlcv/day?aggregate=1&limit=60&currency=token",
       "note": "GeckoTerminal 日线，UTC 0 点开盘（上海时间 08:00）。11-29 当日未走完。Ave TradingView 图例本轮未重新抄录。",
-      "fetched_at": "2026-12-06T14:21:25+08:00",
+      "fetched_at": "2026-12-06T21:58:18+08:00",
       "candles": [
         {
           "date": "2026-10-08",
@@ -2959,10 +2969,10 @@
           "time_utc8": "2026-12-06 08:00:00 UTC+8",
           "date_source": "geckoterminal_ohlcv_day",
           "o": 27.8756949601972,
-          "h": 27.901966440417898,
-          "l": 27.7101106521333,
-          "c": 27.893464876160998,
-          "vol": 204130.688276
+          "h": 27.918781725888298,
+          "l": 27.599999999999998,
+          "c": 27.7483383582386,
+          "vol": 469297.9779509999
         }
       ]
     },
@@ -2970,30 +2980,12 @@
       "interval": "4h",
       "timezone": "UTC+8",
       "source": "https://api.geckoterminal.com/api/v2/networks/anubis/pools/0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5/ohlcv/hour?aggregate=4&limit=200&currency=token",
-      "fetched_at": "2026-12-06T14:21:25+08:00",
+      "fetched_at": "2026-12-06T21:58:18+08:00",
       "candles": [
-        {
-          "time_unix": 1793664000,
-          "time_utc8": "2026-11-03 08:00:00 UTC+8",
-          "o": 31.131429149878095,
-          "h": 31.365715728812695,
-          "l": 30.982201713909,
-          "c": 31.146045221538497,
-          "vol": 1481344.2616019999
-        },
-        {
-          "time_unix": 1793678400,
-          "time_utc8": "2026-11-03 12:00:00 UTC+8",
-          "o": 31.146045221538497,
-          "h": 31.3677047472696,
-          "l": 30.957114456120397,
-          "c": 31.1376955673759,
-          "vol": 3052761.019056
-        },
         {
           "time_unix": 1793692800,
           "time_utc8": "2026-11-03 16:00:00 UTC+8",
-          "o": 31.1376955673759,
+          "o": 31.325266395537696,
           "h": 31.3725490196078,
           "l": 30.8677926616191,
           "c": 31.143839677666897,
@@ -4767,10 +4759,28 @@
           "time_unix": 1796529600,
           "time_utc8": "2026-12-06 12:00:00 UTC+8",
           "o": 27.892663247334898,
-          "h": 27.901966440417898,
+          "h": 27.906976744186,
           "l": 27.721974417469696,
-          "c": 27.893464876160998,
-          "vol": 68236.553859
+          "c": 27.7298773337341,
+          "vol": 122827.771642
+        },
+        {
+          "time_unix": 1796544000,
+          "time_utc8": "2026-12-06 16:00:00 UTC+8",
+          "o": 27.7298773337341,
+          "h": 27.915717049314196,
+          "l": 27.599999999999998,
+          "c": 27.7452025243409,
+          "vol": 146156.53463199997
+        },
+        {
+          "time_unix": 1796558400,
+          "time_utc8": "2026-12-06 20:00:00 UTC+8",
+          "o": 27.7452025243409,
+          "h": 27.918781725888298,
+          "l": 27.735368956743,
+          "c": 27.7483383582386,
+          "vol": 64419.53726
         }
       ],
       "candle_count": 200
@@ -4787,7 +4797,7 @@
       "source_url": "https://www.geckoterminal.com/anubis/pools/0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5",
       "api_url": "https://api.geckoterminal.com/api/v2/networks/anubis/pools/0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5/ohlcv/hour?aggregate=1&limit=1000&currency=token",
       "source_label": "GeckoTerminal OHLCV（currency=token，计价为池内 Bridged USDT）。Ave/ccwlsc kline_v2 本轮返回 403，未使用下午 Ave 旧K线。",
-      "fetched_at": "2026-12-06T14:21:24+08:00",
+      "fetched_at": "2026-12-06T21:58:17+08:00",
       "pair": "0x8CBaBF4E076baAad295fD32b3249E7F9D812B9c5",
       "token": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
       "candle_count": 1000,
@@ -4800,92 +4810,29 @@
         }
       ],
       "consecutive_latest_run": {
-        "count": 450,
+        "count": 457,
         "from_utc8": "2026-11-17 21:00:00 UTC+8",
-        "to_utc8": "2026-12-06 14:00:00 UTC+8",
+        "to_utc8": "2026-12-06 21:00:00 UTC+8",
         "note": "Latest uninterrupted 1h sequence."
       },
       "chart_window_note": "页面默认展示最近 72 根小时线。",
       "chart_window_bars": 72,
       "price_latest": {
         "kind": "当前小时未走完",
-        "time_utc8": "2026-12-06 14:00:00 UTC+8",
-        "close_usdt": 27.893464876160998,
-        "close_usd": 27.893464876160998,
+        "time_utc8": "2026-12-06 21:00:00 UTC+8",
+        "close_usdt": 27.7483383582386,
+        "close_usd": 27.7483383582386,
         "unit": "USDT per RM (GeckoTerminal currency=token)",
-        "change_24h_pct_derived": -0.0014,
-        "change_24h_basis": "2026-12-05 14:00:00 收盘 27.893868830684795 → 2026-12-06 14:00:00 收盘 27.893464876160998，公式 (C今-C对照)/C对照",
-        "change_7d_pct_derived": 0.2126,
-        "change_7d_basis": "2026-11-29 14:00:00 收盘 27.834301121741298 → 2026-12-06 14:00:00 收盘 27.893464876160998，公式 (C今-C对照)/C对照"
+        "change_24h_pct_derived": -0.4531,
+        "change_24h_basis": "2026-12-05 21:00:00 收盘 27.874625524461397 → 2026-12-06 21:00:00 收盘 27.7483383582386，公式 (C今-C对照)/C对照",
+        "change_7d_pct_derived": -0.3185,
+        "change_7d_basis": "2026-11-29 21:00:00 收盘 27.8369866064327 → 2026-12-06 21:00:00 收盘 27.7483383582386，公式 (C今-C对照)/C对照"
       },
       "candles": [
         {
-          "time_unix": 1792936800,
-          "time_utc8": "2026-10-25 22:00:00 UTC+8",
-          "o": 31.266082629349295,
-          "h": 31.281017867142296,
-          "l": 30.9739655973966,
-          "c": 31.269273532686796,
-          "vol": 412847.687308
-        },
-        {
-          "time_unix": 1792940400,
-          "time_utc8": "2026-10-25 23:00:00 UTC+8",
-          "o": 31.269273532686796,
-          "h": 31.289257693178495,
-          "l": 31.0756830750517,
-          "c": 31.272844528294893,
-          "vol": 314204.669855
-        },
-        {
-          "time_unix": 1792944000,
-          "time_utc8": "2026-10-26 00:00:00 UTC+8",
-          "o": 31.272844528294893,
-          "h": 31.2984721815336,
-          "l": 31.073112211276896,
-          "c": 31.0884385106383,
-          "vol": 276460.950423
-        },
-        {
-          "time_unix": 1792947600,
-          "time_utc8": "2026-10-26 01:00:00 UTC+8",
-          "o": 31.0884385106383,
-          "h": 31.306627267845496,
-          "l": 31.0821106261803,
-          "c": 31.102370212765997,
-          "vol": 183669.23816899996
-        },
-        {
-          "time_unix": 1792951200,
-          "time_utc8": "2026-10-26 02:00:00 UTC+8",
-          "o": 31.102370212765997,
-          "h": 31.3136399986325,
-          "l": 31.0475161987041,
-          "c": 31.2895613020996,
-          "vol": 220449.65661399998
-        },
-        {
-          "time_unix": 1792954800,
-          "time_utc8": "2026-10-26 03:00:00 UTC+8",
-          "o": 31.2895613020996,
-          "h": 31.289685002530295,
-          "l": 31.086615248226998,
-          "c": 31.089187234042598,
-          "vol": 86773.071805
-        },
-        {
-          "time_unix": 1792958400,
-          "time_utc8": "2026-10-26 04:00:00 UTC+8",
-          "o": 31.089187234042598,
-          "h": 31.281589871429496,
-          "l": 31.0838679837754,
-          "c": 31.088576565777597,
-          "vol": 82387.904745
-        },
-        {
           "time_unix": 1792962000,
           "time_utc8": "2026-10-26 05:00:00 UTC+8",
-          "o": 31.088576565777597,
+          "o": 31.275935183609498,
           "h": 31.282982255400896,
           "l": 31.08,
           "c": 31.093885106382995,
@@ -13814,10 +13761,73 @@
           "time_unix": 1796536800,
           "time_utc8": "2026-12-06 14:00:00 UTC+8",
           "o": 27.8902263285645,
-          "h": 27.8973193851513,
+          "h": 27.906976744186,
           "l": 27.723999999999997,
-          "c": 27.893464876160998,
-          "vol": 19629.194538999996
+          "c": 27.901977578823697,
+          "vol": 41913.50625599999
+        },
+        {
+          "time_unix": 1796540400,
+          "time_utc8": "2026-12-06 15:00:00 UTC+8",
+          "o": 27.901977578823697,
+          "h": 27.906976744186,
+          "l": 27.7294194161187,
+          "c": 27.7298773337341,
+          "vol": 32306.906065999992
+        },
+        {
+          "time_unix": 1796544000,
+          "time_utc8": "2026-12-06 16:00:00 UTC+8",
+          "o": 27.7298773337341,
+          "h": 27.903834129287997,
+          "l": 27.6752767527675,
+          "c": 27.9035891172903,
+          "vol": 25767.09547
+        },
+        {
+          "time_unix": 1796547600,
+          "time_utc8": "2026-12-06 17:00:00 UTC+8",
+          "o": 27.9035891172903,
+          "h": 27.908358386293596,
+          "l": 27.732799999999997,
+          "c": 27.9044444377042,
+          "vol": 42340.808057
+        },
+        {
+          "time_unix": 1796551200,
+          "time_utc8": "2026-12-06 18:00:00 UTC+8",
+          "o": 27.9044444377042,
+          "h": 27.915717049314196,
+          "l": 27.599999999999998,
+          "c": 27.742693584515898,
+          "vol": 36994.03626699999
+        },
+        {
+          "time_unix": 1796554800,
+          "time_utc8": "2026-12-06 19:00:00 UTC+8",
+          "o": 27.742693584515898,
+          "h": 27.9145889846886,
+          "l": 27.740871702142396,
+          "c": 27.7452025243409,
+          "vol": 41054.594838
+        },
+        {
+          "time_unix": 1796558400,
+          "time_utc8": "2026-12-06 20:00:00 UTC+8",
+          "o": 27.7452025243409,
+          "h": 27.918781725888298,
+          "l": 27.735368956743,
+          "c": 27.744666363395897,
+          "vol": 40640.483690999994
+        },
+        {
+          "time_unix": 1796562000,
+          "time_utc8": "2026-12-06 21:00:00 UTC+8",
+          "o": 27.744666363395897,
+          "h": 27.916463898056097,
+          "l": 27.744666363395897,
+          "c": 27.7483383582386,
+          "vol": 23779.053568999996
         }
       ]
     }
@@ -13857,8 +13867,8 @@
   },
   "phalanx": {
     "source": "https://spartanphalanx.app/#terms",
-    "observed_from": "2026-12-06T14:21:25+08:00",
-    "observed_to": "2026-12-06T14:21:25+08:00",
+    "observed_from": "2026-12-06T21:58:18+08:00",
+    "observed_to": "2026-12-06T21:58:18+08:00",
     "library_version": "v22.8",
     "library_updated": "2026-11-27",
     "dashboard_as_of": "2026-11-09",
@@ -13907,7 +13917,7 @@
       "as_of_date": "2026-12-06",
       "kind": "官方仪表盘日序列最后一点，与资料库印刷数字、DefiLlama 数字并列，未调和",
       "source": "https://api.spartanar.io/api/metrics/dashboard?days=15",
-      "fetched_at": "2026-12-06T14:21:25+08:00",
+      "fetched_at": "2026-12-06T21:58:18+08:00",
       "staked_pct": 55.72422069844861,
       "pol_usd": 74653366.43089788,
       "treasury_mvt_usd": 74653366.43089788,
@@ -13993,7 +14003,7 @@
       "reassess_hours": 3,
       "kind": "mechanism",
       "not_live_tier": true,
-      "observed_at": "2026-12-06T14:21:25+08:00",
+      "observed_at": "2026-12-06T21:58:18+08:00",
       "source_document": "Promoter deck, 26 October 2026, slide 13; Leader document, September 2026, Part V",
       "quote": "Buying is free. Selling starts at 5%. If the price falls more than 5% against its three-hour average, the tax climbs in bands."
     },
@@ -14002,7 +14012,7 @@
       "not_official_current_tier": true,
       "source": "https://rpc.anubispace.org eth_call",
       "token": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
-      "observed_at": "2026-12-06T14:22:29+08:00",
+      "observed_at": "2026-12-06T21:59:00+08:00",
       "buyFeeRatio": {
         "selector": "0xbffad1ad",
         "raw": 0,
@@ -14010,8 +14020,8 @@
       },
       "feeRatio": {
         "selector": "0x41744dd4",
-        "raw": 33000,
-        "div_PRECISION_pct": 0.33
+        "raw": 32000,
+        "div_PRECISION_pct": 0.32
       },
       "PRECISION": {
         "selector": "0xaaf5eb68",
@@ -14026,12 +14036,12 @@
           "data": "0x"
         }
       },
-      "note": "官方 dApp 前端把 feeRatio() 读入 sellFeeRatio 状态。本轮读取 feeRatio raw=33000、PRECISION=100000，相除为 33%。Charge Pool 页「Current Protection Fee」标签未能从静态 HTML 读到数字，因此不把该链上比值标为官方当前税档或活档。"
+      "note": "官方 dApp 前端把 feeRatio() 读入 sellFeeRatio 状态。本轮读取 feeRatio raw=32000、PRECISION=100000，相除为 32%。Charge Pool 页「Current Protection Fee」标签未能从静态 HTML 读到数字，因此不把该链上比值标为官方当前税档或活档。"
     },
     "spoton_io": {
       "status": "未获取到",
       "kind": "source_check",
-      "observed_at": "2026-12-06T14:21:30+08:00",
+      "observed_at": "2026-12-06T21:58:22+08:00",
       "urls_tried": [
         "https://spoton.io/",
         "https://spoton.io/o2",
@@ -14059,14 +14069,14 @@
   ],
   "sparklines": {
     "timezone": "Asia/Shanghai",
-    "observed_at": "2026-12-06T14:21:24+08:00",
+    "observed_at": "2026-12-06T21:58:17+08:00",
     "rm_price": {
       "status": "ok",
       "unit": "usdt_close",
       "interval": "1D",
       "source": "GeckoTerminal 1 小时线，取每个 UTC+8 自然日最后一根收盘价（currency=token，计价 USDT）",
       "api_url": "https://api.geckoterminal.com/api/v2/networks/anubis/pools/0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5/ohlcv/hour?aggregate=1&limit=1000&currency=token",
-      "note": "今日最后一根为 2026-12-06 14:00:00 UTC+8，是当前未走完的小时线收盘价，不是完整一日。Ave kline 本轮 403。",
+      "note": "今日最后一根为 2026-12-06 21:00:00 UTC+8，是当前未走完的小时线收盘价，不是完整一日。Ave kline 本轮 403。",
       "points": [
         {
           "t": "2026-11-30",
@@ -14100,8 +14110,8 @@
         },
         {
           "t": "2026-12-06",
-          "as_of": "2026-12-06 14:00:00 UTC+8",
-          "v": 27.893464876160998
+          "as_of": "2026-12-06 21:00:00 UTC+8",
+          "v": 27.7483383582386
         }
       ]
     },
@@ -14145,7 +14155,7 @@
         {
           "t": "2026-12-06",
           "as_of": "2026-12-06T08:00:00+08:00",
-          "v": 423190085
+          "v": 423888579
         }
       ]
     },
@@ -14189,7 +14199,7 @@
         {
           "t": "2026-12-06",
           "as_of": "2026-12-06T08:00:00+08:00",
-          "v": 5198294
+          "v": 4093967
         }
       ]
     },
@@ -14242,7 +14252,7 @@
           "v": 15.887141203703704
         }
       ],
-      "fetched_at": "2026-12-06T14:21:23+08:00"
+      "fetched_at": "2026-12-06T21:58:17+08:00"
     },
     "height": {
       "status": "未获取到",
@@ -14255,29 +14265,29 @@
   },
   "cross_chain": {
     "title": "跨链对比",
-    "observed_from": "2026-12-06T14:21:23+08:00",
-    "observed_to": "2026-12-06T14:21:29+08:00",
-    "observed_tvl_at": "2026-12-06T14:21:23+08:00",
+    "observed_from": "2026-12-06T21:58:17+08:00",
+    "observed_to": "2026-12-06T21:58:21+08:00",
+    "observed_tvl_at": "2026-12-06T21:58:17+08:00",
     "tvl_window_as_of": "2026-12-06T08:00:00+08:00",
     "tvl_kind": "DefiLlama 日切快照，同一日期窗口",
-    "tps_observed_from": "2026-12-06T14:21:27+08:00",
-    "tps_observed_to": "2026-12-06T14:21:29+08:00",
+    "tps_observed_from": "2026-12-06T21:58:19+08:00",
+    "tps_observed_to": "2026-12-06T21:58:21+08:00",
     "projects_definition": "DefiLlama https://api.llama.fi/protocols 返回列表中，chains 数组包含该链名称的协议条数。含 CEX、桥、DEX 等该接口收录的全部类型，未剔除、未对口径作校正。BSC 在该接口中的链名是 Binance，按 Binance 计数；Optimism 的链名是 Optimism（v2/chains 当前列表现用名是 OP Mainnet，本计数仍按 protocols 里的 Optimism）。",
     "projects_source": "https://api.llama.fi/protocols",
-    "projects_observed_at": "2026-12-06T14:21:24+08:00",
+    "projects_observed_at": "2026-12-06T21:58:17+08:00",
     "projects_total_protocols_in_api": 9191,
-    "l2beat_note": "已读取 https://l2beat.com/api/scaling/summary（2026-12-06T14:21:26+08:00），摘要含 87 个扩容项目，统计的是 L2/链本身，不是各链上的生态应用数，因此未用作「生态项目数量」。",
+    "l2beat_note": "已读取 https://l2beat.com/api/scaling/summary（2026-12-06T21:58:18+08:00），摘要含 87 个扩容项目，统计的是 L2/链本身，不是各链上的生态应用数，因此未用作「生态项目数量」。",
     "disclaimer": "TVL 用同一套 DefiLlama 日切；TPS、Gas/交易费来源和单位不同，不能直接当成同一口径。生态项目数按上方定义原样计数。页面/API 原样，未校正。",
     "chains": [
       {
         "name": "Anubis",
         "display_name": "Anubis",
-        "tvl_usd": 423190085,
+        "tvl_usd": 423888579,
         "tvl_prior_day_usd": 419665877,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Anubis",
-        "tvl_fetched_at": "2026-12-06T14:21:23+08:00",
-        "tvl_change_1d_pct": 0.8397652020681206,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": 1.006205705878727,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14312,7 +14322,7 @@
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 423190085
+            "v": 423888579
           }
         ],
         "tps_official": null,
@@ -14328,18 +14338,18 @@
         "tps_derived_formula": "1372649 / 86400",
         "tps_derived_as_of": "2026-12-05",
         "tps_derived_source": "https://browser.anubispace.org/api/v2/stats/charts/transactions",
-        "tps_derived_fetched_at": "2026-12-06T14:21:23+08:00",
+        "tps_derived_fetched_at": "2026-12-06T21:58:17+08:00",
         "gas": {
           "explorer": {
             "status": "ok",
             "model": "gwei",
             "unit": "gwei",
-            "slow": 12.07,
-            "average": 12.29,
-            "fast": 15.33,
-            "gas_price_updated_at_api": "2026-12-06T06:21:22.198918Z",
-            "as_of": "2026-12-06T14:21:23+08:00",
-            "fetched_at": "2026-12-06T14:21:23+08:00",
+            "slow": 12.34,
+            "average": 13.97,
+            "fast": 16.1,
+            "gas_price_updated_at_api": "2026-12-06T13:58:03.187002Z",
+            "as_of": "2026-12-06T21:58:17+08:00",
+            "fetched_at": "2026-12-06T21:58:17+08:00",
             "source": "https://browser.anubispace.org/api/v2/stats",
             "note": "浏览器 gas_prices 字段，单位按该接口惯例为 gwei。"
           },
@@ -14353,19 +14363,19 @@
           "llama_chain_name": "Anubis",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Ethereum",
         "display_name": "以太坊（Ethereum）",
-        "tvl_usd": 31249059217,
-        "tvl_prior_day_usd": 31615245528,
+        "tvl_usd": 31750160060,
+        "tvl_prior_day_usd": 31637855007,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Ethereum",
-        "tvl_fetched_at": "2026-12-06T14:21:23+08:00",
-        "tvl_change_1d_pct": -1.1582586340368213,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": 0.3549705028205991,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14395,23 +14405,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 31615245528
+            "v": 31637855007
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 31249059217
+            "v": 31750160060
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 19.8634,
+        "tps": 24.3066,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/ethereum",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": -1.957552,
-        "tps_raw_change": -0.01957552,
+        "tps_as_of": "2026-12-06T21:58:19+08:00",
+        "tps_change_1h_pct": 6.046962000000001,
+        "tps_raw_change": 0.06046962,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14422,12 +14432,12 @@
             "status": "ok",
             "model": "gwei",
             "unit": "gwei",
-            "slow": 0.15,
-            "average": 0.38,
-            "fast": 1.55,
-            "gas_price_updated_at_api": "2026-12-06T06:20:59.997467Z",
-            "as_of": "2026-12-06T14:20:59+08:00",
-            "fetched_at": "2026-12-06T14:21:25+08:00",
+            "slow": 0.42,
+            "average": 0.91,
+            "fast": 2.16,
+            "gas_price_updated_at_api": "2026-12-06T13:58:05.322495Z",
+            "as_of": "2026-12-06T21:58:05+08:00",
+            "fetched_at": "2026-12-06T21:58:18+08:00",
             "source": "https://eth.blockscout.com/api/v2/stats",
             "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。"
           },
@@ -14439,7 +14449,7 @@
             "usd_value": 1.04105,
             "usd_change": -0.304264891988494,
             "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "page_observed_at": "2026-12-06T21:58:19+08:00",
             "source": "https://chainspect.app/chain/ethereum",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -14449,19 +14459,19 @@
           "llama_chain_name": "Ethereum",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Solana",
         "display_name": "Solana",
-        "tvl_usd": 4035920211,
+        "tvl_usd": 4095366334,
         "tvl_prior_day_usd": 3956209052,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Solana",
-        "tvl_fetched_at": "2026-12-06T14:21:23+08:00",
-        "tvl_change_1d_pct": 2.014836879251951,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": 3.517440058675646,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14496,18 +14506,18 @@
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 4035920211
+            "v": 4095366334
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 1532.5588,
+        "tps": 1342.6727,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/solana",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": -0.5613319999999999,
-        "tps_raw_change": -0.00561332,
+        "tps_as_of": "2026-12-06T21:58:19+08:00",
+        "tps_change_1h_pct": 7.759993,
+        "tps_raw_change": 0.07759993,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14527,7 +14537,7 @@
             "usd_value": 0.00194789,
             "usd_change": -0.0981408860826629,
             "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "page_observed_at": "2026-12-06T21:58:19+08:00",
             "source": "https://chainspect.app/chain/solana",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -14537,19 +14547,19 @@
           "llama_chain_name": "Solana",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Tron",
         "display_name": "波场（Tron）",
-        "tvl_usd": 3666799955,
+        "tvl_usd": 3691744758,
         "tvl_prior_day_usd": 3785876580,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Tron",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": -3.145285444038432,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": -2.486394366294952,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14584,18 +14594,18 @@
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 3666799955
+            "v": 3691744758
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 84.3314,
+        "tps": 147.6244,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/tron",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": -47.052194,
-        "tps_raw_change": -0.47052194,
+        "tps_as_of": "2026-12-06T21:58:19+08:00",
+        "tps_change_1h_pct": -2.368495,
+        "tps_raw_change": -0.02368495,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14617,44 +14627,44 @@
             "bandwidth_prices_latest_entry": "1627279200000:1000",
             "bandwidth_prices_latest_time": "2021-07-26T14:00:00+08:00",
             "params_source": "https://api.trongrid.io/wallet/getchainparameters",
-            "params_fetched_at": "2026-12-06T14:21:25+08:00",
+            "params_fetched_at": "2026-12-06T21:58:18+08:00",
             "energy_source": "https://api.trongrid.io/wallet/getenergyprices",
-            "energy_fetched_at": "2026-12-06T14:21:25+08:00",
+            "energy_fetched_at": "2026-12-06T21:58:18+08:00",
             "bandwidth_source": "https://api.trongrid.io/wallet/getbandwidthprices",
-            "bandwidth_fetched_at": "2026-12-06T14:21:26+08:00",
-            "as_of": "2026-12-06T14:21:26+08:00"
+            "bandwidth_fetched_at": "2026-12-06T21:58:18+08:00",
+            "as_of": "2026-12-06T21:58:18+08:00"
           },
           "chainspect_avg_tx_fee": {
             "status": "ok",
-            "native_value": 0.21545,
-            "native_change": -0.0562417841373072,
+            "native_value": 0.189521,
+            "native_change": -0.120344432283264,
             "native_token": "TRX",
-            "usd_value": 0.0570319,
-            "usd_change": -0.112157967210133,
-            "financials_calculated_as_of": "2026-12-05T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "usd_value": 0.0484743,
+            "usd_change": -0.150049178955091,
+            "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
+            "page_observed_at": "2026-12-06T21:58:19+08:00",
             "source": "https://chainspect.app/chain/tron",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
         },
         "projects": {
-          "count": 102,
+          "count": 103,
           "llama_chain_name": "Tron",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Base",
         "display_name": "Base",
-        "tvl_usd": 3603424834,
-        "tvl_prior_day_usd": 3650429031,
+        "tvl_usd": 3568862682,
+        "tvl_prior_day_usd": 3650918416,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Base",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": -1.2876348670480426,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": -2.247536774319418,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14684,23 +14694,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 3650429031
+            "v": 3650918416
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 3603424834
+            "v": 3568862682
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 140.0681,
+        "tps": 169.9661,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/base",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": -13.9147,
-        "tps_raw_change": -0.139147,
+        "tps_as_of": "2026-12-06T21:58:19+08:00",
+        "tps_change_1h_pct": -0.549835,
+        "tps_raw_change": -0.00549835,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14712,23 +14722,23 @@
             "model": "gwei",
             "unit": "gwei",
             "slow": 0.01,
-            "average": 0.02,
-            "fast": 0.03,
-            "gas_price_updated_at_api": "2026-12-06T06:21:14.841988Z",
-            "as_of": "2026-12-06T14:21:14+08:00",
-            "fetched_at": "2026-12-06T14:21:27+08:00",
+            "average": 0.01,
+            "fast": 0.02,
+            "gas_price_updated_at_api": "2026-12-06T13:57:52.647201Z",
+            "as_of": "2026-12-06T21:57:52+08:00",
+            "fetched_at": "2026-12-06T21:58:19+08:00",
             "source": "https://base.blockscout.com/api/v2/stats",
             "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。"
           },
           "chainspect_avg_tx_fee": {
             "status": "ok",
-            "native_value": 3.35939e-05,
-            "native_change": 0.392564385438644,
+            "native_value": 4.16017e-05,
+            "native_change": 0.238369878689437,
             "native_token": null,
-            "usd_value": 0.0460428,
-            "usd_change": 0.195928365395315,
-            "financials_calculated_as_of": "2026-12-05T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "usd_value": 0.0560315,
+            "usd_change": 0.216943288678165,
+            "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
+            "page_observed_at": "2026-12-06T21:58:19+08:00",
             "source": "https://chainspect.app/chain/base",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -14738,19 +14748,19 @@
           "llama_chain_name": "Base",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "BSC",
         "display_name": "BSC",
-        "tvl_usd": 3518135059,
-        "tvl_prior_day_usd": 3475495954,
+        "tvl_usd": 3551927625,
+        "tvl_prior_day_usd": 3476715947,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/BSC",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": 1.2268495076487147,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": 2.163296603649743,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14780,23 +14790,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 3475495954
+            "v": 3476715947
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 3518135059
+            "v": 3551927625
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 141.2384,
+        "tps": 192.3762,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/bnb-chain",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": -2.294081,
-        "tps_raw_change": -0.02294081,
+        "tps_as_of": "2026-12-06T21:58:19+08:00",
+        "tps_change_1h_pct": 7.3472789999999994,
+        "tps_raw_change": 0.07347279,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14810,13 +14820,13 @@
           },
           "chainspect_avg_tx_fee": {
             "status": "ok",
-            "native_value": 0.000110883,
-            "native_change": 1.39758467117961,
+            "native_value": 5.14395e-05,
+            "native_change": -0.536091137216468,
             "native_token": "BNB",
-            "usd_value": 0.0469838,
-            "usd_change": 0.973533125842053,
-            "financials_calculated_as_of": "2026-12-05T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "usd_value": 0.0222331,
+            "usd_change": -0.526791689263978,
+            "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
+            "page_observed_at": "2026-12-06T21:58:19+08:00",
             "source": "https://chainspect.app/chain/bnb-chain",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -14826,19 +14836,19 @@
           "llama_chain_name": "Binance",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": "该接口中 BSC 对应的链名是 Binance。"
         }
       },
       {
         "name": "Arbitrum",
         "display_name": "Arbitrum",
-        "tvl_usd": 1016805530,
-        "tvl_prior_day_usd": 1032069951,
+        "tvl_usd": 1026094522,
+        "tvl_prior_day_usd": 1033105156,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Arbitrum",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": -1.479010311772947,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": -0.6785982974999304,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14868,23 +14878,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 1032069951
+            "v": 1033105156
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 1016805530
+            "v": 1026094522
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 25.559,
+        "tps": 21.4184,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/arbitrum",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": 0.5230870000000001,
-        "tps_raw_change": 0.00523087,
+        "tps_as_of": "2026-12-06T21:58:19+08:00",
+        "tps_change_1h_pct": -13.231732,
+        "tps_raw_change": -0.13231732,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14895,24 +14905,24 @@
             "status": "ok",
             "model": "gwei",
             "unit": "gwei",
-            "slow": 0.02,
-            "average": 0.03,
-            "fast": 0.04,
-            "gas_price_updated_at_api": "2026-12-06T06:20:57.211404Z",
-            "as_of": "2026-12-06T14:20:57+08:00",
-            "fetched_at": "2026-12-06T14:21:26+08:00",
+            "slow": 0.03,
+            "average": 0.04,
+            "fast": 0.09,
+            "gas_price_updated_at_api": "2026-12-06T13:58:04.634925Z",
+            "as_of": "2026-12-06T21:58:04+08:00",
+            "fetched_at": "2026-12-06T21:58:19+08:00",
             "source": "https://arbitrum.blockscout.com/api/v2/stats",
             "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。"
           },
           "chainspect_avg_tx_fee": {
             "status": "ok",
-            "native_value": 2.07353e-05,
-            "native_change": 2.1892964882818,
+            "native_value": 1.02532e-05,
+            "native_change": -0.505517734148527,
             "native_token": null,
-            "usd_value": 0.0284191,
-            "usd_change": 1.73895430569396,
-            "financials_calculated_as_of": "2026-12-05T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "usd_value": 0.0138096,
+            "usd_change": -0.514073403215503,
+            "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
+            "page_observed_at": "2026-12-06T21:58:19+08:00",
             "source": "https://chainspect.app/chain/arbitrum",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -14922,19 +14932,19 @@
           "llama_chain_name": "Arbitrum",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Avalanche",
         "display_name": "Avalanche",
-        "tvl_usd": 369040108,
-        "tvl_prior_day_usd": 363117237,
+        "tvl_usd": 373651992,
+        "tvl_prior_day_usd": 363098564,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Avalanche",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": 1.6311181063541746,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": 2.906491252331144,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -14964,23 +14974,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 363117237
+            "v": 363098564
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 369040108
+            "v": 373651992
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 2.9792,
+        "tps": 2.9869,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/avalanche",
-        "tps_as_of": "2026-12-06T14:21:27+08:00",
-        "tps_change_1h_pct": 3.218654,
-        "tps_raw_change": 0.03218654,
+        "tps_as_of": "2026-12-06T21:58:20+08:00",
+        "tps_change_1h_pct": -5.654,
+        "tps_raw_change": -0.05654,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -14994,13 +15004,13 @@
           },
           "chainspect_avg_tx_fee": {
             "status": "ok",
-            "native_value": 0.0465418,
-            "native_change": 1.83227439645812,
+            "native_value": 0.0234336,
+            "native_change": -0.496503491745764,
             "native_token": null,
-            "usd_value": 0.245411,
-            "usd_change": 1.40643920097086,
-            "financials_calculated_as_of": "2026-12-05T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:27+08:00",
+            "usd_value": 0.127173,
+            "usd_change": -0.481797302149908,
+            "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
+            "page_observed_at": "2026-12-06T21:58:20+08:00",
             "source": "https://chainspect.app/chain/avalanche",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -15010,19 +15020,19 @@
           "llama_chain_name": "Avalanche",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Polygon",
         "display_name": "Polygon",
-        "tvl_usd": 539216990,
-        "tvl_prior_day_usd": 539712361,
+        "tvl_usd": 539351513,
+        "tvl_prior_day_usd": 539994757,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Polygon",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": -0.0917842606165546,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": -0.11912041583025962,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -15052,23 +15062,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 539712361
+            "v": 539994757
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 539216990
+            "v": 539351513
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 47.8316,
+        "tps": 43.0978,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/polygon",
-        "tps_as_of": "2026-12-06T14:21:28+08:00",
-        "tps_change_1h_pct": 1.6504089999999998,
-        "tps_raw_change": 0.01650409,
+        "tps_as_of": "2026-12-06T21:58:20+08:00",
+        "tps_change_1h_pct": -0.577189,
+        "tps_raw_change": -0.00577189,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -15079,12 +15089,12 @@
             "status": "ok",
             "model": "gwei",
             "unit": "gwei",
-            "slow": 294.51,
-            "average": 297.91,
-            "fast": 391.99,
-            "gas_price_updated_at_api": "2026-12-06T06:21:24.455622Z",
-            "as_of": "2026-12-06T14:21:24+08:00",
-            "fetched_at": "2026-12-06T14:21:26+08:00",
+            "slow": 299.67,
+            "average": 303.72,
+            "fast": 390.06,
+            "gas_price_updated_at_api": "2026-12-06T13:57:49.168052Z",
+            "as_of": "2026-12-06T21:57:49+08:00",
+            "fetched_at": "2026-12-06T21:58:19+08:00",
             "source": "https://polygon.blockscout.com/api/v2/stats",
             "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。"
           },
@@ -15096,7 +15106,7 @@
             "usd_value": 0.0085123,
             "usd_change": -0.0193401153293388,
             "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:28+08:00",
+            "page_observed_at": "2026-12-06T21:58:20+08:00",
             "source": "https://chainspect.app/chain/polygon",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -15106,19 +15116,19 @@
           "llama_chain_name": "Polygon",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Optimism",
         "display_name": "Optimism（OP Mainnet）",
-        "tvl_usd": 352558468,
-        "tvl_prior_day_usd": 356492433,
+        "tvl_usd": 355416998,
+        "tvl_prior_day_usd": 356542754,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Optimism",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": -1.1035199167888088,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": -0.3157422181127821,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -15148,23 +15158,23 @@
           {
             "t": "2026-12-05",
             "as_of": "2026-12-05T08:00:00+08:00",
-            "v": 356492433
+            "v": 356542754
           },
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 352558468
+            "v": 355416998
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 18.1259,
+        "tps": 36.6643,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/optimism",
-        "tps_as_of": "2026-12-06T14:21:29+08:00",
-        "tps_change_1h_pct": 2.468159,
-        "tps_raw_change": 0.02468159,
+        "tps_as_of": "2026-12-06T21:58:21+08:00",
+        "tps_change_1h_pct": -5.142063,
+        "tps_raw_change": -0.05142063,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -15178,9 +15188,9 @@
             "slow": 0.01,
             "average": 0.01,
             "fast": 0.01,
-            "gas_price_updated_at_api": "2026-12-06T06:21:08.589014Z",
-            "as_of": "2026-12-06T14:21:08+08:00",
-            "fetched_at": "2026-12-06T14:21:26+08:00",
+            "gas_price_updated_at_api": "2026-12-06T13:58:14.283625Z",
+            "as_of": "2026-12-06T21:58:14+08:00",
+            "fetched_at": "2026-12-06T21:58:19+08:00",
             "source": "https://optimism.blockscout.com/api/v2/stats",
             "note": "Blockscout gas_prices 字段，单位按该接口惯例为 gwei。"
           },
@@ -15192,7 +15202,7 @@
             "usd_value": 0.00682087,
             "usd_change": -0.161687303445059,
             "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:29+08:00",
+            "page_observed_at": "2026-12-06T21:58:21+08:00",
             "source": "https://chainspect.app/chain/optimism",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -15202,19 +15212,19 @@
           "llama_chain_name": "Optimism",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       },
       {
         "name": "Sui",
         "display_name": "Sui",
-        "tvl_usd": 291714405,
+        "tvl_usd": 300977143,
         "tvl_prior_day_usd": 302259837,
         "tvl_as_of": "2026-12-06T08:00:00+08:00",
         "tvl_source": "https://api.llama.fi/v2/historicalChainTvl/Sui",
-        "tvl_fetched_at": "2026-12-06T14:21:24+08:00",
-        "tvl_change_1d_pct": -3.4888631267276176,
+        "tvl_fetched_at": "2026-12-06T21:58:17+08:00",
+        "tvl_change_1d_pct": -0.4243679917024503,
         "tvl_spark": [
           {
             "t": "2026-11-30",
@@ -15249,18 +15259,18 @@
           {
             "t": "2026-12-06",
             "as_of": "2026-12-06T08:00:00+08:00",
-            "v": 291714405
+            "v": 300977143
           }
         ],
         "tps_official": null,
         "tps_official_status": "第三方页面",
         "tps_official_reason": null,
-        "tps": 136.8258,
+        "tps": 160.9422,
         "tps_kind": "Chainspect 页面原样 TPS (1H)",
         "tps_source": "https://chainspect.app/chain/sui",
-        "tps_as_of": "2026-12-06T14:21:29+08:00",
-        "tps_change_1h_pct": -20.69697,
-        "tps_raw_change": -0.2069697,
+        "tps_as_of": "2026-12-06T21:58:21+08:00",
+        "tps_change_1h_pct": 10.37848,
+        "tps_raw_change": 0.1037848,
         "tps_derived": null,
         "tps_derived_formula": null,
         "tps_derived_as_of": null,
@@ -15280,7 +15290,7 @@
             "usd_value": 0.000591963,
             "usd_change": -0.667013039469146,
             "financials_calculated_as_of": "2026-12-06T08:00:00+08:00",
-            "page_observed_at": "2026-12-06T14:21:29+08:00",
+            "page_observed_at": "2026-12-06T21:58:21+08:00",
             "source": "https://chainspect.app/chain/sui",
             "kind": "Chainspect 平均交易费（avgTxFee / avgTxFeeUsd），不是 gas price；各链单位不同，未换算成统一单位。"
           }
@@ -15290,14 +15300,14 @@
           "llama_chain_name": "Sui",
           "definition": "DefiLlama /protocols 接口返回列表中，chains 数组包含该链名称的协议条数（含 CEX、桥、DEX 等该接口收录的全部类型，未剔除）。",
           "source": "https://api.llama.fi/protocols",
-          "as_of": "2026-12-06T14:21:24+08:00",
+          "as_of": "2026-12-06T21:58:17+08:00",
           "note_if_aliased": null
         }
       }
     ]
   },
   "community": {
-    "observed_at": "2026-12-06T14:22:14+08:00",
+    "observed_at": "2026-12-06T21:59:22+08:00",
     "timezone": "Asia/Shanghai",
     "x_accounts": [
       {
@@ -15332,14 +15342,14 @@
         "display_name": "AnubisChain",
         "profile_url": "https://x.com/AnubisLayer1",
         "verified_type": "business",
-        "followers": 3524,
+        "followers": 3531,
         "following": 18,
-        "posts": 168,
+        "posts": 169,
         "created_at": null,
         "description": "Anubis Chain is an EVM-compatible Layer 1 network built for the AGI era.",
-        "followers_growth": 3,
-        "growth_status": "较 2026-12-06 06:00 快照 +3",
-        "growth_note": "只有快照对照：若上次与本次粉丝数相同，则期间变化为 0；若不同可计算差额。上一轮 2026-12-06 06:00 上海时间快照可作为对照。",
+        "followers_growth": 7,
+        "growth_status": "较 2026-12-06 14:00 快照 +7",
+        "growth_note": "只有快照对照：若上次与本次粉丝数相同，则期间变化为 0；若不同可计算差额。上一轮 2026-12-06 14:00 上海时间快照可作为对照。",
         "listed_from": "Spartan Phalanx 资料库页面公开链接"
       },
       {
@@ -15347,14 +15357,14 @@
         "display_name": "Anubis Labs",
         "profile_url": "https://x.com/Anubis_Labs",
         "verified_type": "business",
-        "followers": 4697,
+        "followers": 4701,
         "following": 270,
-        "posts": 246,
+        "posts": 247,
         "created_at": null,
         "description": "A core ecosystem incubator and capital engine built on AnubisChain.@anubislayer1",
-        "followers_growth": 10,
-        "growth_status": "较 2026-12-06 06:00 快照 +10",
-        "growth_note": "只有快照对照：若上次与本次粉丝数相同，则期间变化为 0；若不同可计算差额。上一轮 2026-12-06 06:00 上海时间快照可作为对照。",
+        "followers_growth": 4,
+        "growth_status": "较 2026-12-06 14:00 快照 +4",
+        "growth_note": "只有快照对照：若上次与本次粉丝数相同，则期间变化为 0；若不同可计算差额。上一轮 2026-12-06 14:00 上海时间快照可作为对照。",
         "listed_from": "Spartan Phalanx 资料库页面公开链接"
       },
       {
@@ -15362,28 +15372,28 @@
         "display_name": "Spartan OS",
         "profile_url": "https://x.com/Spartan_Arena_",
         "verified_type": "blue",
-        "followers": 2287,
+        "followers": 2290,
         "following": 54,
         "posts": 243,
         "created_at": null,
         "description": "Spartan OS is a Web3 intelligent entertainment growth operating system built on @ANUBISCHAIN_.",
-        "followers_growth": 0,
-        "growth_status": "与 2026-12-06 06:00 上海时间快照相比无变化",
-        "growth_note": "只有快照对照：若上次与本次粉丝数相同，则期间变化为 0；若不同可计算差额。上一轮 2026-12-06 06:00 上海时间快照可作为对照。",
+        "followers_growth": 3,
+        "growth_status": "较 2026-12-06 14:00 快照 +3",
+        "growth_note": "只有快照对照：若上次与本次粉丝数相同，则期间变化为 0；若不同可计算差额。上一轮 2026-12-06 14:00 上海时间快照可作为对照。",
         "listed_from": "Spartan Phalanx 资料库页面公开链接"
       }
     ],
-    "x_observed_at": "2026-12-06T14:22:14+08:00",
+    "x_observed_at": "2026-12-06T21:59:22+08:00",
     "telegram": [
       {
         "handle": "AnubisGlobal",
         "title": "Anubis Announcement",
         "url": "https://t.me/AnubisGlobal",
         "kind": "频道",
-        "members": 2094,
+        "members": 2092,
         "online": null,
-        "members_label": "2 094 subscribers",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "members_label": "2 092 subscribers",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://anubischain.ai"
       },
       {
@@ -15394,7 +15404,7 @@
         "members": 195,
         "online": 21,
         "members_label": "195 members, 21 online",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://spartanphalanx.app"
       },
       {
@@ -15403,9 +15413,9 @@
         "url": "https://t.me/SpartanOSResourceLibraryCN",
         "kind": "群组",
         "members": 513,
-        "online": 49,
-        "members_label": "513 members, 49 online",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "online": 41,
+        "members_label": "513 members, 41 online",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://spartanphalanx.app"
       },
       {
@@ -15414,9 +15424,9 @@
         "url": "https://t.me/SpartanOSKoreanLibrary",
         "kind": "群组",
         "members": 157,
-        "online": 10,
-        "members_label": "157 members, 10 online",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "online": 15,
+        "members_label": "157 members, 15 online",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://spartanphalanx.app"
       },
       {
@@ -15425,9 +15435,9 @@
         "url": "https://t.me/SpartanOSJapaneseLibrary",
         "kind": "群组",
         "members": 16,
-        "online": 6,
-        "members_label": "16 members, 6 online",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "online": 3,
+        "members_label": "16 members, 3 online",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://spartanphalanx.app"
       },
       {
@@ -15436,9 +15446,9 @@
         "url": "https://t.me/SpartanOSVietnameseLibrary",
         "kind": "群组",
         "members": 26,
-        "online": 6,
-        "members_label": "26 members, 6 online",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "online": 4,
+        "members_label": "26 members, 4 online",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://spartanphalanx.app"
       },
       {
@@ -15446,10 +15456,10 @@
         "title": "SpartanOS | Phalanx Team🛡️",
         "url": "https://t.me/spartanos_phalanx",
         "kind": "频道",
-        "members": 137,
+        "members": 138,
         "online": null,
-        "members_label": "137 subscribers",
-        "observed_at": "2026-12-06T14:21:29+08:00",
+        "members_label": "138 subscribers",
+        "observed_at": "2026-12-06T21:58:21+08:00",
         "listed_from": "https://spartanphalanx.app"
       }
     ],
@@ -15461,11 +15471,39 @@
   },
   "x_feed": {
     "title": "X 上的 Anubis 动态",
-    "observed_at": "2026-12-06T14:22:14+08:00",
+    "observed_at": "2026-12-06T21:59:22+08:00",
     "timezone": "Asia/Shanghai",
     "query_window_start_utc": "2026-12-01T00:00:00Z",
     "note": "本轮优先收录官方账号 AnubisChain（@AnubisLayer1）、Anubis Labs（@Anubis_Labs）、Spartan OS（@Spartan_Arena_）、RocketSwap（@Rocket_Swap_）自 2026-12-01 以来的公开帖。广告、牢骚回复、埃及神话或游戏等同名无关命中未列入。长帖使用 X 接口全文。不编造帖文。互动数为抓取时 X 接口原样。",
     "posts": [
+      {
+        "id": "2129519093132972300",
+        "author": "Anubis Labs",
+        "handle": "Anubis_Labs",
+        "author_id": "1577424280731746311",
+        "time_shanghai": "2026-12-06T18:11:31+08:00",
+        "summary_zh": "Anubis Labs 发帖称自己寻找的不是完美创始人、完美产品，更不是完美路演材料，而是敏锐的思考、快速执行、真实问题和成长空间。以上为原帖表述，不是本页自行计算或核实。",
+        "url": "https://x.com/Anubis_Labs/status/2129519093132972300",
+        "likes": 11,
+        "reposts": 2,
+        "replies": 1,
+        "quotes": 0,
+        "found_in_this_run": true
+      },
+      {
+        "id": "2129470898918817983",
+        "author": "AnubisChain",
+        "handle": "AnubisLayer1",
+        "author_id": "2105156924484595713",
+        "time_shanghai": "2026-12-06T15:00:00+08:00",
+        "summary_zh": "AnubisChain 发帖在加密市场波动背景下讨论量子安全，并询问选择区块链时更看重速度与扩展性、抗量子安全、链上隐私，还是生态与现实效用。原帖同时提到已公布的 2027 年抗量子升级路线图，称 Anubis 链在为 AGI 时代把安全与隐私作为基础设施来准备。以上为原帖表述，不是本页自行计算或核实。",
+        "url": "https://x.com/AnubisLayer1/status/2129470898918817983",
+        "likes": 14,
+        "reposts": 3,
+        "replies": 1,
+        "quotes": 0,
+        "found_in_this_run": true
+      },
       {
         "id": "2129365202831597673",
         "author": "AnubisChain",
@@ -15474,9 +15512,9 @@
         "time_shanghai": "2026-12-06T08:00:00+08:00",
         "summary_zh": "AnubisChain 发帖讨论 Meme 代币、稳定币和代币化股票虽用途、风险和用户不同，但都可受益于相同的底层区块链能力。原帖称 Anubis 链已集成 LayerZero 与 Stargate，采用 OFT 标准的资产可在保持统一代币供应的前提下扩展到支持的网络；并分别提到这可能帮助 Meme 项目接触新社区、稳定币跨链流动、代币化股票在适用产品限制下的链上分发。原帖同时强调共享基础设施并不等于相同的流动性、所有权或监管要求。以上为原帖表述，不是本页自行计算或核实。",
         "url": "https://x.com/AnubisLayer1/status/2129365202831597673",
-        "likes": 16,
-        "reposts": 1,
-        "replies": 1,
+        "likes": 24,
+        "reposts": 3,
+        "replies": 3,
         "quotes": 0,
         "found_in_this_run": true
       },
@@ -15488,9 +15526,9 @@
         "time_shanghai": "2026-12-05T14:48:00+08:00",
         "summary_zh": "Spartan OS 发帖称这是数字生活的新坐标，并介绍 Spartan OS 与人类-AI 共创的世界，同时附上 Medium 文章链接。以上为原帖表述，不是本页自行计算或核实。",
         "url": "https://x.com/Spartan_Arena_/status/2129105492433948876",
-        "likes": 16,
+        "likes": 19,
         "reposts": 1,
-        "replies": 4,
+        "replies": 3,
         "quotes": 0,
         "found_in_this_run": true
       },
@@ -15502,8 +15540,8 @@
         "time_shanghai": "2026-12-05T14:24:37+08:00",
         "summary_zh": "Anubis Labs 发帖祝贺生态合作伙伴 AstraCore Wallet 正式上架 Google Play，并称这是 AstraCore 与不断成长的 Anubis 链生态的重要节点。原帖提到全球用户更易获取、可进行更新与安全补丁，以及通向 AILEN、OFT 与 RWA 的入口，并附 Google Play 下载链接。以上为原帖表述，不是本页自行核实。",
         "url": "https://x.com/Anubis_Labs/status/2129099605656965411",
-        "likes": 30,
-        "reposts": 6,
+        "likes": 35,
+        "reposts": 9,
         "replies": 4,
         "quotes": 0,
         "found_in_this_run": true
@@ -15516,9 +15554,9 @@
         "time_shanghai": "2026-12-05T11:09:28+08:00",
         "summary_zh": "AnubisChain 发帖称比特币继续面临较大抛压，一度触及 41,666 美元低点，约低于历史高点 65%；加密总市值下跌 15.6% 至 1.69 万亿美元，24 小时内约有 36.2 亿美元衍生品清算、涉及近 50 万交易者。原帖将此轮下跌归因于宏观压力、机构资金流出和对密码安全前景的担忧，并表示 Anubis Chain 仍将专注技术创新、密码安全与链上隐私。以上为原帖表述，不是本页自行计算或核实。",
         "url": "https://x.com/AnubisLayer1/status/2129050496707223693",
-        "likes": 38,
+        "likes": 39,
         "reposts": 6,
-        "replies": 4,
+        "replies": 5,
         "quotes": 1,
         "found_in_this_run": true
       },
@@ -15530,8 +15568,8 @@
         "time_shanghai": "2026-12-05T08:00:02+08:00",
         "summary_zh": "AnubisChain 发帖称「AI × RWA × 隐私」是三层互补能力：RWA 把传统金融资产带入可编程的链上环境；AI Agent 在授权范围内协助数据分析、组合管理与智能执行；选择性隐私用于保护敏感金融信息，同时保留必要的可验证与可审计性。原帖称这三者共同构成更互联、智能且注重隐私的金融基础设施。以上为原帖表述，不是本页自行计算。",
         "url": "https://x.com/AnubisLayer1/status/2129002824218419617",
-        "likes": 31,
-        "reposts": 2,
+        "likes": 32,
+        "reposts": 4,
         "replies": 1,
         "quotes": 0,
         "found_in_this_run": true
@@ -15572,9 +15610,23 @@
         "time_shanghai": "2026-12-04T10:31:54+08:00",
         "summary_zh": "AnubisChain 发帖称苹果、谷歌、微软、亚马逊、OpenAI、Anthropic、Cloudflare 和 Oracle 呼吁加快向后量子密码学（PQC）过渡，并称近期密码安全预警震动了加密市场，使量子计算的长期影响再度受到关注。原帖附图片；公开正文在 “quantum” 一词后接图片链接，图内其余文字未写入本摘要。",
         "url": "https://x.com/AnubisLayer1/status/2128678652795892164",
-        "likes": 45,
-        "reposts": 8,
+        "likes": 47,
+        "reposts": 9,
         "replies": 5,
+        "quotes": 0,
+        "found_in_this_run": true
+      },
+      {
+        "id": "2128678284212994436",
+        "author": "AnubisChain",
+        "handle": "AnubisLayer1",
+        "author_id": "2105156924484595713",
+        "time_shanghai": "2026-12-04T10:30:26+08:00",
+        "summary_zh": "AnubisChain 另发一条几乎相同的帖子，同样称苹果、谷歌、微软、亚马逊、OpenAI、Anthropic、Cloudflare 和 Oracle 呼吁加快向后量子密码学（PQC）过渡，并提到近期密码安全预警震动加密市场。原帖同样附图片；公开正文在 “quantum” 一词后接图片链接，图内其余文字未写入本摘要。",
+        "url": "https://x.com/AnubisLayer1/status/2128678284212994436",
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0,
         "quotes": 0,
         "found_in_this_run": true
       },
@@ -15614,7 +15666,7 @@
         "time_shanghai": "2026-12-03T12:01:32+08:00",
         "summary_zh": "Spartan OS 发帖称正在为全球创意经济开辟下一条航线，并附文章链接。",
         "url": "https://x.com/Spartan_Arena_/status/2128338822790553741",
-        "likes": 12,
+        "likes": 13,
         "reposts": 0,
         "replies": 9,
         "quotes": 0,
