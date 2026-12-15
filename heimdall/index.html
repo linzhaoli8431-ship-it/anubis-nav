@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>海姆达尔实时盯盘</title><style>body{margin:0;background:#07110d;color:#eafff1;font-family:system-ui}.wrap{max-width:1100px;margin:auto;padding:20px}.lamp{width:28px;height:28px;border-radius:50%;background:red;box-shadow:0 0 24px red;display:inline-block;vertical-align:middle}.green{background:#00e676;box-shadow:0 0 28px #00e676;animation:blink .7s infinite alternate}@keyframes blink{from{opacity:1}to{opacity:.25}}.card{background:#102018;border:1px solid #245c3d;border-radius:14px;padding:16px;margin:14px 0}table{width:100%}td{padding:6px}.src span{margin-right:14px}</style></head><body><div class="wrap"><h1><span id="lamp" class="lamp"></span> <span id="status">连接中…</span></h1><div class="card src" id="src"></div><div class="card" id="main">正在抓真实数据…</div><div class="card"><h2>全链币种前15</h2><table id="coins"></table></div><div class="card"><h2>公链锁仓前10</h2><table id="chains"></table></div><p id="time"></p><p>只观察，不是投资建议。任一数据源断开立刻红灯常亮，自动重连；全通才绿灯一闪一闪。</p></div><script>
+const names={rpc:'Anubis RPC',llama:'DeFiLlama',explorer:'Anubis浏览器',gecko:'CoinGecko',fearGreed:'恐惧贪婪'};
+let delay=5000;
+async function panel(){const s={rpc:false,llama:false,explorer:false,gecko:false,fearGreed:false},d={};
+const get=async(u,o={})=>{const r=await fetch(u,{cache:'no-store',...o});if(!r.ok)throw 0;return r.json()};
+const jobs={rpc:async()=>{const b=await get('https://rpc.anubispace.org',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_blockNumber',params:[]})});d.block=parseInt(b.result,16)},
+llama:async()=>{const c=await get('https://api.llama.fi/v2/chains');const sorted=c.slice().sort((x,y)=>y.tvl-x.tvl);const a=sorted.find(x=>/anubis/i.test(x.name));d.anubisTvl=a?.tvl;d.anubisRank=sorted.findIndex(x=>/anubis/i.test(x.name))+1;d.chains=sorted.slice(0,10)},
+explorer:async()=>{d.explorer=await get('https://browser.anubispace.org/api/v2/stats')},
+gecko:async()=>{d.coins=await get('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h')},
+fearGreed:async()=>{const f=await get('https://api.alternative.me/fng/');d.fearGreed=f.data[0]}};
+await Promise.all(Object.entries(jobs).map(async([k,f])=>{try{await f();s[k]=true}catch(e){}}));
+return{ok:Object.values(s).every(Boolean),sources:s,fetchedAt:new Date().toISOString(),data:d}}
+async function load(){try{const p=await panel();const ok=p.ok;
+lamp.className='lamp'+(ok?' green':'');status.textContent=ok?'绿灯一闪一闪 · 五个数据源全部连上':'红灯 · 有数据源没连上，自动重连中';
+src.innerHTML=Object.entries(p.sources).map(([k,v])=>`<span>${v?'🟢':'🔴'} ${names[k]}</span>`).join('');
+const d=p.data||{};main.innerHTML=`Anubis锁仓 $${Math.round(d.anubisTvl||0).toLocaleString()}，公链第${d.anubisRank||'-'}；区块 ${d.block||'-'}；恐惧贪婪 ${d.fearGreed?.value||'-'}（${d.fearGreed?.value_classification||''}）`;
+coins.innerHTML=(d.coins||[]).map(c=>`<tr><td>${c.market_cap_rank}. ${c.symbol.toUpperCase()}</td><td>$${c.current_price}</td><td>${c.price_change_percentage_24h?.toFixed(2)}%</td></tr>`).join('');
+chains.innerHTML=(d.chains||[]).map((c,i)=>`<tr><td>${i+1}. ${c.name}</td><td>$${Math.round(c.tvl).toLocaleString()}</td></tr>`).join('');
+time.textContent='数据时间 '+new Date(p.fetchedAt).toLocaleString();delay=ok?60000:Math.min(delay*2,60000);
+}catch(e){lamp.className='lamp';status.textContent='红灯 · 没连上，自动重连中';delay=Math.min(delay*2,60000)}
+setTimeout(load,delay)}
+load();addEventListener('online',load);
+</script></body></html>
