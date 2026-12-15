@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>海姆达尔·AI盯盘面板</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>海姆达尔·AI盯盘面板</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('heimdall-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#0d1117;color:#e8e3d5;margin:0;padding:0 20px 40px;max-width:1280px;margin-inline:auto;line-height:1.6}
@@ -998,7 +998,37 @@ if(window.__heimdallLive&&window.__heimdallLive.register){window.__heimdallLive.
 else{refreshAllChain();setInterval(refreshAllChain,60000);}
 })();
 </script>
-<div id="mars-conn" style="position:fixed;top:10px;right:10px;z-index:99998;background:rgba(13,17,23,.95);border:2px solid #e8b64c;border-radius:12px;padding:8px 12px;font-size:13px;color:#e8e3d5;text-align:right"><span id="mars-lamp"></span> <b id="mars-conn-txt">数据源连接中…</b><div id="mars-src">五源检测中…</div><br><span id="mars-clock" style="color:#14b8a6;font-weight:700"></span><br><span id="mars-data-time" style="color:#8b949e;font-size:12px">数据时间：等待首次刷新</span></div>
+<style>
+#theme-switch{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+#theme-switch button{cursor:pointer;border:1px solid #e8b64c;border-radius:999px;padding:4px 12px;font-size:13px;font-family:inherit;background:#161b22;color:#e8e3d5}
+#theme-switch button.on{background:#e8b64c;color:#14100a;font-weight:700}
+html[data-theme="light"] body{background:#fdf3c9;color:#3a2f14}
+html[data-theme="light"] h1{color:#8a6108}
+html[data-theme="light"] .sub,html[data-theme="light"] .kpi .k,html[data-theme="light"] .kpi .d{color:#7a6a3a}
+html[data-theme="light"] .topnav{background:rgba(253,243,201,.97)}
+html[data-theme="light"] .topnav a{background:#fff6d5;color:#3a2f14;border-color:#d9c26a}
+html[data-theme="light"] .kpi,html[data-theme="light"] .card{background:#fffbe8;border-color:#e0cd85;color:#3a2f14}
+html[data-theme="light"] .card h2{color:#8a6108}
+html[data-theme="light"] .kpi .v,html[data-theme="light"] .big{color:#221a05}
+html[data-theme="light"] .row{border-bottom-color:#e8d9a0}
+html[data-theme="light"] .alert{background:#fde8e0;color:#7a2015}
+html[data-theme="light"] #mars-conn{background:rgba(255,251,232,.97)!important;color:#3a2f14!important}
+html[data-theme="light"] #mars-src{color:#7a6a3a}
+html[data-theme="light"] [style*="background:#161b22"],html[data-theme="light"] [style*="background:#10251f"],html[data-theme="light"] [style*="background:#3d2f10"],html[data-theme="light"] [style*="background:#2a1a12"]{background:#fff6d5!important}
+html[data-theme="light"] [style*="background:#713f12"]{background:#f7e3a1!important}
+html[data-theme="light"] [style*="background:#14532d"]{background:#d9efd9!important}
+html[data-theme="light"] [style*="background:#7f1d1d"],html[data-theme="light"] [style*="background:#3d1a1a"]{background:#fde8e0!important}
+html[data-theme="light"] [style*="color:#e8e3d5"],html[data-theme="light"] [style*="color:#fff"]{color:#3a2f14!important}
+html[data-theme="light"] button{background:#fff6d5;color:#3a2f14;border-color:#d9c26a}
+html[data-theme="light"] #theme-switch button{background:#fffbe8;color:#3a2f14}
+html[data-theme="light"] #theme-switch button.on{background:#e8b64c;color:#14100a}
+</style>
+<script>
+function setHeimdallTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('heimdall-theme',t)}catch(e){}
+ var b=document.querySelectorAll('#theme-switch button');b.forEach(function(x){x.classList.toggle('on',x.dataset.t===t)});}
+document.addEventListener('DOMContentLoaded',function(){setHeimdallTheme(document.documentElement.dataset.theme||'light')});
+</script>
+<div id="mars-conn" style="position:fixed;top:10px;right:10px;z-index:99998;background:rgba(13,17,23,.95);border:2px solid #e8b64c;border-radius:12px;padding:8px 12px;font-size:13px;color:#e8e3d5;text-align:right"><span id="mars-lamp"></span> <b id="mars-conn-txt">数据源连接中…</b><div id="mars-src">五源检测中…</div><br><span id="mars-clock" style="color:#14b8a6;font-weight:700"></span><br><span id="mars-data-time" style="color:#8b949e;font-size:12px">数据时间：等待首次刷新</span><div id="theme-switch"><button type="button" data-t="dark" onclick="setHeimdallTheme('dark')">⚫ 黑色</button><button type="button" data-t="light" onclick="setHeimdallTheme('light')">🟡 淡黄色</button></div></div>
 <script>
 (function(){function p(x){return (x<10?'0':'')+x;}
 function clock(){var d=new Date();var el=document.getElementById('mars-clock');if(el)el.textContent='当前时间 '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
