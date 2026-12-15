@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>海姆达尔·AI盯盘面板</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('heimdall-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>海姆达尔·AI盯盘面板</title><script>document.documentElement.dataset.theme='light';try{localStorage.removeItem('heimdall-theme')}catch(e){}</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#0d1117;color:#e8e3d5;margin:0;padding:0 20px 40px;max-width:1280px;margin-inline:auto;line-height:1.6}
@@ -1024,7 +1024,7 @@ html[data-theme="light"] #theme-switch button{background:#fffbe8;color:#3a2f14}
 html[data-theme="light"] #theme-switch button.on{background:#e8b64c;color:#14100a}
 </style>
 <script>
-function setHeimdallTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('heimdall-theme',t)}catch(e){}
+function setHeimdallTheme(t){document.documentElement.dataset.theme=t;try{localStorage.removeItem('heimdall-theme')}catch(e){}
  var b=document.querySelectorAll('#theme-switch button');b.forEach(function(x){x.classList.toggle('on',x.dataset.t===t)});}
 document.addEventListener('DOMContentLoaded',function(){setHeimdallTheme(document.documentElement.dataset.theme||'light')});
 </script>
