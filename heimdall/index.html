@@ -137,7 +137,7 @@ footer{margin-top:44px;border-top:1px solid var(--border);padding-top:16px;color
 <div class="wrap">
 <div class="bar">
 <span role="status" aria-label="连接状态"><span id="dot" class="dot"></span><span id="status" class="status">连接中…</span></span>
-<span class="clock num"><span id="dateline"></span> <b id="clock"></b></span>
+<span class="clock num"><span id="dateline"></span> 现在时间 <b id="clock"></b> · <span id="updateAgo">更新时间 连接中…</span></span>
 <span class="actions">
 <button id="speakBtn" class="btn" type="button">朗读结论</button>
 <button id="stopBtn" class="btn ghost" type="button" hidden>停止</button>
@@ -726,7 +726,7 @@ if(state.stale.length){
 staleTxt=state.stale[0].indexOf("全部数字")===0?" · "+state.stale[0]
 :" · "+state.stale.join("、")+"是上次成功的数据，正在自动重连";
 }
-$("meta").textContent=(state.fetchedAt?"数据时间 "+timeTxt+"（北京时间）· 每分钟自动刷新"
+$("meta").textContent=(state.fetchedAt?"更新时间 "+timeTxt+"（北京时间，到秒）· 每分钟自动刷新"
 :"数据时间 "+FALLBACK.at+"（最近读数）· 正在连接实时数据源")+staleTxt;
 $("pills").innerHTML=SOURCE_NAMES.map(function(x){
 var h=health[x[0]],at=state.sourceAt[x[0]];
@@ -1000,6 +1000,7 @@ function tickClock(){
 var now=new Date();
 $("dateline").textContent=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"long",day:"numeric",weekday:"long"}).format(now);
 $("clock").textContent=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+var ua=$("updateAgo");if(ua){if(state.fetchedAt){var ago=Math.max(0,Math.floor((Date.now()-state.fetchedAt)/1000));ua.textContent="更新时间 "+new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(state.fetchedAt)+"（"+ago+"秒前）";}else ua.textContent="更新时间 连接中…";}
 watchdog();
 var needsCountdown=SOURCE_NAMES.some(function(x){return health[x[0]].ok!==true;});
 if(needsCountdown)renderTop();else updateWatch();
